@@ -34,5 +34,5 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 
 ## Cierre
 - [x] `npm run reglas` y `npm run bdd:emulador` en verde
-- [ ] `.\scripts\verificar.ps1` en verde
+- [x] `.\scripts\verificar.ps1` en verde
 - [ ] PR abierto con enlace a la spec (auto-revisión documentada)
