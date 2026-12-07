@@ -72,6 +72,22 @@ void main() {
   group('CatalogoCabanas', () {
     const seo = Seo(titulo: 'Cabañas', descripcion: 'Descripción');
 
+    test('la estadía mínima del lodge es la menor entre sus cabañas', () {
+      final catalogo = CatalogoCabanas(
+        cabanas: [
+          cabanaDePrueba(id: 'uno', estadiaMinimaNoches: 7),
+          cabanaDePrueba(id: 'dos', estadiaMinimaNoches: 5),
+        ],
+        seo: seo,
+      );
+
+      expect(catalogo.estadiaMinimaNoches, 5);
+    });
+
+    test('un catálogo sin cabañas no tiene estadía mínima', () {
+      expect(CatalogoCabanas(cabanas: const [], seo: seo).estadiaMinimaNoches, isNull);
+    });
+
     test('busca una cabaña por id', () {
       final catalogo = CatalogoCabanas(
         cabanas: [
