@@ -18,7 +18,8 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          # Misma versión que pubspec.lock (stable 3.14 no resuelve build_web_compilers).
+          sdk: 3.13.1
 
       # Java es necesario para Firebase Emulator (BDD con Firestore).
       - uses: actions/setup-java@v4
@@ -89,7 +90,8 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          # Misma versión que pubspec.lock (stable 3.14 no resuelve build_web_compilers).
+          sdk: 3.13.1
 
       # El artefacto de build-test apunta a Firebase Emulator; producción se
       # construye aparte con las URL reales de Firestore y Auth. La clave web de
