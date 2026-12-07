@@ -152,7 +152,9 @@ void main() {
 
   group('solicitudes', () {
     testComponents('tres secciones con título y cantidad, asociadas a su h2', (tester) async {
-      tester.pumpComponent(vista(listo(aprobadas: [reserva('r9', 'Huésped Aprobado', estado: EstadoReserva.aprobada)])));
+      tester.pumpComponent(
+        vista(listo(aprobadas: [reserva('r9', 'Huésped Aprobado', estado: EstadoReserva.aprobada)])),
+      );
 
       for (final (id, titulo) in [
         ('panel-pendientes', 'Pendientes (1)'),
@@ -180,8 +182,16 @@ void main() {
         ('Contacto', 'ficticio@ejemplo.test · +593 99 000 0000'),
         ('Mensaje', 'Llegamos en la tarde.'),
       ]) {
-        expect(find.descendant(of: tarjeta, matching: find.text(termino)), findsOneComponent, reason: termino);
-        expect(find.descendant(of: tarjeta, matching: find.text(valor)), findsOneComponent, reason: valor);
+        expect(
+          find.descendant(of: tarjeta, matching: find.text(termino)),
+          findsOneComponent,
+          reason: termino,
+        );
+        expect(
+          find.descendant(of: tarjeta, matching: find.text(valor)),
+          findsOneComponent,
+          reason: valor,
+        );
       }
     });
 
@@ -204,7 +214,9 @@ void main() {
     });
 
     testComponents('las pendientes tienen "Aprobar" y "Rechazar"; las aprobadas no', (tester) async {
-      tester.pumpComponent(vista(listo(aprobadas: [reserva('r9', 'Huésped Aprobado', estado: EstadoReserva.aprobada)])));
+      tester.pumpComponent(
+        vista(listo(aprobadas: [reserva('r9', 'Huésped Aprobado', estado: EstadoReserva.aprobada)])),
+      );
 
       await tester.click(boton('Aprobar'));
       await tester.click(boton('Rechazar'));
