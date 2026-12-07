@@ -1,6 +1,6 @@
 # Spec 002 – Catálogo y detalle de las cabañas
 
-- **Estado:** Borrador
+- **Estado:** Aprobada
 - **Rama:** `feature/002-cabanas`
 - **Ruta(s):** `/cabanas`, `/cabanas/<id>`
 
@@ -42,15 +42,15 @@ El lodge tiene **3 cabañas**: **Casa del Árbol**, **Casa de Piedra** y **Caba�
 - [ ] 3–6 fotos por cabaña (horizontales, mín. 1600 px de ancho)
 
 ## SEO
-- `/cabanas` – Título: "Cabañas – Tree Tops Lodge" · Meta description: *(pendiente)*
+- `/cabanas` – Título: "Cabañas – Tree Tops Lodge" · Meta description: en `content/cabanas.json` (`PENDIENTE` hasta tener el texto)
 - `/cabanas/<id>` – Título: "<nombre de la cabaña> – Tree Tops Lodge" · Meta description: un campo `metaDescripcion` por cabaña en `content/cabanas.json` (≤ 155 caracteres)
 
 ## Fuera de alcance
 - Consultar la disponibilidad (spec 003) y reservar (spec 004).
 - Reseñas, tours 360° y la versión en inglés.
 
-## Preguntas abiertas
-- Para estadías de **más** de 5 noches, ¿el precio es proporcional (por ejemplo, $405 ÷ 5 = $81 por noche en la Casa del Árbol) o "a consultar"? Mientras no se decida, el sitio solo muestra el precio de 5 noches.
-- ¿El precio cambia por temporada o por número de huéspedes?
-- Ids de las URL propuestos: `/cabanas/casa-del-arbol`, `/cabanas/casa-de-piedra`, `/cabanas/cabana-ilalo`. ¿De acuerdo?
-- Mientras falten las descripciones, capacidades y fotos, ¿usamos textos marcados como `PENDIENTE` e imágenes de relleno para desarrollar y probar?
+## Decisiones (antes: preguntas abiertas)
+- **Más de 5 noches:** el sitio muestra solo el precio de 5 noches. En las estadías más largas se informa "La familia te confirmará el precio total" (spec 004). No se calcula un proporcional.
+- **Temporadas:** hay un precio único por cabaña. Si en el futuro cambia por temporada, será una spec nueva.
+- **Ids de las URL:** `casa-del-arbol`, `casa-de-piedra` y `cabana-ilalo`.
+- **Contenido faltante** (descripción, capacidad, comodidades, fotos, meta descriptions): queda como `PENDIENTE` en `content/cabanas.json`, con imágenes de relleno en `web/images/` que tienen un `alt` descriptivo ("Foto pendiente de la Casa del Árbol"). Mientras la capacidad sea `PENDIENTE`, la tarjeta muestra "Capacidad por confirmar". Los escenarios BDD comprueban la estructura (que exista un nombre, una foto con `alt` y un precio) y no textos que todavía no existen.
