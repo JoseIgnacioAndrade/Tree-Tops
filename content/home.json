@@ -1,15 +1,15 @@
 {
   "titulo": "Tree Tops",
   "frase": "PENDIENTE",
-  "presentacion": "PENDIENTE",
-  "ubicacion": "PENDIENTE",
+  "presentacion": "Estamos ubicados a tan solo 35 minutos de Quito. Ofrecemos privacidad y relajación conviviendo directamente con la naturaleza y en medio de un lugar accesible y único.",
+  "ubicacion": "A 35 minutos de Quito",
   "imagenPrincipal": {
-    "ruta": "/images/home-principal-provisional.svg",
-    "alt": "Imagen provisional: la foto principal del lodge está pendiente"
+    "ruta": "/images/cabanas/casa-del-arbol-terraza.webp",
+    "alt": "La Casa del Árbol vista desde abajo: terraza de madera oscura con baranda y una hamaca naranja, entre las ramas de grandes árboles de guaba"
   },
   "textoBotonReserva": "Reservar",
   "seo": {
-    "titulo": "Tree Tops Lodge – PENDIENTE",
-    "descripcion": "PENDIENTE"
+    "titulo": "Tree Tops Lodge – A 35 minutos de Quito",
+    "descripcion": "Cabañas a 35 minutos de Quito. Privacidad y relajación conviviendo directamente con la naturaleza, en un lugar accesible y único."
   }
 }
