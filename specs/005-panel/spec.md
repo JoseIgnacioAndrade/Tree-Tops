@@ -1,6 +1,6 @@
 # Spec 005 – Panel de la familia (aprobar o rechazar solicitudes)
 
-- **Estado:** Borrador
+- **Estado:** Aprobada
 - **Rama:** `feature/005-panel`
 - **Ruta(s):** `/panel` (componente `@client`, con acceso restringido)
 
@@ -31,12 +31,12 @@ Las solicitudes (spec 004) llegan como *pendientes*. La familia necesita un luga
 - **Autorización en el servidor:** las reglas de Firestore permiten leer y actualizar `reservas` y escribir `ocupacion` **solo** si existe `admins/{uid}`. La interfaz que oculta botones no es la protección real.
 - **Aprobación atómica:** cambiar el estado de la reserva y crear sus noches en `ocupacion` (con la precondición `exists=false`) ocurren en **un único commit** (ver `docs/arquitectura.md` §3).
 - **Pruebas de reglas:** con Firebase Emulator se comprueba que un visitante y un usuario no administrador **no** pueden leer `reservas` ni escribir `ocupacion`.
-- El token de sesión se guarda solo en memoria. Al recargar la página hay que volver a iniciar sesión *(ver preguntas abiertas)*.
+- El token de sesión se guarda solo en memoria. Al recargar la página hay que volver a iniciar sesión.
 - La página `/panel` es `noindex` y no aparece en el menú público.
 - Las cuentas de la familia se crean a mano en la consola de Firebase. No hay registro público.
 
 ## Contenido necesario (lo aporta la familia)
-- [ ] Quiénes tendrán cuenta en el panel (solo la cantidad; las cuentas se crean a mano y no se versionan)
+- [ ] Cantidad de cuentas del panel: `PENDIENTE` (para el desarrollo y la demo se usa una cuenta ficticia, solo en Firebase Emulator)
 
 ## SEO
 - Título: "Panel – Tree Tops Lodge" · `noindex, nofollow`
@@ -47,7 +47,8 @@ Las solicitudes (spec 004) llegan como *pendientes*. La familia necesita un luga
 - Notificar automáticamente al huésped (la familia le escribe por su cuenta).
 - Recuperar la contraseña desde el sitio (se hace desde la consola de Firebase).
 
-## Preguntas abiertas
-- ¿Hace falta poder **cancelar** una reserva aprobada (liberar sus noches) dentro del MVP?
-- ¿Es aceptable volver a iniciar sesión cada vez que se recarga la página, o la sesión debe durar más (lo que implica guardar el token en el navegador)?
-- ¿Hace falta bloquear noches a mano (mantenimiento, uso familiar) sin una solicitud?
+## Decisiones (antes: preguntas abiertas)
+- **Cancelar una reserva aprobada:** queda **fuera del MVP**. Si hace falta, la familia lo hace desde la consola de Firebase, y se propone como spec futura.
+- **Sesión:** dura solo en memoria (no se guarda el token en el navegador). Es menos cómodo, pero reduce el riesgo de robo de sesión. Se documenta en `docs/seguridad.md`.
+- **Bloquear noches a mano** (mantenimiento, uso familiar): queda **fuera del MVP** (spec futura).
+- **Control humano:** la confirmación antes de aprobar o rechazar (criterios 5 y 8) es el *checkpoint* de human-in-the-loop del proyecto.
