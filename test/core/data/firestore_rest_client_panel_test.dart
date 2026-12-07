@@ -34,9 +34,16 @@ void main() {
       final c = cliente(servidor);
 
       expect(((await c.batchGet(['a/b'], token: 't')) as Fallo).error, isA<SesionExpirada>());
-      expect(((await c.consultar('reservas', 'estado', 'pendiente', token: 't')) as Fallo).error, isA<SesionExpirada>());
       expect(
-        ((await c.commit([const ActualizarCampos('a/b', {'x': 'y'})], token: 't')) as Fallo).error,
+        ((await c.consultar('reservas', 'estado', 'pendiente', token: 't')) as Fallo).error,
+        isA<SesionExpirada>(),
+      );
+      expect(
+        ((await c.commit([
+                  const ActualizarCampos('a/b', {'x': 'y'}),
+                ], token: 't'))
+                as Fallo)
+            .error,
         isA<SesionExpirada>(),
       );
     });

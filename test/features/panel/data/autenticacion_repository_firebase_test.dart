@@ -33,7 +33,10 @@ void main() {
 
     final resultado = await repositorio(servidor).iniciarSesion('familia@ejemplo.test', 'clave-ficticia');
 
-    expect((resultado as Exito<SesionFamilia>).valor, const SesionFamilia(uid: 'uid-ficticio', token: 'token-ficticio'));
+    expect(
+      (resultado as Exito<SesionFamilia>).valor,
+      const SesionFamilia(uid: 'uid-ficticio', token: 'token-ficticio'),
+    );
     expect(enviada.method, 'POST');
     expect(enviada.url.toString(), '$_url/accounts:signInWithPassword?key=demo-api-key');
     expect(jsonDecode(enviada.body), {
