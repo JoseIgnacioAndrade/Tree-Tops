@@ -1,6 +1,6 @@
 # Plan 005 – Panel de la familia
 
-- **Estado:** Borrador (se aprueba después de aprobar la [spec](spec.md))
+- **Estado:** Aprobado
 - Parte de la spec 004: lee las `reservas` pendientes y, al aprobar, crea las noches de `ocupacion` que el calendario de la spec 003 ya sabe leer. Reutiliza `Fecha`, `RangoFechas`, `Result`, `SolicitudReserva`, `FirestoreRestClient` y `di_cliente.dart`.
 - Es la primera feature con **inicio de sesión** y la que cierra el ciclo del MVP (solicitar → aprobar → ocupado).
 

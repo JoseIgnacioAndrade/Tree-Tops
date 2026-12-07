@@ -1,12 +1,12 @@
 # Tareas 005 – Panel de la familia
 
-- **Estado:** Borrador (se aprueba junto con el [plan](plan.md))
+- **Estado:** Aprobado
 
 Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 
 ## Preparación
 - [x] Rama `feature/005-panel` (rebasada sobre `feature/004-reserva`)
-- [ ] Emulador de Auth en `firebase.json` y `--only firestore,auth` en los scripts de npm y en el CI
+- [x] Emulador de Auth en `firebase.json` y `--only firestore,auth` en los scripts de npm y en el CI
 
 ## Reglas de Firestore (TDD de reglas)
 - [ ] Tests de `reservas` (leer, listar, aprobar, rechazar), `ocupacion` (crear con `getAfter`, no sobrescribir ni borrar) y `admins` para visitante, cuenta sin acceso y familia → rojo
