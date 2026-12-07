@@ -72,7 +72,10 @@ void main() {
       nombreCabana: (id) => id == 'casa-del-arbol' ? 'Casa del Árbol' : id,
     );
     when(
-      () => iniciar(correo: any(named: 'correo'), contrasena: any(named: 'contrasena')),
+      () => iniciar(
+        correo: any(named: 'correo'),
+        contrasena: any(named: 'contrasena'),
+      ),
     ).thenAnswer((_) async => const Exito(sesion));
     when(() => listar(sesion)).thenAnswer((_) async => Exito(listas()));
   });
@@ -112,7 +115,10 @@ void main() {
       };
       for (final MapEntry(key: fallo, value: mensaje) in mensajes.entries) {
         when(
-          () => iniciar(correo: any(named: 'correo'), contrasena: any(named: 'contrasena')),
+          () => iniciar(
+            correo: any(named: 'correo'),
+            contrasena: any(named: 'contrasena'),
+          ),
         ).thenAnswer((_) async => Fallo(fallo));
         viewModel
           ..cambiarCorreo('a@ejemplo.test')
@@ -132,7 +138,10 @@ void main() {
     test('mientras entra, un segundo intento se ignora', () async {
       final respuesta = Completer<Result<SesionFamilia>>();
       when(
-        () => iniciar(correo: any(named: 'correo'), contrasena: any(named: 'contrasena')),
+        () => iniciar(
+          correo: any(named: 'correo'),
+          contrasena: any(named: 'contrasena'),
+        ),
       ).thenAnswer((_) => respuesta.future);
 
       final primero = viewModel.iniciarSesion();
@@ -140,7 +149,12 @@ void main() {
       respuesta.complete(const Exito(sesion));
       await Future.wait([primero, segundo]);
 
-      verify(() => iniciar(correo: any(named: 'correo'), contrasena: any(named: 'contrasena'))).called(1);
+      verify(
+        () => iniciar(
+          correo: any(named: 'correo'),
+          contrasena: any(named: 'contrasena'),
+        ),
+      ).called(1);
     });
 
     test('si no se pueden cargar las solicitudes muestra el error y se puede reintentar', () async {
@@ -188,7 +202,12 @@ void main() {
       await entrar();
       when(() => aprobar(sesion, dos)).thenAnswer((_) async => const Exito(null));
       when(() => listar(sesion)).thenAnswer(
-        (_) async => Exito(listas(pendientes: [], aprobadas: [reserva('r2', 'Huésped Dos', estado: EstadoReserva.aprobada)])),
+        (_) async => Exito(
+          listas(
+            pendientes: [],
+            aprobadas: [reserva('r2', 'Huésped Dos', estado: EstadoReserva.aprobada)],
+          ),
+        ),
       );
 
       viewModel.pedirAprobar(dos);
@@ -224,7 +243,10 @@ void main() {
       when(() => aprobar(sesion, dos)).thenAnswer((_) async => Fallo(NochesOcupadas({f('2027-01-12')})));
       viewModel.pedirAprobar(dos);
       await viewModel.confirmar();
-      expect((viewModel.estado as PanelListo).aviso, 'No se puede aprobar: 12/01/2027 ya está ocupada en Casa del Árbol');
+      expect(
+        (viewModel.estado as PanelListo).aviso,
+        'No se puede aprobar: 12/01/2027 ya está ocupada en Casa del Árbol',
+      );
 
       when(() => aprobar(sesion, dos)).thenAnswer((_) async => const Fallo(NochesOcupadas({})));
       viewModel.pedirAprobar(dos);
