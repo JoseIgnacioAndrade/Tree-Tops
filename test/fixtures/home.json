@@ -1,0 +1,15 @@
+{
+  "titulo": "Tree Tops",
+  "frase": "Frase ficticia de prueba",
+  "presentacion": "Presentación ficticia",
+  "ubicacion": "Lugar ficticio",
+  "imagenPrincipal": {
+    "ruta": "/images/prueba.webp",
+    "alt": "Imagen ficticia de prueba"
+  },
+  "textoBotonReserva": "Reservar",
+  "seo": {
+    "titulo": "Tree Tops Lodge – Prueba",
+    "descripcion": "Descripción ficticia"
+  }
+}
