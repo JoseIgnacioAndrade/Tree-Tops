@@ -19,7 +19,8 @@ Documentación actual de Jaspr para consultar: https://jaspr.site/llms.txt. Para
 - Interactividad con MVVM: un ViewModel en Dart puro por cada componente `@client`, con estado `sealed`.
 - `presentation` (páginas y componentes Jaspr) depende solo de **casos de uso**.
 - Un caso de uso = una clase con un único método `call()`.
-- La inyección de dependencias se hace solo en el composition root, `lib/app/di.dart` (con `get_it`).
+- La inyección de dependencias se hace solo en los composition roots (con `get_it`): `lib/app/di.dart` para el build (servidor, puede usar `dart:io`) y `lib/app/di_cliente.dart` para los componentes `@client` (navegador, nunca `dart:io`).
+- Las fechas de estadía son `Fecha` (`AAAA-MM-DD`, sin hora), nunca `DateTime` con hora.
 - Componentes: `StatelessComponent` por defecto. Usa `@client` solo en componentes interactivos, lo más abajo posible del árbol.
 
 ## Calidad

@@ -110,7 +110,7 @@ erDiagram
   OCUPACION {
     string id PK "cabanaId_AAAA-MM-DD"
     string cabanaId
-    date fecha
+    string fecha "AAAA-MM-DD (texto, sin hora)"
     string reservaId FK
   }
   ADMINS {
@@ -121,6 +121,10 @@ erDiagram
 
 **Cómo se evita el *overbooking*:** cada noche ocupada es un documento cuyo id es `cabanaId_fecha`. Al aprobar una reserva, el sistema hace **un solo `commit` atómico** con dos cosas: cambia la reserva a `aprobada` y crea todos los documentos de `ocupacion` con la precondición `currentDocument.exists = false`. Si una noche ya estaba tomada, Firestore rechaza el commit completo y el panel muestra el conflicto. Esta garantía la da la base de datos y no depende de que la interfaz valide bien.
 
+**Fechas como texto `AAAA-MM-DD`:** una noche es una fecha de calendario, no un instante. Guardarla como timestamp produce errores de zona horaria (Ecuador es UTC−5: la medianoche local es otro día en UTC). Las fechas de `reservas` (`llegada`, `salida`) siguen la misma regla.
+
+**Lectura de la disponibilidad (spec 003):** para cada mes se calculan los ids de sus noches (`ocupacion/{cabanaId}_{fecha}`) y se piden con `documents:batchGet`. No hace falta un índice compuesto, y las reglas solo permiten `get`, no `list`, así que nadie puede listar la colección.
+
 La colección `ocupacion` no tiene datos personales, así que se puede leer públicamente para mostrar la disponibilidad. Las `reservas` sí tienen datos de contacto y solo las lee la familia.
 
 **Reglas de seguridad (resumen; el detalle irá en `firestore.rules` y [seguridad.md](seguridad.md)):**
@@ -128,7 +132,7 @@ La colección `ocupacion` no tiene datos personales, así que se puede leer púb
 | Colección | Visitante | Familia (`admins/{uid}` existe) |
 |---|---|---|
 | `reservas` | solo **crear**, con `estado == 'pendiente'`, campos y tipos válidos, tamaños limitados | leer, actualizar el estado |
-| `ocupacion` | leer | crear (solo al aprobar) y borrar |
+| `ocupacion` | leer de a un documento (`get`; sin `list`) | crear (solo al aprobar) y borrar |
 | `admins` | — | leer su propio documento |
 
 ## 4. Flujo principal
@@ -156,10 +160,10 @@ sequenceDiagram
 | Entorno | Firestore / Auth | Uso |
 |---|---|---|
 | Pruebas unitarias | `MockClient` (sin red) | `dart test` |
-| Local y BDD en el CI | **Firebase Emulator Suite** (gratis, sin cuenta en la nube) | `jaspr serve`, `npm run bdd` |
+| Local y BDD en el CI | **Firebase Emulator** (gratis, proyecto `demo-treetops`, puerto 8085, requiere Java) | `npm run emulador`, `npm run bdd:emulador` |
 | Producción | Proyecto de Firebase (plan Spark) | Sitio desplegado |
 
-La URL base de Firestore y la clave web de Firebase se configuran por entorno (`.env.example` documenta sus nombres). La clave web de Firebase **no es secreta**, porque viaja al navegador; la protección real son las reglas de seguridad. Aun así, se restringe a los dominios del sitio. Hay que cambiar el puerto del emulador de Firestore (8080 por defecto) porque choca con `jaspr serve`.
+La URL base de Firestore y la clave web de Firebase se configuran por entorno (`.env.example` documenta sus nombres). La clave web de Firebase **no es secreta**, porque viaja al navegador; la protección real son las reglas de seguridad. Aun así, se restringe a los dominios del sitio. El emulador de Firestore usa el puerto 8085, porque el 8080 lo ocupa `jaspr serve`. La URL de Firestore y el proyecto se pasan con `jaspr build --dart-define-client=FIRESTORE_URL=… --dart-define-client=FIREBASE_PROJECT_ID=…`; sin ellos, el build apunta al emulador.
 
 ## 6. Decisiones (ADR resumidas)
 
@@ -171,7 +175,8 @@ La URL base de Firestore y la clave web de Firebase se configuran por entorno (`
 | 4 | Contenido en `content/` y no en la base de datos | Un CMS; Firestore | El contenido cambia poco, queda versionado y revisado por PR, y se pre-renderiza. |
 | 5 | **MVVM** con estados `sealed` | Riverpod, BLoC | No agrega dependencias, se prueba con `dart test` y basta para 3 islas interactivas. |
 | 6 | `Result<T>` en lugar de excepciones | Excepciones | Los errores quedan explícitos en los tipos y la UI está obligada a manejarlos. |
-| 7 | DI con `get_it` solo en `lib/app/di.dart` | Pasar dependencias a mano | Tiene un único punto de configuración. Ojo: los componentes `@client` corren en el navegador, así que `configurarDependencias()` se llama **también** en `main.client.dart`. |
+| 7 | DI con `get_it` en **dos composition roots**: `lib/app/di.dart` (servidor, durante el build) y `lib/app/di_cliente.dart` (navegador) | Uno solo para todo | Los datasources del build leen `content/` con `dart:io`, que no compila para el navegador. Cada entorno registra solo lo suyo; `di_cliente.dart` se llama desde `main.client.dart`. |
+| 8 | Fechas como texto `AAAA-MM-DD` y `batchGet` por mes | Timestamps; `runQuery` con índice compuesto | Sin errores de zona horaria, sin índices extra y sin permitir listar la colección (spec 003). |
 
 ## 7. Límites conocidos
 
