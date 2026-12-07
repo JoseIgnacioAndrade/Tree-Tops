@@ -1,6 +1,6 @@
 # Tareas 003 – Consulta de disponibilidad
 
-- **Estado:** Borrador (se aprueba junto con el [plan](plan.md))
+- **Estado:** Aprobado
 
 Orden: infraestructura → BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 

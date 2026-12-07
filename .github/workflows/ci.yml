@@ -20,6 +20,12 @@ jobs:
         with:
           sdk: stable
 
+      # Java es necesario para Firebase Emulator (BDD con Firestore).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
       - uses: actions/setup-node@v4
         with:
           node-version: lts/*
@@ -49,8 +55,8 @@ jobs:
       - name: Navegador para BDD
         run: npx playwright install --with-deps chromium
 
-      - name: Escenarios de aceptación (BDD)
-        run: npm run bdd
+      - name: Escenarios de aceptación (BDD con Firebase Emulator)
+        run: npm run bdd:emulador
         env:
           CI: "true"
 
@@ -78,10 +84,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/download-artifact@v4
+      - uses: dart-lang/setup-dart@v1
         with:
-          name: sitio
-          path: build/jaspr
+          sdk: stable
+
+      # El artefacto de build-test apunta a Firebase Emulator; producción se
+      # construye aparte con la URL real de Firestore y el proyecto configurado.
+      - name: Build de producción
+        run: |
+          dart pub get
+          dart pub global activate jaspr_cli
+          jaspr build --dart-define-client=FIRESTORE_URL=https://firestore.googleapis.com/v1 --dart-define-client=FIREBASE_PROJECT_ID=${{ vars.FIREBASE_PROJECT_ID }}
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

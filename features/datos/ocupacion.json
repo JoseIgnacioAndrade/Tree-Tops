@@ -1,0 +1,10 @@
+{
+  "proyecto": "demo-treetops",
+  "ocupacion": [
+    { "cabanaId": "casa-del-arbol", "fecha": "2027-01-10", "reservaId": "reserva-ficticia-1" },
+    { "cabanaId": "casa-del-arbol", "fecha": "2027-01-11", "reservaId": "reserva-ficticia-1" },
+    { "cabanaId": "casa-del-arbol", "fecha": "2027-01-12", "reservaId": "reserva-ficticia-1" },
+    { "cabanaId": "casa-del-arbol", "fecha": "2027-01-13", "reservaId": "reserva-ficticia-1" },
+    { "cabanaId": "casa-del-arbol", "fecha": "2027-01-14", "reservaId": "reserva-ficticia-1" }
+  ]
+}

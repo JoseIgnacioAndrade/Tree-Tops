@@ -3,6 +3,7 @@
     "titulo": "Cabañas – Tree Tops Lodge",
     "descripcion": "PENDIENTE"
   },
+  "mesesHaciaAdelante": 12,
   "cabanas": [
     {
       "id": "casa-del-arbol",

@@ -1,6 +1,6 @@
 # Plan 003 – Consulta de disponibilidad
 
-- **Estado:** Borrador (se aprueba después de aprobar la [spec](spec.md))
+- **Estado:** Aprobado
 - Parte de la spec 002: el calendario va dentro de `SeccionDisponibilidad` (`section#disponibilidad`) de cada página de cabaña.
 - Es la **primera feature con `@client`, con Firestore y con Firebase Emulator**.
 
