@@ -8,7 +8,8 @@
     "bdd:reporte": "playwright show-report",
     "bdd:emulador": "firebase emulators:exec --only firestore,auth --project demo-treetops \"npm run bdd\"",
     "emulador": "firebase emulators:start --only firestore,auth --project demo-treetops",
-    "reglas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"node --test firestore-tests/*.test.mjs\""
+    "reglas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"node --test firestore-tests/*.test.mjs\"",
+    "capturas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"playwright test -c playwright.capturas.config.ts\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",

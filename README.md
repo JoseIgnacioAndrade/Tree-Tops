@@ -102,3 +102,4 @@ La configuración por entorno (Firestore, Auth) se pasa con `--dart-define-clien
 | [docs/bitacora_ia.md](docs/bitacora_ia.md) | Bitácora de uso de IA |
 | [docs/retrospectiva.md](docs/retrospectiva.md) | Qué funcionó, qué no y próximos pasos |
 | [docs/despliegue.md](docs/despliegue.md) | Firebase Hosting, cuentas de la familia y dominio |
+| [evidencias/](evidencias/README.md) | Capturas del sitio (generadas con `npm run capturas`) |
