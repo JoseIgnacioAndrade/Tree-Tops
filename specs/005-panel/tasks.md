@@ -30,7 +30,7 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 
 ## Presentation
 - [x] Test + impl: `PanelViewModel` (inicio de sesión, sin acceso, listas, confirmar/cancelar, conflicto, rechazar, cerrar sesión, sesión expirada)
-- [ ] Test de componente + impl: `InicioSesionView` y `PanelView` (etiquetas, `dl` por solicitud, diálogo, texto escapado)
+- [x] Test de componente + impl: `InicioSesionView` y `PanelView` (etiquetas, `dl` por solicitud, diálogo, texto escapado)
 - [ ] Impl: `PanelFamilia` (`@client`, foco y Escape), `PanelPage`, ruta `/panel`, `di_cliente.dart`
 
 ## Cierre
