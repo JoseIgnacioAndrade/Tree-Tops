@@ -13,9 +13,9 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Reglas con `esFamilia()` → verde
 
 ## BDD
-- [ ] Quitar `@pendiente`, agregar `@emulador @panel` y los antecedentes con la fecha fija en `features/panel.feature`
-- [ ] Datos `features/datos/panel.json` + hook `Before @panel` (cuentas de Auth, `admins`, solicitudes)
-- [ ] Steps en `features/steps/panel.steps.ts` (y los helpers del calendario pasan a `features/soporte/`); `npm run bdd:emulador` en rojo
+- [x] Quitar `@pendiente`, agregar `@emulador @panel` y los antecedentes con la fecha fija en `features/panel.feature`
+- [x] Datos `features/datos/panel.json` + hook `Before @panel` (cuentas de Auth, `admins`, solicitudes)
+- [x] Steps en `features/steps/panel.steps.ts` (y los helpers del calendario pasan a `features/soporte/`); `npm run bdd:emulador` en rojo
 
 ## Domain
 - [ ] Test + impl: `IniciarSesionFamilia` (correcta, credenciales inválidas, sin acceso, errores de red)

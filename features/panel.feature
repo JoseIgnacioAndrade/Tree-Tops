@@ -6,12 +6,15 @@
 #   - Casa del Árbol: aprobada del 2027-01-10 al 2027-01-15
 #   - Solicitudes pendientes: "Huésped Uno" (Casa de Piedra, 2027-02-01 → 2027-02-06)
 #                             "Huésped Dos" (Casa del Árbol, 2027-01-12 → 2027-01-17, se solapa)
-# @pendiente se quita al empezar el ciclo TDD de la feature (rojo).
-@pendiente
+# "Hoy" es fijo (como en la 003 y la 004) para que el calendario no dependa de la fecha real.
+@emulador @panel
 Característica: Panel de la familia
   Como familia
   quiero revisar las solicitudes en un panel privado
   para aprobarlas o rechazarlas sin aceptar dos reservas en las mismas noches
+
+  Antecedentes:
+    Dado que hoy es "2027-01-05"
 
   # Criterio 1
   Escenario: Sin sesión no veo solicitudes
