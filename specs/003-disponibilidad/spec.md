@@ -1,6 +1,6 @@
 # Spec 003 – Consulta de disponibilidad
 
-- **Estado:** Borrador
+- **Estado:** Aprobada
 - **Rama:** `feature/003-disponibilidad`
 - **Ruta(s):** sección `#disponibilidad` dentro de `/cabanas/<id>` (componente `@client`)
 
@@ -35,9 +35,9 @@ Hoy, para saber si una cabaña está libre hay que escribir y esperar a que la f
 
 ## Contenido necesario (lo aporta la familia)
 - [x] Estadía mínima: 5 noches (las tres cabañas)
-- [ ] ¿Hay estadía máxima?
-- [ ] ¿Con cuánta anticipación se puede reservar? (por ejemplo, hasta 12 meses)
-- [ ] Horarios de check-in y check-out (se muestran junto al resumen)
+- [x] Estadía máxima: no hay
+- [x] Anticipación: hasta 12 meses (decisión del equipo; la familia puede cambiarla en `content/`)
+- [ ] Horarios de check-in y check-out: `PENDIENTE` (se muestran junto al resumen cuando existan)
 
 ## SEO
 - No aplica: el calendario es interactivo y no se indexa. El SEO de la página lo define la spec 002.
@@ -47,6 +47,8 @@ Hoy, para saber si una cabaña está libre hay que escribir y esperar a que la f
 - Bloquear fechas mientras alguien llena el formulario (las solicitudes pendientes **no** ocupan noches; solo las aprobadas).
 - Sincronizar con Booking o Airbnb.
 
-## Preguntas abiertas
-- ¿Hasta cuántos meses hacia adelante se puede consultar?
-- ¿Las solicitudes **pendientes** deberían verse como "En revisión" para desanimar duplicados, o es mejor que solo se vean las aprobadas (propuesta actual)?
+## Decisiones (antes: preguntas abiertas)
+- **Estadía mínima:** 5 noches. **Máxima:** no hay.
+- **Horizonte:** se puede navegar hasta 12 meses después del mes actual. El botón "Mes siguiente" se desactiva en el último mes (valor `mesesHaciaAdelante: 12` en `content/`).
+- **Solicitudes pendientes:** **no** se muestran ni ocupan noches; solo las aprobadas. Así no se exponen datos de solicitudes, y las que estén en conflicto se resuelven al aprobar (spec 005).
+- **Pruebas:** los escenarios BDD corren contra Firebase Emulator con datos ficticios precargados (noches ocupadas conocidas) y una fecha fija, para que el resultado no dependa del día en que se ejecutan.
