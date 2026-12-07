@@ -1,4 +1,5 @@
 import '../../../../core/domain/fallos.dart';
+import '../../../../core/domain/fecha.dart';
 import '../../../../core/domain/result.dart';
 import '../entities/reserva_gestionada.dart';
 import '../entities/sesion_familia.dart';
@@ -19,13 +20,24 @@ class AprobarSolicitud {
       return const Fallo(ErrorInesperado('Solo se aprueban solicitudes pendientes'));
     }
     final resultado = await _panel.aprobar(sesion, reserva);
-    if (resultado case Fallo(error: NochesOcupadas())) {
-      final solicitud = reserva.solicitud;
-      return switch (await _panel.nochesOcupadas(solicitud.cabanaId, solicitud.rango.cadaNoche)) {
-        Exito(:final valor) => Fallo(NochesOcupadas(valor)),
-        Fallo() => const Fallo(NochesOcupadas({})),
-      };
-    }
-    return resultado;
+    return switch (resultado) {
+      Fallo(error: NochesOcupadas()) => Fallo(NochesOcupadas(await _ocupadas(reserva) ?? const {})),
+      // En producción las reglas pueden rechazar (403) antes de revisar la
+      // precondición: si hay noches ocupadas, el conflicto es la causa.
+      Fallo(error: ErrorInesperado()) => switch (await _ocupadas(reserva)) {
+        final ocupadas? when ocupadas.isNotEmpty => Fallo(NochesOcupadas(ocupadas)),
+        _ => resultado,
+      },
+      _ => resultado,
+    };
+  }
+
+  /// Noches de [reserva] que ya están ocupadas; `null` si no se pudo consultar.
+  Future<Set<Fecha>?> _ocupadas(ReservaGestionada reserva) async {
+    final solicitud = reserva.solicitud;
+    return switch (await _panel.nochesOcupadas(solicitud.cabanaId, solicitud.rango.cadaNoche)) {
+      Exito(:final valor) => valor,
+      Fallo() => null,
+    };
   }
 }
