@@ -29,7 +29,7 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Test + impl: `AutenticacionRepositoryFirebase` y `PanelRepositoryFirestore` (commit de aprobar con N noches, rechazar, conversión de documentos)
 
 ## Presentation
-- [ ] Test + impl: `PanelViewModel` (inicio de sesión, sin acceso, listas, confirmar/cancelar, conflicto, rechazar, cerrar sesión, sesión expirada)
+- [x] Test + impl: `PanelViewModel` (inicio de sesión, sin acceso, listas, confirmar/cancelar, conflicto, rechazar, cerrar sesión, sesión expirada)
 - [ ] Test de componente + impl: `InicioSesionView` y `PanelView` (etiquetas, `dl` por solicitud, diálogo, texto escapado)
 - [ ] Impl: `PanelFamilia` (`@client`, foco y Escape), `PanelPage`, ruta `/panel`, `di_cliente.dart`
 
