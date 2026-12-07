@@ -89,6 +89,11 @@ Se localiza por rol y texto: `getByRole('article')` filtrado por el nombre de la
 - **Un `h2` con el enlace dentro de cada tarjeta**, en vez de hacer clicable toda la tarjeta: cada tarjeta tiene un único enlace con nombre accesible ("Casa de Piedra"), que es lo que pide el criterio 3.
 - **Imágenes provisionales SVG** por cabaña (igual que en la 001), con un `alt` que dice que son provisionales.
 
+## Ajustes durante la implementación
+- `formatos.dart` vive en `lib/features/cabanas/presentation/` y no en `lib/core/presentation/`: recibe `PrecioEstadia`, que es de cabañas, y `core` no debe depender de una feature.
+- `NoEncontradaPage` vive en `lib/core/` porque no es de una feature en particular.
+- **Bug detectado por el BDD (criterio 5):** Jaspr agrega `<base href="/">` al documento, así que un enlace `href="#disponibilidad"` llevaba a `/#disponibilidad` (la página de inicio). El enlace ahora usa la ruta completa `/cabanas/<id>#disponibilidad`, y el step BDD comprueba que la URL sea la de una cabaña. Cualquier enlace a un ancla dentro de la misma página debe usar la ruta completa.
+
 ## Riesgos
 
 - Mientras el contenido tenga `PENDIENTE`, no se fusiona a `main` (igual que en la 001), salvo que se decida lo contrario.

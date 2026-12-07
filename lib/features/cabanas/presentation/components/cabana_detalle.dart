@@ -19,7 +19,8 @@ class CabanaDetalle extends StatelessComponent {
         span(classes: 'cabana-precio', [.text(textoPrecio(cabana.precio))]),
         span([.text(textoEstadiaMinima(cabana.estadiaMinimaNoches))]),
       ]),
-      a(href: '#disponibilidad', classes: 'cabana-boton', [.text('Consultar disponibilidad')]),
+      // Ruta completa: Jaspr agrega <base href="/"> y "#disponibilidad" llevaría al inicio.
+      a(href: '/cabanas/${cabana.id}#disponibilidad', classes: 'cabana-boton', [.text('Consultar disponibilidad')]),
       section([
         h2([.text('Descripción')]),
         p([.text(cabana.descripcion)]),

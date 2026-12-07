@@ -1,16 +1,35 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
-/// Página `/cabanas` provisional para que el botón "Reservar" de la spec 001
-/// tenga destino. La reemplaza el catálogo real de la spec 002.
+import '../../domain/entities/catalogo_cabanas.dart';
+import '../components/cabana_card.dart';
+
+/// Página `/cabanas`: las cabañas del lodge para compararlas.
 class CabanasPage extends StatelessComponent {
-  const CabanasPage({super.key});
+  const CabanasPage({required this.catalogo, super.key});
+
+  final CatalogoCabanas catalogo;
 
   @override
   Component build(BuildContext context) {
-    return main_([
-      Document.head(title: 'Cabañas – Tree Tops Lodge', meta: {'description': 'Cabañas del lodge Tree Tops.'}),
+    return main_(classes: 'pagina', [
+      Document.head(title: catalogo.seo.titulo, meta: {'description': catalogo.seo.descripcion}),
       h1([.text('Cabañas')]),
+      div(classes: 'cabanas-lista', [
+        for (final cabana in catalogo.cabanas) CabanaCard(cabana: cabana),
+      ]),
     ]);
   }
+
+  @css
+  static List<StyleRule> get styles => [
+    css('.pagina').styles(
+      width: 100.percent,
+      maxWidth: 70.rem,
+      padding: .all(2.rem),
+      margin: .symmetric(horizontal: .auto),
+      boxSizing: .borderBox,
+    ),
+    css('.cabanas-lista').styles(display: .grid, gap: .all(1.5.rem)),
+  ];
 }

@@ -6,38 +6,38 @@ Orden: BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 
 ## Preparación
 - [x] Rama `feature/002-cabanas` (rebasada sobre `feature/001-home`)
-- [ ] `refactor:` mover `Imagen` y `Seo` a `lib/core/domain/` (los tests de la 001 siguen en verde)
-- [ ] `content/cabanas.json` con las 3 cabañas (nombres, precios, estadía mínima; el resto `PENDIENTE`)
-- [ ] Imágenes provisionales en `web/images/cabanas/`
+- [x] `refactor:` mover `Imagen` y `Seo` a `lib/core/domain/` (los tests de la 001 siguen en verde)
+- [x] `content/cabanas.json` con las 3 cabañas (nombres, precios, estadía mínima; el resto `PENDIENTE`)
+- [x] Imágenes provisionales en `web/images/cabanas/`
 
 ## BDD
-- [ ] Quitar `@pendiente` de `features/cabanas.feature`
-- [ ] Steps nuevos en `features/steps/cabanas.steps.ts`; `npm run bdd` en rojo por la razón correcta
+- [x] Quitar `@pendiente` de `features/cabanas.feature`
+- [x] Steps nuevos en `features/steps/cabanas.steps.ts`; `npm run bdd` en rojo por la razón correcta
 
 ## Domain
-- [ ] Test: `PrecioEstadia` rechaza valores ≤ 0
-- [ ] Test: `Cabana` rechaza un id que no es slug, sin fotos o con estadía mínima < 1
-- [ ] Test: `CatalogoCabanas` rechaza ids repetidos
-- [ ] Implementación: `PrecioEstadia`, `Cabana`, `CatalogoCabanas`
-- [ ] Test: `ObtenerCatalogoCabanas` y `ObtenerCabana` (existente → cabaña; inexistente → `null`) con un repositorio simulado
-- [ ] Implementación: `CabanaRepository`, `ObtenerCatalogoCabanas`, `ObtenerCabana`
+- [x] Test: `PrecioEstadia` rechaza valores ≤ 0
+- [x] Test: `Cabana` rechaza un id que no es slug, sin fotos o con estadía mínima < 1
+- [x] Test: `CatalogoCabanas` rechaza ids repetidos
+- [x] Implementación: `PrecioEstadia`, `Cabana`, `CatalogoCabanas`
+- [x] Test: `ObtenerCatalogoCabanas` y `ObtenerCabana` (existente → cabaña; inexistente → `null`) con un repositorio simulado
+- [x] Implementación: `CabanaRepository`, `ObtenerCatalogoCabanas`, `ObtenerCabana`
 
 ## Data
-- [ ] Test: `CatalogoCabanasModel.fromJsonString` con `test/fixtures/cabanas.json` y error claro si falta un campo (con su ruta)
-- [ ] Test: `content/cabanas.json` real es válido y tiene las 3 cabañas con sus precios
-- [ ] Test: `CabanaRepositoryImpl` lee el archivo una sola vez (caché)
-- [ ] Implementación: modelo, datasource y repositorio
+- [x] Test: `CatalogoCabanasModel.fromJsonString` con `test/fixtures/cabanas.json` y error claro si falta un campo (con su ruta)
+- [x] Test: `content/cabanas.json` real es válido y tiene las 3 cabañas con sus precios
+- [x] Test: `CabanaRepositoryImpl` lee el archivo una sola vez (caché)
+- [x] Implementación: modelo, datasource y repositorio
 
 ## Presentation
-- [ ] Test: `textoPrecio` y `textoCapacidad`
-- [ ] Test de componente: `CabanaCard` (nombre enlazado al detalle, foto con `alt`, capacidad, precio)
-- [ ] Test de componente: `CabanaDetalle` (descripción, capacidad, comodidades, precio, estadía mínima, fotos con `alt`, enlace a `#disponibilidad`)
-- [ ] Implementación: formatos, `CabanaCard`, `CabanaDetalle`, `SeccionDisponibilidad`
-- [ ] Implementación: `CabanasPage`, `CabanaDetallePage`, `NoEncontradaPage` con su `Document.head`
-- [ ] Rutas generadas desde el catálogo en `lib/app/app.dart`; `main.server.dart` async; dependencias en `lib/app/di.dart`
+- [x] Test: `textoPrecio` y `textoCapacidad`
+- [x] Test de componente: `CabanaCard` (nombre enlazado al detalle, foto con `alt`, capacidad, precio)
+- [x] Test de componente: `CabanaDetalle` (descripción, capacidad, comodidades, precio, estadía mínima, fotos con `alt`, enlace a `#disponibilidad`)
+- [x] Implementación: formatos, `CabanaCard`, `CabanaDetalle`, `SeccionDisponibilidad`
+- [x] Implementación: `CabanasPage`, `CabanaDetallePage`, `NoEncontradaPage` con su `Document.head`
+- [x] Rutas generadas desde el catálogo en `lib/app/app.dart`; `main.server.dart` async; dependencias en `lib/app/di.dart`
 
 ## Cierre
-- [ ] `npm run bdd` en verde (sin `@pendiente`)
-- [ ] `.\scripts\verificar.ps1` en verde
+- [x] `npm run bdd` en verde (sin `@pendiente`)
+- [x] `.\scripts\verificar.ps1` en verde
 - [ ] PR abierto con enlace a la spec (auto-revisión documentada: proyecto individual)
 - [ ] Antes del merge a `main`: ningún `PENDIENTE` en `content/cabanas.json`

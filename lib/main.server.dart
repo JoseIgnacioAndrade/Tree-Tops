@@ -11,11 +11,12 @@ import 'package:jaspr/server.dart';
 // Imports the [App] component.
 import 'app/app.dart';
 import 'app/di.dart';
+import 'features/cabanas/domain/usecases/obtener_catalogo_cabanas.dart';
 
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'main.server.options.dart';
 
-void main() {
+Future<void> main() async {
   // Initializes the server environment with the generated default options.
   Jaspr.initializeApp(
     options: defaultServerOptions,
@@ -23,6 +24,9 @@ void main() {
 
   // Registra las dependencias (composition root) antes de construir la app.
   configurarDependencias();
+
+  // Las rutas de las cabañas se generan a partir del catálogo (plan 002).
+  final catalogo = await sl<ObtenerCatalogoCabanas>()();
 
   // Starts the app.
   //
@@ -49,7 +53,7 @@ void main() {
           fontSize: 4.rem,
         ),
       ],
-      body: App(),
+      body: App(catalogo: catalogo),
     ),
   );
 }

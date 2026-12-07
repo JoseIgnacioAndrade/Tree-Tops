@@ -72,7 +72,10 @@ void main() {
     testComponents('enlaza a la sección de disponibilidad de la misma cabaña', (tester) async {
       tester.pumpComponent(CabanaDetalle(cabana: cabana));
 
-      expect(find.byComponentPredicate((c) => c is a && c.href == '/cabanas/cabana-uno#disponibilidad'), findsOneComponent);
+      expect(
+        find.byComponentPredicate((c) => c is a && c.href == '/cabanas/cabana-uno#disponibilidad'),
+        findsOneComponent,
+      );
       expect(find.text('Consultar disponibilidad'), findsOneComponent);
       expect(find.byComponentPredicate((c) => c is section && c.id == 'disponibilidad'), findsOneComponent);
     });

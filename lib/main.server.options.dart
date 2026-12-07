@@ -8,6 +8,12 @@ import 'package:jaspr/server.dart';
 import 'package:tree_tops_web/app/app.dart' as _app;
 import 'package:tree_tops_web/core/header.dart' as _header;
 import 'package:tree_tops_web/core/theme.dart' as _theme;
+import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_card.dart'
+    as _cabana_card;
+import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_detalle.dart'
+    as _cabana_detalle;
+import 'package:tree_tops_web/features/cabanas/presentation/pages/cabanas_page.dart'
+    as _cabanas_page;
 import 'package:tree_tops_web/features/home/presentation/components/hero_section.dart'
     as _hero_section;
 
@@ -33,6 +39,9 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._theme.styles,
     ..._app.App.styles,
     ..._header.Header.styles,
+    ..._cabana_card.CabanaCard.styles,
+    ..._cabana_detalle.CabanaDetalle.styles,
+    ..._cabanas_page.CabanasPage.styles,
     ..._hero_section.HeroSection.styles,
   ],
 );
