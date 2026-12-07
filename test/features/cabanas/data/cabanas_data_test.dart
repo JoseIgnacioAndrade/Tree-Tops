@@ -41,7 +41,7 @@ void main() {
 
     test('el error dice qué campo falta y en qué cabaña', () {
       const json = '''
-        {"seo": {"titulo": "T", "descripcion": "D"},
+        {"seo": {"titulo": "T", "descripcion": "D"}, "mesesHaciaAdelante": 12,
          "cabanas": [{"id": "uno", "nombre": "Uno", "descripcion": "D", "capacidad": 2,
                       "comodidades": [], "precio": {"noches": 5}, "estadiaMinimaNoches": 5,
                       "fotos": [{"ruta": "/a.webp", "alt": "A"}], "metaDescripcion": "M"}]}''';

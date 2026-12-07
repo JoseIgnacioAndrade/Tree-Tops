@@ -152,8 +152,7 @@ class DisponibilidadViewModel {
         puedeIrAnterior: desde > 0,
         puedeIrSiguiente: desde < mesesHaciaAdelante,
         urlReserva: switch (evaluacion) {
-          Valida(:final rango) =>
-            '/reservar?cabana=$cabanaId&llegada=${rango.llegada}&salida=${rango.salida}',
+          Valida(:final rango) => '/reservar?cabana=$cabanaId&llegada=${rango.llegada}&salida=${rango.salida}',
           _ => null,
         },
         ocupadas: ocupadas,

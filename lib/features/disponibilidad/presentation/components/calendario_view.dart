@@ -58,11 +58,14 @@ class CalendarioView extends StatelessComponent {
         button(type: .button, disabled: !estado.puedeIrSiguiente, onClick: alMesSiguiente, [.text('Mes siguiente')]),
       ]),
       div(classes: 'calendario-dias', [
-        for (final inicial in _diasSemana) span(classes: 'calendario-semana', attributes: {'aria-hidden': 'true'}, [.text(inicial)]),
+        for (final inicial in _diasSemana)
+          span(classes: 'calendario-semana', attributes: {'aria-hidden': 'true'}, [.text(inicial)]),
         for (var i = 1; i < estado.mes.diaSemanaDelPrimero; i++) span([]),
         for (final dia in estado.mes.dias) _dia(estado, dia),
       ]),
-      _aviso([p([.text(_mensaje(estado.evaluacion))])]),
+      _aviso([
+        p([.text(_mensaje(estado.evaluacion))]),
+      ]),
       button(
         type: .button,
         classes: 'calendario-continuar',
@@ -119,7 +122,11 @@ class CalendarioView extends StatelessComponent {
       css('.calendario-dias').styles(
         display: .grid,
         gap: .all(0.25.rem),
-        gridTemplate: GridTemplate(columns: GridTracks([GridTrack.repeat(TrackRepeat(7), [GridTrack(TrackSize.fr(1))])])),
+        gridTemplate: GridTemplate(
+          columns: GridTracks([
+            GridTrack.repeat(TrackRepeat(7), [GridTrack(TrackSize.fr(1))]),
+          ]),
+        ),
         textAlign: .center,
       ),
       css('.calendario-dia', [
@@ -137,7 +144,9 @@ class CalendarioView extends StatelessComponent {
         css('&.ocupada').styles(color: const Color('#5c1a1a'), backgroundColor: const Color('#f3dede')),
         css('&.seleccionado').styles(color: Colors.white, backgroundColor: const Color('#01589B')),
         css('&:disabled').styles(color: const Color('#767676'), backgroundColor: const Color('#f2f2f2')),
-        css('&:focus-visible').styles(outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black)),
+        css('&:focus-visible').styles(
+          outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+        ),
       ]),
       css('.calendario-ocupada').styles(fontSize: 0.7.rem),
       css('.calendario-continuar').styles(margin: .only(top: 1.rem)),
