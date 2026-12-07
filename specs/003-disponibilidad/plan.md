@@ -105,6 +105,14 @@ También se ajusta `estoy en la página {string}` para comparar solo la **ruta**
 - **Emulador también en el BDD** en lugar de simular Firestore con `page.route`: prueba la integración real (formato de `batchGet` y reglas). `page.route` solo se usa para simular la caída de red (criterio 8).
 - **Sin `package:intl`**: una dependencia menos para 12 nombres de meses.
 
+## Ajustes durante la implementación
+- **El plan B de la fecha no hizo falta:** `page.clock.setFixedTime` sí controla `DateTime.now()` del Dart compilado a JavaScript. No hay ningún `?hoy=` ni ningún modo de prueba en el código de producción.
+- `EvaluarSeleccion` recibe una `Seleccion` (entidad con la regla de cómo se eligen llegada y salida), en lugar de dos fechas sueltas.
+- En el pre-render, el `@client` dibuja "Cargando…" y solo consulta Firestore en el navegador (`kIsWeb`), porque el servidor no tiene las dependencias de `di_cliente.dart`.
+- `mesesHaciaAdelante` es un dato de `CatalogoCabanas` (`content/cabanas.json`, raíz), no de cada cabaña.
+- `universal_web` pasa a ser dependencia directa (para `window.location` al continuar).
+- `npm audit`: `tar` (alta) llega por `firebase-tools` y solo se corrige en `tar` 8. Es un riesgo aceptado para una herramienta de desarrollo; se documenta en `docs/seguridad.md`.
+
 ## Riesgos
 
 - El emulador agrega unos 10–20 s al BDD y requiere Java. En el CI se resuelve con `setup-java`.

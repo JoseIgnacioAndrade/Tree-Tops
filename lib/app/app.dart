@@ -39,7 +39,8 @@ class App extends StatelessComponent {
           for (final cabana in catalogo.cabanas)
             Route(
               path: '/cabanas/${cabana.id}',
-              builder: (context, state) => CabanaDetallePage(cabana: cabana),
+              builder: (context, state) =>
+                  CabanaDetallePage(cabana: cabana, mesesHaciaAdelante: catalogo.mesesHaciaAdelante),
             ),
           Route(path: '/404.html', builder: (context, state) => const NoEncontradaPage()),
         ],

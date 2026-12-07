@@ -29,8 +29,7 @@ CalendarioListo listo({
 Finder botonConEtiqueta(String etiqueta) =>
     find.byComponentPredicate((c) => c is button && c.attributes?['aria-label'] == etiqueta);
 
-Finder boton(String texto) =>
-    find.ancestor(of: find.text(texto), matching: find.byType(button));
+Finder boton(String texto) => find.ancestor(of: find.text(texto), matching: find.byType(button));
 
 bool desactivado(Finder finder) => (finder.evaluate().single.component as button).disabled;
 
