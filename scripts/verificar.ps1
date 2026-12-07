@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Ejecuta los mismos chequeos que el CI: formato, análisis, tests, build y BDD.
+  Ejecuta los mismos chequeos que el CI: formato, análisis, tests, build, reglas de Firestore y BDD.
 
 .EXAMPLE
   .\scripts\verificar.ps1
@@ -23,6 +23,7 @@ Chequeo 'Formato'                      { dart format --output=none --set-exit-if
 Chequeo 'Análisis estático'            { dart analyze }
 Chequeo 'Tests unitarios/componentes'  { dart test }
 Chequeo 'Build del sitio'              { jaspr build }
+Chequeo 'Reglas de Firestore'          { npm run reglas }
 
 # Con CI=1, Playwright sirve build/jaspr (lo mismo que se despliega)
 $env:CI = '1'

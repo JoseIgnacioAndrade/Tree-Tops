@@ -7,12 +7,12 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 ## Preparación
 - [x] Rama `feature/004-reserva` (rebasada sobre `feature/003-disponibilidad`)
 - [x] Capacidad de las cabañas en `content/cabanas.json` (opción A: 4, 8 y 3)
-- [ ] `@firebase/rules-unit-testing` y `firebase` como devDependencies (versiones fijas) + `npm audit`
+- [x] `@firebase/rules-unit-testing` y `firebase` como devDependencies (versiones fijas) + `npm audit`
 
 ## Reglas de Firestore (TDD de reglas)
-- [ ] Tests en `firestore-tests/reglas.test.mjs` (crear válida; no leer, no actualizar, no estado distinto de pendiente, no campos extra, no < 5 noches, no huéspedes fuera de rango, no sin contacto, no escribir `ocupacion`) → rojo
-- [ ] Reglas de `reservas` en `firestore.rules` → verde
-- [ ] Script `npm run reglas`; agregarlo a `verificar.ps1` y al CI
+- [x] Tests en `firestore-tests/reglas.test.mjs` (crear válida; no leer, no actualizar, no estado distinto de pendiente, no campos extra, no < 5 noches, no huéspedes fuera de rango, no sin contacto, no escribir `ocupacion`) → rojo
+- [x] Reglas de `reservas` en `firestore.rules` → verde
+- [x] Script `npm run reglas`; agregarlo a `verificar.ps1` y al CI
 
 ## BDD
 - [ ] Quitar `@pendiente` y agregar `@emulador` a `features/reserva.feature`

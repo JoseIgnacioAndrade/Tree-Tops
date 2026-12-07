@@ -55,6 +55,9 @@ jobs:
       - name: Navegador para BDD
         run: npx playwright install --with-deps chromium
 
+      - name: Reglas de Firestore (Firebase Emulator)
+        run: npm run reglas
+
       - name: Escenarios de aceptación (BDD con Firebase Emulator)
         run: npm run bdd:emulador
         env:
