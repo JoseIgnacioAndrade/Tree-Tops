@@ -1,0 +1,80 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr_test/jaspr_test.dart';
+import 'package:tree_tops_web/core/domain/imagen.dart';
+import 'package:tree_tops_web/features/cabanas/domain/entities/cabana.dart';
+import 'package:tree_tops_web/features/cabanas/domain/entities/precio_estadia.dart';
+import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_card.dart';
+import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_detalle.dart';
+
+void main() {
+  final cabana = Cabana(
+    id: 'cabana-uno',
+    nombre: 'Cabaña Uno',
+    descripcion: 'Descripción ficticia uno',
+    capacidad: 4,
+    comodidades: const ['Chimenea ficticia', 'Baño ficticio'],
+    precio: PrecioEstadia(dolares: 100, noches: 5),
+    estadiaMinimaNoches: 5,
+    fotos: [
+      Imagen(ruta: '/images/a.webp', alt: 'Foto ficticia A'),
+      Imagen(ruta: '/images/b.webp', alt: 'Foto ficticia B'),
+    ],
+    metaDescripcion: 'Meta',
+  );
+
+  Finder imagen(String ruta, String alt) =>
+      find.byComponentPredicate((c) => c is img && c.src == ruta && c.alt == alt);
+
+  group('CabanaCard', () {
+    testComponents('es un article con el nombre como h2 enlazado al detalle', (tester) async {
+      tester.pumpComponent(CabanaCard(cabana: cabana));
+
+      expect(find.tag('article'), findsOneComponent);
+      final enlace = find.byComponentPredicate((c) => c is a && c.href == '/cabanas/cabana-uno');
+      expect(find.descendant(of: find.tag('h2'), matching: enlace), findsOneComponent);
+      expect(find.text('Cabaña Uno'), findsOneComponent);
+    });
+
+    testComponents('muestra la primera foto, la capacidad y el precio', (tester) async {
+      tester.pumpComponent(CabanaCard(cabana: cabana));
+
+      expect(imagen('/images/a.webp', 'Foto ficticia A'), findsOneComponent);
+      expect(imagen('/images/b.webp', 'Foto ficticia B'), findsNothing);
+      expect(find.text('Hasta 4 huéspedes'), findsOneComponent);
+      expect(find.text(r'$100 por 5 noches'), findsOneComponent);
+    });
+  });
+
+  group('CabanaDetalle', () {
+    testComponents('muestra descripción, capacidad, precio y estadía mínima', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(find.text('Descripción ficticia uno'), findsOneComponent);
+      expect(find.text('Hasta 4 huéspedes'), findsOneComponent);
+      expect(find.text(r'$100 por 5 noches'), findsOneComponent);
+      expect(find.text('Estadía mínima: 5 noches'), findsOneComponent);
+    });
+
+    testComponents('muestra las comodidades como lista', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(find.descendant(of: find.tag('ul'), matching: find.tag('li')), findsNComponents(2));
+      expect(find.text('Chimenea ficticia'), findsOneComponent);
+    });
+
+    testComponents('muestra todas las fotos con su texto alternativo', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(imagen('/images/a.webp', 'Foto ficticia A'), findsOneComponent);
+      expect(imagen('/images/b.webp', 'Foto ficticia B'), findsOneComponent);
+    });
+
+    testComponents('enlaza a la sección de disponibilidad', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(find.byComponentPredicate((c) => c is a && c.href == '#disponibilidad'), findsOneComponent);
+      expect(find.text('Consultar disponibilidad'), findsOneComponent);
+      expect(find.byComponentPredicate((c) => c is section && c.id == 'disponibilidad'), findsOneComponent);
+    });
+  });
+}
