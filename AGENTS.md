@@ -14,7 +14,9 @@ Documentación actual de Jaspr para consultar: https://jaspr.site/llms.txt. Para
 ## Arquitectura (Clean Architecture + SOLID)
 - Estructura: `lib/features/<f>/{domain,data,presentation}` y lo compartido en `lib/core/`.
 - `domain` es **Dart puro**: entidades, interfaces de repositorio y casos de uso. Nunca importa `package:jaspr` ni nada de `data`.
-- `data` implementa las interfaces de `domain`. La fuente de contenido inicial es `content/`.
+- `data` implementa las interfaces de `domain`. El contenido (cabañas, textos) viene de `content/`; las reservas y la ocupación, de **Cloud Firestore por REST** (`package:http`, con `http.Client` inyectado para pruebas). Ver `docs/arquitectura.md`.
+- Los casos de uso devuelven `Result<T>` (`Exito`/`Fallo`); no lances excepciones entre capas.
+- Interactividad con MVVM: un ViewModel en Dart puro por cada componente `@client`, con estado `sealed`.
 - `presentation` (páginas y componentes Jaspr) depende solo de **casos de uso**.
 - Un caso de uso = una clase con un único método `call()`.
 - La inyección de dependencias se hace solo en el composition root, `lib/app/di.dart` (con `get_it`).
