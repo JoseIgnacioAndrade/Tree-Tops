@@ -12,13 +12,13 @@ const _base = 'http://127.0.0.1:8085/v1';
 const _proyecto = 'demo-treetops';
 const _documentos = 'projects/$_proyecto/databases/(default)/documents';
 
-FirestoreRestClient cliente(MockClient http, {Duration timeout = const Duration(seconds: 10)}) =>
-    FirestoreRestClient(http, urlBase: _base, proyecto: _proyecto, timeout: timeout);
+FirestoreRestClient cliente(MockClient servidor, {Duration timeout = const Duration(seconds: 10)}) =>
+    FirestoreRestClient(servidor, urlBase: _base, proyecto: _proyecto, timeout: timeout);
 
 void main() {
   test('batchGet envía las rutas completas y devuelve los documentos encontrados', () async {
     late http.Request enviada;
-    final http = MockClient((request) async {
+    final servidor = MockClient((request) async {
       enviada = request;
       return http.Response(
         jsonEncode([
@@ -39,7 +39,9 @@ void main() {
       );
     });
 
-    final resultado = await cliente(http).batchGet(['ocupacion/casa-del-arbol_2027-01-10', 'ocupacion/casa-del-arbol_2027-01-11']);
+    final resultado = await cliente(
+      servidor,
+    ).batchGet(['ocupacion/casa-del-arbol_2027-01-10', 'ocupacion/casa-del-arbol_2027-01-11']);
 
     expect(enviada.method, 'POST');
     expect(enviada.url.toString(), '$_base/$_documentos:batchGet');
@@ -56,45 +58,45 @@ void main() {
 
   test('una lista vacía no hace ninguna petición', () async {
     var peticiones = 0;
-    final http = MockClient((_) async {
+    final servidor = MockClient((_) async {
       peticiones++;
       return http.Response('[]', 200);
     });
 
-    final resultado = await cliente(http).batchGet([]);
+    final resultado = await cliente(servidor).batchGet([]);
 
     expect((resultado as Exito).valor, isEmpty);
     expect(peticiones, 0);
   });
 
   test('un error del servidor es ErrorInesperado', () async {
-    final http = MockClient((_) async => http.Response('{"error": "interno"}', 500));
+    final servidor = MockClient((_) async => http.Response('{"error": "interno"}', 500));
 
-    final resultado = await cliente(http).batchGet(['ocupacion/x']);
+    final resultado = await cliente(servidor).batchGet(['ocupacion/x']);
 
     expect((resultado as Fallo).error, isA<ErrorInesperado>());
   });
 
   test('un error de red es SinConexion', () async {
-    final http = MockClient((_) async => throw http.ClientException('sin red'));
+    final servidor = MockClient((_) async => throw http.ClientException('sin red'));
 
-    final resultado = await cliente(http).batchGet(['ocupacion/x']);
+    final resultado = await cliente(servidor).batchGet(['ocupacion/x']);
 
     expect((resultado as Fallo).error, isA<SinConexion>());
   });
 
   test('si la respuesta tarda más que el timeout es SinConexion', () async {
-    final http = MockClient((_) => Completer<http.Response>().future);
+    final servidor = MockClient((_) => Completer<http.Response>().future);
 
-    final resultado = await cliente(http, timeout: const Duration(milliseconds: 20)).batchGet(['ocupacion/x']);
+    final resultado = await cliente(servidor, timeout: const Duration(milliseconds: 20)).batchGet(['ocupacion/x']);
 
     expect((resultado as Fallo).error, isA<SinConexion>());
   });
 
   test('una respuesta con formato desconocido es ErrorInesperado', () async {
-    final http = MockClient((_) async => http.Response('{"no": "es una lista"}', 200));
+    final servidor = MockClient((_) async => http.Response('{"no": "es una lista"}', 200));
 
-    final resultado = await cliente(http).batchGet(['ocupacion/x']);
+    final resultado = await cliente(servidor).batchGet(['ocupacion/x']);
 
     expect((resultado as Fallo).error, isA<ErrorInesperado>());
   });

@@ -85,8 +85,9 @@ void main() {
   group('ConsultarDisponibilidad', () {
     test('devuelve las noches ocupadas del repositorio', () async {
       final repositorio = _RepositorioMock();
-      when(() => repositorio.nochesOcupadas('casa-del-arbol', Mes(2027, 1)))
-          .thenAnswer((_) async => Exito({f('2027-01-10')}));
+      when(
+        () => repositorio.nochesOcupadas('casa-del-arbol', Mes(2027, 1)),
+      ).thenAnswer((_) async => Exito({f('2027-01-10')}));
 
       final resultado = await ConsultarDisponibilidad(repositorio)('casa-del-arbol', Mes(2027, 1));
 
