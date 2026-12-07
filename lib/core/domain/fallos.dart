@@ -1,3 +1,5 @@
+import 'fecha.dart';
+
 /// Fallos esperables que la interfaz debe saber mostrar.
 sealed class FalloApp {
   const FalloApp();
@@ -27,4 +29,32 @@ final class DatosInvalidos extends FalloApp {
   const DatosInvalidos(this.errores);
 
   final Map<Enum, String> errores;
+}
+
+/// Correo o contraseña incorrectos (nunca se dice cuál de los dos).
+final class CredencialesInvalidas extends FalloApp {
+  const CredencialesInvalidas();
+}
+
+/// Demasiados intentos fallidos de inicio de sesión: hay que esperar.
+final class DemasiadosIntentos extends FalloApp {
+  const DemasiadosIntentos();
+}
+
+/// La cuenta inició sesión pero no tiene permiso (no es de la familia).
+final class SinAcceso extends FalloApp {
+  const SinAcceso();
+}
+
+/// El token de la sesión venció (dura una hora): hay que volver a entrar.
+final class SesionExpirada extends FalloApp {
+  const SesionExpirada();
+}
+
+/// Al aprobar, alguna noche ya estaba ocupada. [noches] son las ocupadas
+/// (puede estar vacío si no se pudieron consultar).
+final class NochesOcupadas extends FalloApp {
+  const NochesOcupadas(this.noches);
+
+  final Set<Fecha> noches;
 }

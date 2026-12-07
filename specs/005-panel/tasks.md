@@ -18,10 +18,10 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Steps en `features/steps/panel.steps.ts` (y los helpers del calendario pasan a `features/soporte/`); `npm run bdd:emulador` en rojo
 
 ## Domain
-- [ ] Test + impl: `IniciarSesionFamilia` (correcta, credenciales inválidas, sin acceso, errores de red)
-- [ ] Test + impl: `ListarSolicitudes` (tres listas, pendientes ordenadas por llegada)
-- [ ] Test + impl: `AprobarSolicitud` (éxito, conflicto con las noches ocupadas, solo pendientes, sesión expirada)
-- [ ] Test + impl: `RechazarSolicitud`
+- [x] Test + impl: `IniciarSesionFamilia` (correcta, credenciales inválidas, sin acceso, errores de red)
+- [x] Test + impl: `ListarSolicitudes` (tres listas, pendientes ordenadas por llegada)
+- [x] Test + impl: `AprobarSolicitud` (éxito, conflicto con las noches ocupadas, solo pendientes, sesión expirada)
+- [x] Test + impl: `RechazarSolicitud`
 
 ## Data
 - [ ] Refactor + tests: `FirestoreRestClient` con `token`, `consultar` y `commit` (`crearDocumento` sigue en verde)
