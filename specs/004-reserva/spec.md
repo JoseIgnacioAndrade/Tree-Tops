@@ -1,6 +1,6 @@
 # Spec 004 – Solicitud de reserva
 
-- **Estado:** Borrador
+- **Estado:** Aprobada
 - **Rama:** `feature/004-reserva`
 - **Ruta(s):** `/reservar?cabana=<id>&llegada=AAAA-MM-DD&salida=AAAA-MM-DD` (formulario `@client`)
 
@@ -31,14 +31,14 @@ Cuando el huésped ya eligió la cabaña y las fechas, necesita enviar su pedido
 ## Requisitos no funcionales
 - **Validación en dos niveles:** en `domain` (caso de uso `SolicitarReserva`) y en las **reglas de Firestore** (los campos y tipos permitidos, longitudes máximas, `estado == 'pendiente'` y **salida − llegada ≥ 5 días**). Nunca se confía solo en la interfaz.
 - **Datos mínimos:** se pide solo lo necesario para contactar al huésped. El visitante solo puede **crear** solicitudes; nunca leer las suyas ni las de otros.
-- **Contacto:** se exige un correo **o** un teléfono (al menos uno). *(Ver preguntas abiertas.)*
+- **Contacto:** se exige un correo **o** un teléfono (al menos uno). Si falta ninguno de los dos, se muestra "Escribe un correo o un teléfono".
 - Límites de longitud: nombre ≤ 80, mensaje ≤ 500 caracteres. El texto se muestra escapado en el panel (sin HTML).
 - En desarrollo, en la demo y en las pruebas **solo se usan datos ficticios** (Firebase Emulator).
 
 ## Contenido necesario (lo aporta la familia)
-- [ ] Texto del aviso de privacidad (qué datos se guardan y para qué)
-- [ ] Texto del mensaje de confirmación (por ejemplo, "Te escribiremos en menos de 24 h")
-- [ ] Política de cancelación o de depósito, si se quiere mostrar antes de enviar
+- [ ] Texto del aviso de privacidad: `PENDIENTE` (mientras tanto, un texto provisional del equipo que dice qué datos se guardan y para qué)
+- [ ] Tiempo de respuesta para el mensaje de confirmación: `PENDIENTE` (mientras tanto: "La familia revisará tu solicitud y te contactará")
+- [ ] Política de cancelación o de depósito: `PENDIENTE` (no se muestra hasta que exista)
 
 ## SEO
 - Título: "Solicitar reserva – Tree Tops Lodge"
@@ -50,9 +50,9 @@ Cuando el huésped ya eligió la cabaña y las fechas, necesita enviar su pedido
 - Que el huésped pueda consultar o cancelar su solicitud.
 - Protección anti-spam avanzada (CAPTCHA, App Check). Se evaluará en `docs/seguridad.md`.
 
-## Preguntas abiertas
-- ¿Se exige correo **y** teléfono, o basta con uno de los dos?
-- ¿Se pide el país o la nacionalidad del huésped?
-- Para más de 5 noches: ¿se muestra un total proporcional calculado ($81, $99 y $70 por noche) o solo "La familia te confirmará el precio total" (propuesta actual)?
-- ¿Cuánto tarda normalmente la familia en responder? (Se usa en el mensaje de confirmación.)
-- ¿El botón de la página de inicio (spec 001, criterio 4) debe llevar a `/cabanas` en lugar de a `/contacto`, ya que la reserva empieza al elegir una cabaña?
+## Decisiones (antes: preguntas abiertas)
+- **Contacto:** basta con correo **o** teléfono (al menos uno).
+- **País o nacionalidad:** no se piden (datos mínimos).
+- **Más de 5 noches:** no se calcula un total; se muestra "La familia te confirmará el precio total".
+- **Página de inicio:** el botón "Reservar" lleva a `/cabanas` (spec 001, ya actualizada).
+- **Pruebas:** contra Firebase Emulator, con datos ficticios y la misma fecha fija que en la spec 003.
