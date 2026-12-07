@@ -8,7 +8,7 @@
     {
       "id": "casa-del-arbol",
       "nombre": "Casa del Árbol",
-      "descripcion": "PENDIENTE",
+      "descripcion": "Estamos ubicados a tan solo 35 minutos de Quito. Ofrecemos privacidad y relajación conviviendo directamente con la naturaleza y en medio de un lugar accesible y único. La Casa del Árbol es atravesada por tres grandes árboles de guaba, y está completamente rodeada por arbustos y patios divididos en donde se puede jugar, pasear, y relajarse. Además disponemos de diversos ambientes y espacios para compartir en familia, en un entorno selvático y natural. Ven a la Casa del Árbol!",
       "capacidad": 4,
       "comodidades": [
         "PENDIENTE"
@@ -20,11 +20,11 @@
       "estadiaMinimaNoches": 5,
       "fotos": [
         {
-          "ruta": "/images/cabanas/casa-del-arbol-provisional.svg",
-          "alt": "Foto provisional de la Casa del Árbol (pendiente)"
+          "ruta": "/images/cabanas/casa-del-arbol-terraza.webp",
+          "alt": "La Casa del Árbol vista desde abajo: terraza de madera oscura con baranda y una hamaca naranja, entre las ramas de grandes árboles de guaba"
         }
       ],
-      "metaDescripcion": "PENDIENTE"
+      "metaDescripcion": "Casa del Árbol en Tree Tops, a 35 minutos de Quito: atravesada por tres árboles de guaba, con privacidad, naturaleza y espacios para la familia."
     },
     {
       "id": "casa-de-piedra",
