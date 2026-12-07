@@ -60,7 +60,8 @@ Then('todas las fotos tienen texto alternativo', async ({ page }) => {
 });
 
 Then('veo la sección de disponibilidad', async ({ page }) => {
-  await expect(page).toHaveURL(/#disponibilidad$/);
+  // La sección debe estar en la página de una cabaña, no en otra página.
+  await expect(page).toHaveURL(/\/cabanas\/[a-z0-9-]+#disponibilidad$/);
   await expect(page.getByRole('heading', { name: 'Disponibilidad', exact: true })).toBeVisible();
 });
 

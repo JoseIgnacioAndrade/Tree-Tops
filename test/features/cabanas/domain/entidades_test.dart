@@ -73,14 +73,26 @@ void main() {
     const seo = Seo(titulo: 'Cabañas', descripcion: 'Descripción');
 
     test('busca una cabaña por id', () {
-      final catalogo = CatalogoCabanas(cabanas: [cabanaDePrueba(id: 'uno'), cabanaDePrueba(id: 'dos')], seo: seo);
+      final catalogo = CatalogoCabanas(
+        cabanas: [
+          cabanaDePrueba(id: 'uno'),
+          cabanaDePrueba(id: 'dos'),
+        ],
+        seo: seo,
+      );
       expect(catalogo.buscar('dos')?.id, 'dos');
       expect(catalogo.buscar('tres'), isNull);
     });
 
     test('rechaza ids repetidos', () {
       expect(
-        () => CatalogoCabanas(cabanas: [cabanaDePrueba(id: 'uno'), cabanaDePrueba(id: 'uno')], seo: seo),
+        () => CatalogoCabanas(
+          cabanas: [
+            cabanaDePrueba(id: 'uno'),
+            cabanaDePrueba(id: 'uno'),
+          ],
+          seo: seo,
+        ),
         throwsArgumentError,
       );
     });

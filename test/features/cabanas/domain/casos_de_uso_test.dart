@@ -13,7 +13,10 @@ class _CabanaRepositoryMock extends Mock implements CabanaRepository {}
 void main() {
   late _CabanaRepositoryMock repositorio;
   final catalogo = CatalogoCabanas(
-    cabanas: [cabanaDePrueba(id: 'uno'), cabanaDePrueba(id: 'dos')],
+    cabanas: [
+      cabanaDePrueba(id: 'uno'),
+      cabanaDePrueba(id: 'dos'),
+    ],
     seo: const Seo(titulo: 'Cabañas', descripcion: 'Descripción'),
   );
 

@@ -22,8 +22,7 @@ void main() {
     metaDescripcion: 'Meta',
   );
 
-  Finder imagen(String ruta, String alt) =>
-      find.byComponentPredicate((c) => c is img && c.src == ruta && c.alt == alt);
+  Finder imagen(String ruta, String alt) => find.byComponentPredicate((c) => c is img && c.src == ruta && c.alt == alt);
 
   group('CabanaCard', () {
     testComponents('es un article con el nombre como h2 enlazado al detalle', (tester) async {
@@ -69,10 +68,11 @@ void main() {
       expect(imagen('/images/b.webp', 'Foto ficticia B'), findsOneComponent);
     });
 
-    testComponents('enlaza a la sección de disponibilidad', (tester) async {
+    // Jaspr agrega <base href="/">: un href "#disponibilidad" llevaría a "/#disponibilidad".
+    testComponents('enlaza a la sección de disponibilidad de la misma cabaña', (tester) async {
       tester.pumpComponent(CabanaDetalle(cabana: cabana));
 
-      expect(find.byComponentPredicate((c) => c is a && c.href == '#disponibilidad'), findsOneComponent);
+      expect(find.byComponentPredicate((c) => c is a && c.href == '/cabanas/cabana-uno#disponibilidad'), findsOneComponent);
       expect(find.text('Consultar disponibilidad'), findsOneComponent);
       expect(find.byComponentPredicate((c) => c is section && c.id == 'disponibilidad'), findsOneComponent);
     });
