@@ -8,8 +8,8 @@
 | Archivo generado | Qué hacemos |
 |---|---|
 | `lib/main.server.dart` | Llama a `configurarDependencias()` antes de `runApp`. Cambia `title` y estilos globales. |
-| `lib/app.dart` | Pasa a `lib/app/app.dart`. Router con `/` y `/contacto`. Se quita `/about`. |
-| `lib/components/header.dart` | Se deja tal cual (lo rediseña la spec 002-layout-navegacion), con los enlaces cambiados a Inicio y Contacto. |
+| `lib/app.dart` | Pasa a `lib/app/app.dart`. Router con `/` y `/cabanas`. Se quita `/about`. |
+| `lib/components/header.dart` | Se deja tal cual (su rediseño queda para más adelante), con los enlaces cambiados a Inicio y Cabañas. |
 | `lib/pages/home.dart`, `lib/pages/about.dart`, `lib/components/counter.dart` | Se borran (ejemplos de Jaspr). |
 | `lib/constants/theme.dart` | Se mueve a `lib/core/theme.dart`. |
 
@@ -51,8 +51,8 @@ Formato de `content/home.json`:
 
 | Ruta | Página | Componentes | ¿`@client`? |
 |---|---|---|---|
-| `/` | `HomePage` (`AsyncStatelessComponent`): llama a `ObtenerContenidoHome` y define `Document.head(title:, meta: {'description': ...})` | `HeroSection(contenido)`: `h1`, frase, `img` con `alt`, enlace a `/contacto` | No: todo es contenido estático |
-| `/contacto` | `ContactoPage` provisional (`lib/features/contacto/presentation/pages/`) con un `h1` "Contacto" | — | No |
+| `/` | `HomePage` (`AsyncStatelessComponent`): llama a `ObtenerContenidoHome` y define `Document.head(title:, meta: {'description': ...})` | `HeroSection(contenido)`: `h1`, frase, `img` con `alt`, enlace a `/cabanas` | No: todo es contenido estático |
+| `/cabanas` | `CabanasPage` provisional (`lib/features/cabanas/presentation/pages/`) con un `h1` "Cabañas" | — | No |
 
 `HeroSection` recibe la entidad ya cargada: es un componente puro y se prueba con `testComponents` sin mocks de archivos.
 
@@ -66,7 +66,7 @@ Formato de `content/home.json`:
 
 - **Leer el contenido en el pre-render con `dart:io`**, en vez de incrustarlo como constante de Dart: la familia edita un JSON sin tocar código. Funciona porque en modo static las páginas sin `@client` solo se ejecutan durante `jaspr build` / `jaspr serve`.
 - **Sin `@client` en la home**: el ejemplo de Jaspr la marca como `@client` por el contador; nosotros no tenemos interactividad y así no se envía JavaScript.
-- `/contacto` provisional para que el criterio 4 sea verificable; la página real es la spec 006.
+- `/cabanas` provisional para que el criterio 4 sea verificable; la página real es la spec 002, que la reemplaza.
 
 ## Riesgos
 

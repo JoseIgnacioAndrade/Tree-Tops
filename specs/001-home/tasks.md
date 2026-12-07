@@ -26,11 +26,11 @@ Orden: BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 - [ ] Implementación: `HomeLocalDataSource` (lee `content/home.json`) y `HomeRepositoryImpl`
 
 ## Presentation
-- [ ] Test de componente: `HeroSection` muestra título, frase, imagen con `alt` y enlace "Reservar" a `/contacto`
+- [ ] Test de componente: `HeroSection` muestra título, frase, imagen con `alt` y enlace "Reservar" a `/cabanas`
 - [ ] Implementación: `HeroSection`
 - [ ] Implementación: `HomePage` con `Document.head(title:, meta: {'description': ...})`
-- [ ] `ContactoPage` provisional
-- [ ] Rutas `/` y `/contacto` registradas en `lib/app/app.dart`; dependencias en `lib/app/di.dart`
+- [ ] `CabanasPage` provisional (la reemplaza la spec 002)
+- [ ] Rutas `/` y `/cabanas` registradas en `lib/app/app.dart`; dependencias en `lib/app/di.dart`
 
 ## Cierre
 - [ ] `npm run bdd` en verde (sin `@pendiente`)
