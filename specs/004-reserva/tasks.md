@@ -1,12 +1,12 @@
 # Tareas 004 – Solicitud de reserva
 
-- **Estado:** Borrador (se aprueba junto con el [plan](plan.md))
+- **Estado:** Aprobado
 
 Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 
 ## Preparación
 - [x] Rama `feature/004-reserva` (rebasada sobre `feature/003-disponibilidad`)
-- [ ] Capacidad de las cabañas en `content/cabanas.json` (opción A) o criterio 4 `@pendiente` (opción B)
+- [x] Capacidad de las cabañas en `content/cabanas.json` (opción A: 4, 8 y 3)
 - [ ] `@firebase/rules-unit-testing` y `firebase` como devDependencies (versiones fijas) + `npm audit`
 
 ## Reglas de Firestore (TDD de reglas)

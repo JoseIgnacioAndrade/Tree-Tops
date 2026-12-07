@@ -37,7 +37,7 @@ El lodge tiene **3 cabañas**: **Casa del Árbol**, **Casa de Piedra** y **Caba�
 - [x] Precio total por 5 noches (USD): Casa del Árbol $405 · Casa de Piedra $495 · Cabaña Ilaló $350
 - [x] Estadía mínima: 5 noches (las tres cabañas)
 - [ ] Descripción de cada cabaña (2–4 oraciones)
-- [ ] Capacidad máxima de huéspedes de cada cabaña
+- [x] Capacidad máxima de huéspedes de cada cabaña: Casa del Árbol 4, Casa de Piedra 8, Cabaña Ilaló 3
 - [ ] Comodidades de cada cabaña (camas, baño, cocina, vista, etc.)
 - [ ] 3–6 fotos por cabaña (horizontales, mín. 1600 px de ancho)
 

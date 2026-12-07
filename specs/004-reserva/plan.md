@@ -1,15 +1,12 @@
 # Plan 004 – Solicitud de reserva
 
-- **Estado:** Borrador (se aprueba después de aprobar la [spec](spec.md))
+- **Estado:** Aprobado
 - Parte de la spec 003: `/reservar` recibe `?cabana=&llegada=&salida=` desde "Continuar con la reserva". Reutiliza `Fecha`, `RangoFechas`, `Result`, `FirestoreRestClient`, `DisponibilidadRepository` y `di_cliente.dart`.
 - Es el **flujo principal** del MVP y la primera feature que **escribe** en Firestore.
 
-## ⚠️ Decisión pendiente: capacidad de las cabañas
+## Capacidad de las cabañas (decidido: opción A)
 
-El criterio 4 ("Esta cabaña admite hasta N huéspedes") necesita la capacidad de cada cabaña, y las tres están en `null` (PENDIENTE). Hay dos opciones:
-
-- **A (recomendada):** que me des la capacidad de cada cabaña. Es un dato real del lodge y no se puede inventar.
-- **B:** mientras sea `null`, solo se aplica un tope general de 20 huéspedes en las reglas (contra abusos, no es un dato del lodge), el formulario no muestra límite y el escenario del criterio 4 queda `@pendiente` hasta tener el dato.
+La familia dio la capacidad de cada cabaña: **Casa del Árbol 4, Casa de Piedra 8 y Cabaña Ilaló 3** huéspedes. Se guarda en `content/cabanas.json` y el dominio valida el criterio 4 con ese dato. Las reglas aplican además un tope general de 20 huéspedes, como protección contra abusos.
 
 ## Cómo se guarda una solicitud (decisiones técnicas)
 
