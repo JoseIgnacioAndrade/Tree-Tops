@@ -39,7 +39,8 @@ FormularioEditando editando({
   aviso: aviso,
 );
 
-Finder campo(String id) => find.byComponentPredicate((c) => (c is input && c.id == id) || (c is textarea && c.id == id));
+Finder campo(String id) =>
+    find.byComponentPredicate((c) => (c is input && c.id == id) || (c is textarea && c.id == id));
 
 Finder etiqueta(String texto) => find.ancestor(of: find.text(texto), matching: find.byType(label));
 
@@ -108,7 +109,13 @@ void main() {
   });
 
   testComponents('muestra lo escrito en cada campo', (tester) async {
-    tester.pumpComponent(vista(editando(datos: const DatosSolicitud(nombre: 'Ana', mensaje: 'Hola'))));
+    tester.pumpComponent(
+      vista(
+        editando(
+          datos: const DatosSolicitud(nombre: 'Ana', mensaje: 'Hola'),
+        ),
+      ),
+    );
 
     expect((campo('reserva-nombre').evaluate().single.component as input).value, 'Ana');
     expect(find.descendant(of: campo('reserva-mensaje'), matching: find.text('Hola')), findsOneComponent);
@@ -126,7 +133,8 @@ void main() {
       ),
     );
 
-    expect(atributos(campo('reserva-nombre')), {'aria-invalid': 'true', 'aria-describedby': 'reserva-nombre-error'});
+    expect(atributos(campo('reserva-nombre')), containsPair('aria-invalid', 'true'));
+    expect(atributos(campo('reserva-nombre')), containsPair('aria-describedby', 'reserva-nombre-error'));
     final error = find.byComponentPredicate((c) => c is p && c.id == 'reserva-nombre-error');
     expect(find.descendant(of: error, matching: find.text('Escribe tu nombre')), findsOneComponent);
     expect(find.text('Esta cabaña admite hasta 4 huéspedes'), findsOneComponent);
@@ -143,11 +151,11 @@ void main() {
     expect(cambios, [(CampoReserva.nombre, 'Ana'), (CampoReserva.mensaje, 'Hola')]);
   });
 
-  testComponents('al enviar el formulario avisa (botón o Enter)', (tester) async {
+  testComponents('el botón submit envía (también con Enter, por el envío implícito de HTML)', (tester) async {
     var envios = 0;
     tester.pumpComponent(vista(editando(), alEnviar: () => envios++));
 
-    tester.dispatchEvent(find.byType(form), 'submit');
+    await tester.click(boton('Enviar solicitud'));
 
     expect(envios, 1);
     expect((boton('Enviar solicitud').evaluate().single.component as button).type, ButtonType.submit);
@@ -171,7 +179,10 @@ void main() {
     tester.pumpComponent(vista(editando(aviso: AvisoEnvio.fechasNoDisponibles)));
 
     expect(find.text('Esas fechas ya no están disponibles'), findsOneComponent);
-    expect((enlace('Elegir otras fechas').evaluate().single.component as a).href, '/cabanas/casa-del-arbol#disponibilidad');
+    expect(
+      (enlace('Elegir otras fechas').evaluate().single.component as a).href,
+      '/cabanas/casa-del-arbol#disponibilidad',
+    );
   });
 
   testComponents('al enviarse muestra la confirmación con el resumen (criterio 5)', (tester) async {

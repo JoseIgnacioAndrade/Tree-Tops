@@ -25,6 +25,11 @@ sealed class EstadoFormulario {
   const EstadoFormulario();
 }
 
+/// Antes de que el navegador lea los parámetros (pre-render en el servidor).
+final class FormularioCargando extends EstadoFormulario {
+  const FormularioCargando();
+}
+
 /// Criterio 9: faltan la cabaña o las fechas, o no son válidas.
 final class FormularioSinParametros extends EstadoFormulario {
   const FormularioSinParametros();
