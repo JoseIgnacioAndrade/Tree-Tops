@@ -166,6 +166,23 @@ void main() {
       expect(((resultado as Fallo).error as NochesOcupadas).noches, isEmpty);
     });
 
+    test('ante un error inesperado revisa las noches: si hay ocupadas, es un conflicto', () async {
+      // En producción las reglas pueden responder 403 antes que la precondición.
+      when(() => panel.aprobar(sesion, pendiente)).thenAnswer((_) async => const Fallo(ErrorInesperado('403')));
+      when(() => panel.nochesOcupadas(any(), any())).thenAnswer((_) async => Exito({f('2027-01-14')}));
+
+      final resultado = await AprobarSolicitud(panel)(sesion, pendiente);
+
+      expect(((resultado as Fallo).error as NochesOcupadas).noches, {f('2027-01-14')});
+    });
+
+    test('ante un error inesperado sin noches ocupadas, propaga el error', () async {
+      when(() => panel.aprobar(sesion, pendiente)).thenAnswer((_) async => const Fallo(ErrorInesperado('403')));
+      when(() => panel.nochesOcupadas(any(), any())).thenAnswer((_) async => const Exito({}));
+
+      expect(((await AprobarSolicitud(panel)(sesion, pendiente)) as Fallo).error, isA<ErrorInesperado>());
+    });
+
     test('solo aprueba solicitudes pendientes', () async {
       final aprobada = reserva('r2', estado: EstadoReserva.aprobada);
 
