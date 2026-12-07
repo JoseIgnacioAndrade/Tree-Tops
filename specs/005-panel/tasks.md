@@ -24,9 +24,9 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Test + impl: `RechazarSolicitud`
 
 ## Data
-- [ ] Refactor + tests: `FirestoreRestClient` con `token`, `consultar` y `commit` (`crearDocumento` sigue en verde)
-- [ ] Test + impl: `FirebaseAuthRestClient` (cuerpo, éxito, cada código de error, red)
-- [ ] Test + impl: `AutenticacionRepositoryFirebase` y `PanelRepositoryFirestore` (commit de aprobar con N noches, rechazar, conversión de documentos)
+- [x] Refactor + tests: `FirestoreRestClient` con `token`, `consultar` y `commit` (`crearDocumento` sigue en verde)
+- [x] Test + impl: `FirebaseAuthRestClient` (cuerpo, éxito, cada código de error, red)
+- [x] Test + impl: `AutenticacionRepositoryFirebase` y `PanelRepositoryFirestore` (commit de aprobar con N noches, rechazar, conversión de documentos)
 
 ## Presentation
 - [ ] Test + impl: `PanelViewModel` (inicio de sesión, sin acceso, listas, confirmar/cancelar, conflicto, rechazar, cerrar sesión, sesión expirada)

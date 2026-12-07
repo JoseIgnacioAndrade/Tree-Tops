@@ -58,3 +58,10 @@ final class NochesOcupadas extends FalloApp {
 
   final Set<Fecha> noches;
 }
+
+/// Falló una precondición de un `commit` (un documento ya existía o no
+/// existía). Lo produce la capa de datos; cada repositorio lo traduce a un
+/// fallo de su dominio (doble envío en la 004, [NochesOcupadas] en la 005).
+final class PrecondicionFallida extends FalloApp {
+  const PrecondicionFallida();
+}
