@@ -1,0 +1,71 @@
+{
+  "seo": {
+    "titulo": "Cabañas – Tree Tops Lodge",
+    "descripcion": "PENDIENTE"
+  },
+  "cabanas": [
+    {
+      "id": "casa-del-arbol",
+      "nombre": "Casa del Árbol",
+      "descripcion": "PENDIENTE",
+      "capacidad": null,
+      "comodidades": [
+        "PENDIENTE"
+      ],
+      "precio": {
+        "dolares": 405,
+        "noches": 5
+      },
+      "estadiaMinimaNoches": 5,
+      "fotos": [
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-provisional.svg",
+          "alt": "Foto provisional de la Casa del Árbol (pendiente)"
+        }
+      ],
+      "metaDescripcion": "PENDIENTE"
+    },
+    {
+      "id": "casa-de-piedra",
+      "nombre": "Casa de Piedra",
+      "descripcion": "PENDIENTE",
+      "capacidad": null,
+      "comodidades": [
+        "PENDIENTE"
+      ],
+      "precio": {
+        "dolares": 495,
+        "noches": 5
+      },
+      "estadiaMinimaNoches": 5,
+      "fotos": [
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-provisional.svg",
+          "alt": "Foto provisional de la Casa de Piedra (pendiente)"
+        }
+      ],
+      "metaDescripcion": "PENDIENTE"
+    },
+    {
+      "id": "cabana-ilalo",
+      "nombre": "Cabaña Ilaló",
+      "descripcion": "PENDIENTE",
+      "capacidad": null,
+      "comodidades": [
+        "PENDIENTE"
+      ],
+      "precio": {
+        "dolares": 350,
+        "noches": 5
+      },
+      "estadiaMinimaNoches": 5,
+      "fotos": [
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-provisional.svg",
+          "alt": "Foto provisional de la Cabaña Ilaló (pendiente)"
+        }
+      ],
+      "metaDescripcion": "PENDIENTE"
+    }
+  ]
+}
