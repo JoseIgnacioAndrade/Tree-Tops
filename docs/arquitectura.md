@@ -131,9 +131,9 @@ La colección `ocupacion` no tiene datos personales, así que se puede leer púb
 
 | Colección | Visitante | Familia (`admins/{uid}` existe) |
 |---|---|---|
-| `reservas` | solo **crear**, con `estado == 'pendiente'`, campos y tipos válidos, tamaños limitados | leer, actualizar el estado |
-| `ocupacion` | leer de a un documento (`get`; sin `list`) | crear (solo al aprobar) y borrar |
-| `admins` | — | leer su propio documento |
+| `reservas` | solo **crear**, con `estado == 'pendiente'`, campos y tipos válidos, tamaños limitados | leer y listar; cambiar **solo** `estado` (de `pendiente` a `aprobada` o `rechazada`) y `decididaEn` |
+| `ocupacion` | leer de a un documento (`get`; sin `list`) | crear, solo en el mismo commit que aprueba la reserva (`getAfter`), dentro de su rango y de su cabaña. Nadie cambia ni borra noches (cancelar está fuera del MVP). |
+| `admins` | — | leer su propio documento (nadie escribe desde el sitio) |
 
 ## 4. Flujo principal
 
