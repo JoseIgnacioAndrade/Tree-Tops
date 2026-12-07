@@ -1,7 +1,5 @@
 # language: es
 # Spec: specs/002-cabanas/spec.md (Aprobada)
-# @pendiente se quita al empezar el ciclo TDD de la feature (rojo).
-@pendiente
 Característica: Catálogo y detalle de las cabañas
   Como huésped potencial
   quiero conocer y comparar las tres cabañas
