@@ -20,6 +20,10 @@ import 'package:tree_tops_web/features/disponibilidad/presentation/components/di
     as _disponibilidad_calendario;
 import 'package:tree_tops_web/features/home/presentation/components/hero_section.dart'
     as _hero_section;
+import 'package:tree_tops_web/features/panel/presentation/components/panel_familia.dart'
+    as _panel_familia;
+import 'package:tree_tops_web/features/panel/presentation/components/panel_familia_view.dart'
+    as _panel_familia_view;
 import 'package:tree_tops_web/features/reservas/presentation/components/formulario_reserva.dart'
     as _formulario_reserva;
 import 'package:tree_tops_web/features/reservas/presentation/components/formulario_reserva_view.dart'
@@ -49,6 +53,10 @@ ServerOptions get defaultServerOptions => ServerOptions(
           'disponibilidad_calendario',
           params: __disponibilidad_calendarioDisponibilidadCalendario,
         ),
+    _panel_familia.PanelFamilia: ClientTarget<_panel_familia.PanelFamilia>(
+      'panel_familia',
+      params: __panel_familiaPanelFamilia,
+    ),
     _formulario_reserva.FormularioReserva:
         ClientTarget<_formulario_reserva.FormularioReserva>(
           'formulario_reserva',
@@ -64,6 +72,7 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._cabanas_page.CabanasPage.styles,
     ..._calendario_view.CalendarioView.styles,
     ..._hero_section.HeroSection.styles,
+    ..._panel_familia_view.PanelFamiliaView.styles,
     ..._formulario_reserva_view.FormularioReservaView.styles,
   ],
 );
@@ -75,6 +84,9 @@ Map<String, Object?> __disponibilidad_calendarioDisponibilidadCalendario(
   'estadiaMinimaNoches': c.estadiaMinimaNoches,
   'mesesHaciaAdelante': c.mesesHaciaAdelante,
 };
+Map<String, Object?> __panel_familiaPanelFamilia(
+  _panel_familia.PanelFamilia c,
+) => {'cabanasJson': c.cabanasJson};
 Map<String, Object?> __formulario_reservaFormularioReserva(
   _formulario_reserva.FormularioReserva c,
 ) => {'cabanasJson': c.cabanasJson};

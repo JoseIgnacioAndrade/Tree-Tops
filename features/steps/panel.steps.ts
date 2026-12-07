@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
 import { botonDia, irAlMes } from '../soporte/calendario';
 
@@ -27,10 +27,12 @@ function seccion(page: Page, nombre: string) {
   return page.getByRole('region', { name: new RegExp(`^${nombre}`) });
 }
 
-function solicitudDe(ambito: Page | ReturnType<Page['locator']>, nombre: string) {
-  return ambito
+/** La solicitud de [nombre] dentro de una sección. El `has` se evalúa dentro de
+ * cada `article`, así que se construye desde la página y no desde la sección. */
+function solicitudDe(lista: Locator, nombre: string) {
+  return lista
     .locator('article')
-    .filter({ has: ambito.getByRole('heading', { level: 3, name: nombre, exact: true }) });
+    .filter({ has: lista.page().getByRole('heading', { level: 3, name: nombre, exact: true }) });
 }
 
 function escapar(texto: string) {

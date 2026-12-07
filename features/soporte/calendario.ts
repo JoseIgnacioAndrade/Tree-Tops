@@ -33,11 +33,18 @@ export function calendario(page: Page) {
   return page.locator('#disponibilidad');
 }
 
-/** Avanza con "Mes siguiente" hasta que se vea el mes de [iso]. */
+/** Avanza con "Mes siguiente" hasta que se vea el mes de [iso]. Antes de cada
+ * clic espera a que el mes actual esté dibujado: si se pulsa mientras carga,
+ * los clics se acumulan y el calendario se pasa de largo. */
 export async function irAlMes(page: Page, iso: string) {
-  const titulo = calendario(page).getByRole('heading', { name: nombreMes(iso), exact: true });
-  for (let i = 0; i < 13 && !(await titulo.isVisible()); i++) {
+  const objetivo = nombreMes(iso);
+  const titulo = calendario(page).getByRole('heading', { level: 3 });
+  for (let i = 0; i < 13; i++) {
+    await expect(titulo).toBeVisible();
+    const actual = (await titulo.textContent()) ?? '';
+    if (actual === objetivo) return;
     await page.getByRole('button', { name: 'Mes siguiente' }).click();
+    await expect(titulo).not.toHaveText(actual);
   }
-  await expect(titulo).toBeVisible();
+  await expect(titulo).toHaveText(objetivo);
 }

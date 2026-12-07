@@ -1,4 +1,5 @@
 import 'package:jaspr/dom.dart';
+import 'package:jaspr_router/jaspr_router.dart';
 import 'package:jaspr_test/jaspr_test.dart';
 import 'package:tree_tops_web/core/header.dart';
 import 'package:tree_tops_web/features/panel/presentation/components/panel_familia.dart';
@@ -18,7 +19,11 @@ void main() {
   });
 
   testComponents('el panel no aparece en el menú público', (tester) async {
-    tester.pumpComponent(const Header());
+    tester.pumpComponent(
+      Router(
+        routes: [Route(path: '/', builder: (context, state) => const Header())],
+      ),
+    );
 
     expect(find.text('Panel'), findsNothing);
     expect(find.byComponentPredicate((c) => c is a && c.href == '/panel'), findsNothing);

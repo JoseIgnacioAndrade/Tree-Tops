@@ -8,6 +8,7 @@ import '../features/cabanas/domain/entities/catalogo_cabanas.dart';
 import '../features/cabanas/presentation/pages/cabana_detalle_page.dart';
 import '../features/cabanas/presentation/pages/cabanas_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
+import '../features/panel/presentation/pages/panel_page.dart';
 import '../features/reservas/presentation/cabanas_reservables_json.dart';
 import '../features/reservas/presentation/pages/reservar_page.dart';
 import 'di.dart';
@@ -47,6 +48,10 @@ class App extends StatelessComponent {
           Route(
             path: '/reservar',
             builder: (context, state) => ReservarPage(cabanasJson: cabanasReservablesAJson(catalogo)),
+          ),
+          Route(
+            path: '/panel',
+            builder: (context, state) => PanelPage(cabanasJson: cabanasReservablesAJson(catalogo)),
           ),
           Route(path: '/404.html', builder: (context, state) => const NoEncontradaPage()),
         ],
