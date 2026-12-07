@@ -12,15 +12,18 @@ class Header extends StatelessComponent {
     var activePath = context.url;
 
     return header([
-      nav(attributes: {'aria-label': 'Principal'}, [
-        for (var route in [
-          (label: 'Inicio', path: '/'),
-          (label: 'Cabañas', path: '/cabanas'),
-        ])
-          div(classes: activePath == route.path ? 'active' : null, [
-            Link(to: route.path, child: .text(route.label)),
-          ]),
-      ]),
+      nav(
+        attributes: {'aria-label': 'Principal'},
+        [
+          for (var route in [
+            (label: 'Inicio', path: '/'),
+            (label: 'Cabañas', path: '/cabanas'),
+          ])
+            div(classes: activePath == route.path ? 'active' : null, [
+              Link(to: route.path, child: .text(route.label)),
+            ]),
+        ],
+      ),
     ]);
   }
 

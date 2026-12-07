@@ -1,5 +1,10 @@
 import 'package:get_it/get_it.dart';
 
+import '../features/home/data/datasources/home_local_data_source.dart';
+import '../features/home/data/repositories/home_repository_impl.dart';
+import '../features/home/domain/repositories/home_repository.dart';
+import '../features/home/domain/usecases/obtener_contenido_home.dart';
+
 /// Composition root del sitio: el único lugar donde se conectan las
 /// implementaciones de `data/` con las interfaces de `domain/`.
 final GetIt sl = GetIt.instance;
@@ -7,12 +12,12 @@ final GetIt sl = GetIt.instance;
 /// Registra las dependencias de todas las features.
 ///
 /// Se llama una sola vez desde `main.server.dart`, antes de `runApp`.
-/// Cada feature agrega aquí sus registros, por ejemplo (spec 001-home):
-///
-/// ```dart
-/// sl
-///   ..registerLazySingleton<HomeLocalDataSource>(HomeLocalDataSource.new)
-///   ..registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(sl()))
-///   ..registerFactory(() => ObtenerContenidoHome(sl()));
-/// ```
-void configurarDependencias() {}
+void configurarDependencias() {
+  if (sl.isRegistered<ObtenerContenidoHome>()) return;
+
+  // Feature 001 – Página de inicio
+  sl
+    ..registerLazySingleton<HomeLocalDataSource>(HomeLocalDataSource.new)
+    ..registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(sl()))
+    ..registerFactory(() => ObtenerContenidoHome(sl()));
+}

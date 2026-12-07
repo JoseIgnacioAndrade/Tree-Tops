@@ -47,7 +47,9 @@ class HeroSection extends StatelessComponent {
           textDecoration: TextDecoration(line: .none),
           backgroundColor: primaryColor,
         ),
-        css('&:focus-visible').styles(outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black)),
+        css('&:focus-visible').styles(
+          outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+        ),
       ]),
     ]),
   ];

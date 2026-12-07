@@ -3,6 +3,9 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
 import '../core/header.dart';
+import '../features/cabanas/presentation/pages/cabanas_page.dart';
+import '../features/home/presentation/pages/home_page.dart';
+import 'di.dart';
 
 /// Componente raíz del sitio: cabecera y rutas.
 ///
@@ -17,7 +20,11 @@ class App extends StatelessComponent {
       const Header(),
       Router(
         routes: [
-          Route(path: '/', title: 'Inicio', builder: (context, state) => main_([])),
+          Route(
+            path: '/',
+            builder: (context, state) => HomePage(obtenerContenido: sl()),
+          ),
+          Route(path: '/cabanas', builder: (context, state) => const CabanasPage()),
         ],
       ),
     ]);
