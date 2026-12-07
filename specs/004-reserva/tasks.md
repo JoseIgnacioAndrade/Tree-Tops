@@ -28,7 +28,7 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Test + impl: `ReservaRepositoryFirestore`
 
 ## Presentation
-- [ ] Test + impl: `FormularioReservaViewModel` (sin parámetros, errores, enviando, enviada, red caída conserva valores, fechas ocupadas, un solo envío con doble acción)
+- [x] Test + impl: `FormularioReservaViewModel` (sin parámetros, errores, enviando, enviada, red caída conserva valores, fechas ocupadas, un solo envío con doble acción)
 - [ ] Test de componente + impl: `FormularioReservaView` (labels, errores asociados, resumen y precio, botón enviando, confirmación)
 - [ ] Impl: `FormularioReserva` (`@client`, foco al primer error), `ReservarPage`, ruta `/reservar`, `di_cliente.dart`
 
