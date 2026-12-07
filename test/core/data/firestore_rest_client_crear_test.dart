@@ -79,7 +79,10 @@ void main() {
 
   test('un error del servidor es ErrorInesperado', () async {
     expect(((await crear(responde(500))) as Fallo).error, isA<ErrorInesperado>());
-    expect(((await crear(MockClient((_) async => http.Response('no es json', 400)))) as Fallo).error, isA<ErrorInesperado>());
+    expect(
+      ((await crear(MockClient((_) async => http.Response('no es json', 400)))) as Fallo).error,
+      isA<ErrorInesperado>(),
+    );
   });
 
   test('sin red o sin respuesta a tiempo es SinConexion', () async {
@@ -87,7 +90,10 @@ void main() {
     expect(((await crear(sinRed)) as Fallo).error, isA<SinConexion>());
 
     final lento = MockClient((_) => Completer<http.Response>().future);
-    final resultado = await cliente(lento, timeout: const Duration(milliseconds: 10)).crearDocumento('reservas/abc', {});
+    final resultado = await cliente(
+      lento,
+      timeout: const Duration(milliseconds: 10),
+    ).crearDocumento('reservas/abc', {});
     expect((resultado as Fallo).error, isA<SinConexion>());
   });
 }

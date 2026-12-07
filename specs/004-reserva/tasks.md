@@ -24,8 +24,8 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Test + impl: `SolicitarReserva` (inválida, fechas ocupadas, éxito, fallo de red) con repositorios simulados
 
 ## Data
-- [ ] Test + impl: `FirestoreRestClient.crearDocumento` (cuerpo del commit, éxito, ya existe, 403, red, timeout)
-- [ ] Test + impl: `ReservaRepositoryFirestore`
+- [x] Test + impl: `FirestoreRestClient.crearDocumento` (cuerpo del commit, éxito, ya existe, 403, red, timeout)
+- [x] Test + impl: `ReservaRepositoryFirestore`
 
 ## Presentation
 - [ ] Test + impl: `FormularioReservaViewModel` (sin parámetros, errores, enviando, enviada, red caída conserva valores, fechas ocupadas, un solo envío con doble acción)
