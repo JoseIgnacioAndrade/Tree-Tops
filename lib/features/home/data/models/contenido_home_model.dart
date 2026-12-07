@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import '../../domain/entities/contenido_home.dart';
-import '../../domain/entities/imagen.dart';
-import '../../domain/entities/seo.dart';
+import '../../../../core/domain/imagen.dart';
+import '../../../../core/domain/seo.dart';
 
 /// Formato de `content/home.json` (ver plan 001).
 class ContenidoHomeModel {

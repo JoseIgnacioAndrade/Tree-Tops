@@ -1,6 +1,6 @@
 # Tareas 002 – Catálogo y detalle de las cabañas
 
-- **Estado:** Borrador (se aprueba junto con el [plan](plan.md))
+- **Estado:** Aprobado
 
 Orden: BDD (rojo) → TDD de adentro hacia afuera → BDD (verde) → refactor.
 

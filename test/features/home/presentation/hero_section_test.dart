@@ -1,8 +1,8 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr_test/jaspr_test.dart';
 import 'package:tree_tops_web/features/home/domain/entities/contenido_home.dart';
-import 'package:tree_tops_web/features/home/domain/entities/imagen.dart';
-import 'package:tree_tops_web/features/home/domain/entities/seo.dart';
+import 'package:tree_tops_web/core/domain/imagen.dart';
+import 'package:tree_tops_web/core/domain/seo.dart';
 import 'package:tree_tops_web/features/home/presentation/components/hero_section.dart';
 
 void main() {

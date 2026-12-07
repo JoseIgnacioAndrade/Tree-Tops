@@ -1,5 +1,5 @@
 import 'package:test/test.dart';
-import 'package:tree_tops_web/features/home/domain/entities/imagen.dart';
+import 'package:tree_tops_web/core/domain/imagen.dart';
 
 void main() {
   group('Imagen', () {

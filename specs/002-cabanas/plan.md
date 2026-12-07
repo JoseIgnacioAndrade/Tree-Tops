@@ -1,6 +1,6 @@
 # Plan 002 – Catálogo y detalle de las cabañas
 
-- **Estado:** Borrador (se aprueba después de aprobar la [spec](spec.md))
+- **Estado:** Aprobado
 - Parte de lo construido en la spec 001: `lib/core/header.dart`, el router en `lib/app/app.dart` y la página provisional `/cabanas`.
 
 ## Restricción de Jaspr que condiciona el diseño
