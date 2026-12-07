@@ -18,7 +18,8 @@ jobs:
 
       - uses: dart-lang/setup-dart@v1
         with:
-          sdk: stable
+          # Misma versión que pubspec.lock (stable 3.14 no resuelve build_web_compilers).
+          sdk: 3.13.1
 
       - uses: actions/setup-node@v4
         with:
