@@ -1,0 +1,15 @@
+{
+  "name": "tree-tops-web-bdd",
+  "private": true,
+  "description": "Pruebas de aceptación (BDD) del sitio Tree Tops con playwright-bdd",
+  "scripts": {
+    "bdd": "bddgen && playwright test",
+    "bdd:ui": "bddgen && playwright test --ui",
+    "bdd:reporte": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "playwright-bdd": "^9.2.1",
+    "serve": "^14.2.8"
+  }
+}

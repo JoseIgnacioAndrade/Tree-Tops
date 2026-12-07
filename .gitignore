@@ -1,0 +1,49 @@
+# Dart / Jaspr
+.dart_tool/
+build/
+
+# Node / Playwright (BDD)
+node_modules/
+.features-gen/
+test-results/
+playwright-report/
+blob-report/
+
+# Firebase
+.firebase/
+*-debug.log
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# IMPORTANTE: no ignorar .agents/ (reglas, skills y workflows del proyecto)
+
+# Temporal de scripts/setup.ps1
+.tmp_jaspr_*/
+
+# --- Agregado por jaspr create ---
+# Files and directories created by pub.
+**/doc/api/
+.packages
+# Conventional directory for build output.
+/build/
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/

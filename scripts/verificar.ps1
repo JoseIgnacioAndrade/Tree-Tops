@@ -1,0 +1,36 @@
+﻿<#
+.SYNOPSIS
+  Ejecuta los mismos chequeos que el CI: formato, análisis, tests, build y BDD.
+
+.EXAMPLE
+  .\scripts\verificar.ps1
+#>
+$ErrorActionPreference = 'Stop'
+Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
+
+function Chequeo([string]$nombre, [scriptblock]$bloque) {
+  Write-Host ""
+  Write-Host "> $nombre" -ForegroundColor Cyan
+  & $bloque
+  if ($LASTEXITCODE -ne 0) {
+    Write-Host "X $nombre falló" -ForegroundColor Red
+    exit 1
+  }
+  Write-Host "OK $nombre" -ForegroundColor Green
+}
+
+Chequeo 'Formato'                      { dart format --output=none --set-exit-if-changed . }
+Chequeo 'Análisis estático'            { dart analyze }
+Chequeo 'Tests unitarios/componentes'  { dart test }
+Chequeo 'Build del sitio'              { jaspr build }
+
+# Con CI=1, Playwright sirve build/jaspr (lo mismo que se despliega)
+$env:CI = '1'
+try {
+  Chequeo 'Escenarios BDD' { npm run bdd }
+} finally {
+  Remove-Item Env:CI -ErrorAction SilentlyContinue
+}
+
+Write-Host ""
+Write-Host 'Todo en verde. Listo para abrir el PR.' -ForegroundColor Green

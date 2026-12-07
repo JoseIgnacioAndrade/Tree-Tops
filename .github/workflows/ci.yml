@@ -1,0 +1,92 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-test:
+    name: build-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Dependencias de Dart
+        run: dart pub get
+
+      - name: Jaspr CLI
+        run: dart pub global activate jaspr_cli
+
+      - name: Formato
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Análisis estático
+        run: dart analyze
+
+      - name: Tests unitarios y de componentes (TDD)
+        run: dart test
+
+      - name: Build del sitio estático
+        run: jaspr build
+
+      - name: Dependencias de Node
+        run: npm ci
+
+      - name: Navegador para BDD
+        run: npx playwright install --with-deps chromium
+
+      - name: Escenarios de aceptación (BDD)
+        run: npm run bdd
+        env:
+          CI: "true"
+
+      - name: Reporte de Playwright
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+      - name: Guardar sitio construido
+        uses: actions/upload-artifact@v4
+        with:
+          name: sitio
+          path: build/jaspr
+          retention-days: 7
+
+  deploy:
+    name: deploy
+    needs: build-test
+    # Se activa cuando configures la variable FIREBASE_PROJECT_ID (ver docs/despliegue.md)
+    if: ${{ vars.FIREBASE_PROJECT_ID != '' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: sitio
+          path: build/jaspr
+
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          # PR -> URL de vista previa temporal | push a main -> producción
+          channelId: ${{ github.event_name == 'push' && 'live' || '' }}

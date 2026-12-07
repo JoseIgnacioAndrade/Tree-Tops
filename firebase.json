@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "public": "build/jaspr",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {
+        "source": "**/*.@(webp|jpg|jpeg|png|svg|woff2|js|css)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      }
+    ]
+  }
+}
