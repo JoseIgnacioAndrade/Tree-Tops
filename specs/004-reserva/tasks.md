@@ -19,9 +19,9 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Steps en `features/steps/reserva.steps.ts`; `npm run bdd:emulador` en rojo
 
 ## Domain
-- [ ] Test + impl: `ValidarSolicitud` (cada regla por campo)
-- [ ] Test + impl: `ParametrosReserva` (válidos, sin cabaña, cabaña inexistente, salida ≤ llegada, fechas pasadas, < mínimo)
-- [ ] Test + impl: `SolicitarReserva` (inválida, fechas ocupadas, éxito, fallo de red) con repositorios simulados
+- [x] Test + impl: `ValidarSolicitud` (cada regla por campo)
+- [x] Test + impl: `ParametrosReserva` (válidos, sin cabaña, cabaña inexistente, salida ≤ llegada, fechas pasadas, < mínimo)
+- [x] Test + impl: `SolicitarReserva` (inválida, fechas ocupadas, éxito, fallo de red) con repositorios simulados
 
 ## Data
 - [ ] Test + impl: `FirestoreRestClient.crearDocumento` (cuerpo del commit, éxito, ya existe, 403, red, timeout)
