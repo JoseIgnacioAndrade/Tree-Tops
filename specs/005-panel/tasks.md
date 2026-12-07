@@ -9,8 +9,8 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Emulador de Auth en `firebase.json` y `--only firestore,auth` en los scripts de npm y en el CI
 
 ## Reglas de Firestore (TDD de reglas)
-- [ ] Tests de `reservas` (leer, listar, aprobar, rechazar), `ocupacion` (crear con `getAfter`, no sobrescribir ni borrar) y `admins` para visitante, cuenta sin acceso y familia → rojo
-- [ ] Reglas con `esFamilia()` → verde
+- [x] Tests de `reservas` (leer, listar, aprobar, rechazar), `ocupacion` (crear con `getAfter`, no sobrescribir ni borrar) y `admins` para visitante, cuenta sin acceso y familia → rojo
+- [x] Reglas con `esFamilia()` → verde
 
 ## BDD
 - [ ] Quitar `@pendiente`, agregar `@emulador @panel` y los antecedentes con la fecha fija en `features/panel.feature`

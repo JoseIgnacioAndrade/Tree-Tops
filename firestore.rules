@@ -5,10 +5,17 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Noches ocupadas (spec 003). Se leen de a una; nunca se listan ni se
-    // escriben desde el navegador.
+    // Noches ocupadas (spec 003). Se leen de a una; nunca se listan.
+    // Solo la familia las crea, y solo en el mismo commit que aprueba la
+    // reserva a la que pertenecen (spec 005). Nadie las cambia ni las borra.
     match /ocupacion/{id} {
       allow get: if true;
+      allow create: if esFamilia() && nocheDeReservaAprobada(id, request.resource.data);
+    }
+
+    // Cuentas de la familia. Se crean a mano en la consola de Firebase.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
     }
 
     // Solicitudes de reserva (spec 004). Un visitante solo puede CREAR una
@@ -17,6 +24,36 @@ service cloud.firestore {
     // en content/); aquí solo hay un tope general contra abusos.
     match /reservas/{id} {
       allow create: if solicitudValida(request.resource.data);
+      // Panel (spec 005): la familia lee y decide; solo cambia estado y decididaEn.
+      allow read: if esFamilia();
+      allow update: if esFamilia() && decisionValida(resource.data, request.resource.data);
+    }
+
+    function esFamilia() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function decisionValida(antes, despues) {
+      return antes.estado == 'pendiente'
+        && despues.estado in ['aprobada', 'rechazada']
+        && despues.decididaEn == request.time
+        && despues.diff(antes).affectedKeys().hasOnly(['estado', 'decididaEn']);
+    }
+
+    // La noche pertenece a una reserva que queda aprobada en este mismo commit
+    // (getAfter), es de su cabaña y cae entre su llegada (incluida) y su salida
+    // (excluida). Las fechas AAAA-MM-DD se pueden comparar como texto.
+    function nocheDeReservaAprobada(id, n) {
+      let reserva = getAfter(/databases/$(database)/documents/reservas/$(n.reservaId)).data;
+      return n.keys().hasOnly(['cabanaId', 'fecha', 'reservaId'])
+        && n.keys().hasAll(['cabanaId', 'fecha', 'reservaId'])
+        && esFecha(n.fecha)
+        && id == n.cabanaId + '_' + n.fecha
+        && reserva.estado == 'aprobada'
+        && reserva.cabanaId == n.cabanaId
+        && n.fecha >= reserva.llegada
+        && n.fecha < reserva.salida;
     }
 
     function solicitudValida(d) {
