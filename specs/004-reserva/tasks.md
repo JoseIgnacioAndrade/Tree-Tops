@@ -15,8 +15,8 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 - [x] Script `npm run reglas`; agregarlo a `verificar.ps1` y al CI
 
 ## BDD
-- [ ] Quitar `@pendiente` y agregar `@emulador` a `features/reserva.feature`
-- [ ] Steps en `features/steps/reserva.steps.ts`; `npm run bdd:emulador` en rojo
+- [x] Quitar `@pendiente` y agregar `@emulador` a `features/reserva.feature`
+- [x] Steps en `features/steps/reserva.steps.ts`; `npm run bdd:emulador` en rojo
 
 ## Domain
 - [ ] Test + impl: `ValidarSolicitud` (cada regla por campo)

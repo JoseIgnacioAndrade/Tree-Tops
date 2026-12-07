@@ -2,8 +2,8 @@
 # Spec: specs/004-reserva/spec.md (Aprobada)
 # Datos de prueba (Firebase Emulator): mismos que disponibilidad.feature; "hoy" es 2027-01-05.
 # Solo datos ficticios.
-# @pendiente se quita al empezar el ciclo TDD de la feature (rojo).
-@pendiente
+# Capacidad de la Casa del Árbol: 4 huéspedes (content/cabanas.json).
+@emulador
 Característica: Solicitud de reserva
   Como huésped
   quiero enviar mi solicitud con mis datos de contacto
@@ -38,7 +38,7 @@ Característica: Solicitud de reserva
   Escenario: Pido más huéspedes que la capacidad
     Cuando escribo "99" en el campo "Número de huéspedes"
     Y hago clic en el botón "Enviar solicitud"
-    Entonces veo un error que empieza con "Esta cabaña admite hasta"
+    Entonces veo el error "Esta cabaña admite hasta 4 huéspedes" junto al campo "Número de huéspedes"
 
   # Criterio 5
   Escenario: Envío una solicitud válida
