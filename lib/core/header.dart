@@ -4,6 +4,8 @@ import 'package:jaspr_router/jaspr_router.dart';
 
 import 'theme.dart';
 
+/// Cabecera fija de todas las páginas: nombre del lodge (enlace al inicio)
+/// y navegación principal (spec 006).
 class Header extends StatelessComponent {
   const Header({super.key});
 
@@ -11,65 +13,68 @@ class Header extends StatelessComponent {
   Component build(BuildContext context) {
     var activePath = context.url;
 
-    return header([
-      nav(
-        attributes: {'aria-label': 'Principal'},
-        [
-          for (var route in [
-            (label: 'Inicio', path: '/'),
-            (label: 'Cabañas', path: '/cabanas'),
-          ])
-            div(classes: activePath == route.path ? 'active' : null, [
-              Link(to: route.path, child: .text(route.label)),
-            ]),
-        ],
-      ),
+    return header(classes: 'cabecera', [
+      div(classes: 'cabecera-contenido', [
+        a(href: '/', classes: 'cabecera-marca', [.text('Tree Tops')]),
+        nav(
+          attributes: {'aria-label': 'Principal'},
+          [
+            for (var route in [
+              (label: 'Inicio', path: '/'),
+              (label: 'Cabañas', path: '/cabanas'),
+            ])
+              div(classes: activePath == route.path ? 'active' : null, [
+                Link(to: route.path, child: .text(route.label)),
+              ]),
+          ],
+        ),
+      ]),
     ]);
   }
 
   @css
   static List<StyleRule> get styles => [
-    css('header', [
+    css('.cabecera', [
       css('&').styles(
-        display: .flex,
-        padding: .all(1.em),
-        justifyContent: .center,
+        position: .sticky(top: .zero),
+        zIndex: ZIndex(10),
+        border: .only(bottom: .solid(color: borde, width: 1.px)),
+        raw: {'background-color': 'rgba(14, 23, 18, 0.92)', 'backdrop-filter': 'blur(8px)'},
       ),
-      css('nav', [
+      css('.cabecera-contenido').styles(
+        display: .flex,
+        maxWidth: anchoContenido,
+        padding: .symmetric(vertical: 0.75.rem, horizontal: 1.5.rem),
+        margin: .symmetric(horizontal: .auto),
+        flexWrap: .wrap,
+        alignItems: .center,
+        justifyContent: .spaceBetween,
+        gap: .all(1.rem),
+      ),
+      css('.cabecera-marca').styles(
+        color: dorado,
+        fontFamily: fuenteTitulos,
+        fontSize: 1.75.rem,
+        fontWeight: .w600,
+        textDecoration: TextDecoration(line: .none),
+        letterSpacing: 0.08.em,
+      ),
+      css('nav').styles(display: .flex, gap: .all(0.5.rem)),
+      css('nav a', [
         css('&').styles(
-          display: .flex,
-          height: 3.em,
-          radius: .all(.circular(10.px)),
-          overflow: .clip,
-          justifyContent: .spaceBetween,
-          backgroundColor: primaryColor,
+          display: .block,
+          padding: .symmetric(vertical: 0.5.rem, horizontal: 0.9.rem),
+          radius: .all(.circular(999.px)),
+          color: texto,
+          fontWeight: .w500,
+          textDecoration: TextDecoration(line: .none),
         ),
-        css('a', [
-          css('&').styles(
-            display: .flex,
-            height: 100.percent,
-            padding: .symmetric(horizontal: 2.em),
-            alignItems: .center,
-            color: Colors.white,
-            fontWeight: .w700,
-            textDecoration: TextDecoration(line: .none),
-          ),
-          css('&:hover').styles(
-            backgroundColor: const Color('#0005'),
-          ),
-        ]),
-        css('div.active', [
-          css('&').styles(position: .relative()),
-          css('&::before').styles(
-            content: '',
-            display: .block,
-            position: .absolute(bottom: 0.5.em, left: 20.px, right: 20.px),
-            height: 2.px,
-            radius: .circular(1.px),
-            backgroundColor: Colors.white,
-          ),
-        ]),
+        css('&:hover').styles(color: doradoClaro),
       ]),
+      css('nav div.active a').styles(
+        border: .all(width: 1.px, color: dorado),
+        color: dorado,
+      ),
     ]),
   ];
 }

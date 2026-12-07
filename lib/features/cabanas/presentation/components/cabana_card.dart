@@ -7,18 +7,21 @@ import '../formatos.dart';
 /// Tarjeta de una cabaña en el catálogo. El único enlace es el nombre (h2),
 /// así cada tarjeta tiene un enlace con un nombre accesible claro.
 class CabanaCard extends StatelessComponent {
-  const CabanaCard({required this.cabana, super.key});
+  const CabanaCard({required this.cabana, this.nivelTitulo = 2, super.key});
 
   final Cabana cabana;
+
+  /// `2` en el catálogo (debajo del h1) y `3` dentro de una sección con h2,
+  /// para que los encabezados sigan en orden.
+  final int nivelTitulo;
 
   @override
   Component build(BuildContext context) {
     final foto = cabana.fotos.first;
+    final enlace = [a(href: '/cabanas/${cabana.id}', [.text(cabana.nombre)])];
     return article(classes: 'cabana-card', [
-      img(src: foto.ruta, alt: foto.alt, classes: 'cabana-card-foto'),
-      h2([
-        a(href: '/cabanas/${cabana.id}', [.text(cabana.nombre)]),
-      ]),
+      img(src: foto.ruta, alt: foto.alt, classes: 'cabana-card-foto', loading: MediaLoading.lazy),
+      if (nivelTitulo == 3) h3(enlace) else h2(enlace),
       p([.text(textoCapacidad(cabana.capacidad))]),
       p(classes: 'cabana-precio', [.text(textoPrecio(cabana.precio))]),
     ]);
