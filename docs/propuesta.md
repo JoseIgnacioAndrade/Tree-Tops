@@ -1,12 +1,12 @@
 # Propuesta – Tree Tops: web y reservas para un lodge de 3 cabañas
 
 **Curso:** Programación Asistida de Aplicaciones (USFQ, 2026-10) · **Proyecto final**
-**Equipo:** Jose · *Integrante 2: pendiente*
+**Modalidad:** proyecto **individual** (Jose), según la opción de la sección 2 de las indicaciones. Se mantiene el mismo alcance que en pareja, planteado como un MVP acotado.
 **Repositorio:** *pendiente (enlace de GitHub)*
 
 ## 1. Problema
 
-Tree Tops es un lodge familiar con **3 cabañas**. Hoy las consultas y reservas llegan por canales sueltos (mensajes, llamadas, redes sociales), la familia lleva la disponibilidad a mano y no hay un sitio propio que muestre el lugar. Esto trae tres problemas concretos:
+Tree Tops es un lodge familiar con **3 cabañas**: la Casa del Árbol ($405 por 5 noches), la Casa de Piedra ($495) y la Cabaña Ilaló ($350), con una estadía mínima de 5 noches. Hoy las consultas y reservas llegan por canales sueltos (mensajes, llamadas, redes sociales), la familia lleva la disponibilidad a mano y no hay un sitio propio que muestre el lugar. Esto trae tres problemas concretos:
 
 1. El huésped potencial no puede ver las cabañas ni saber si hay disponibilidad sin escribir y esperar una respuesta.
 2. La familia puede aceptar dos reservas para la misma cabaña y las mismas fechas (*overbooking*), porque la disponibilidad no está en un solo lugar.
