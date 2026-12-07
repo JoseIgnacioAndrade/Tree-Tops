@@ -26,6 +26,7 @@ void main() {
       ).aEntidad();
 
       expect(catalogo.seo.titulo, 'Cabañas – Prueba');
+      expect(catalogo.mesesHaciaAdelante, 6);
       expect(catalogo.cabanas.map((c) => c.id), ['cabana-uno', 'cabana-dos']);
       final uno = catalogo.cabanas.first;
       expect(uno.nombre, 'Cabaña Uno');
@@ -75,6 +76,7 @@ void main() {
           ('cabana-ilalo', 'Cabaña Ilaló', 350, 5, 5),
         ],
       );
+      expect(catalogo.mesesHaciaAdelante, 12);
     });
   });
 }

@@ -84,6 +84,10 @@ void main() {
       expect(catalogo.buscar('tres'), isNull);
     });
 
+    test('rechaza un horizonte de reserva menor que 1 mes', () {
+      expect(() => CatalogoCabanas(cabanas: [cabanaDePrueba()], seo: seo, mesesHaciaAdelante: 0), throwsArgumentError);
+    });
+
     test('rechaza ids repetidos', () {
       expect(
         () => CatalogoCabanas(
