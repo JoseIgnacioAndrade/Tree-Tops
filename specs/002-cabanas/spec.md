@@ -5,23 +5,23 @@
 - **Ruta(s):** `/cabanas`, `/cabanas/<id>`
 
 ## Problema / objetivo
-El lodge tiene **3 cabañas**. Antes de reservar, el huésped necesita compararlas: cómo son, cuántas personas caben y qué incluyen. Hoy eso solo se sabe preguntando. Cada cabaña necesita una página propia que se pueda compartir por WhatsApp y que aparezca en buscadores.
+El lodge tiene **3 cabañas**: **Casa del Árbol**, **Casa de Piedra** y **Cabaña Ilaló**. Antes de reservar, el huésped necesita compararlas: cómo son, cuántas personas caben, qué incluyen y cuánto cuestan. Hoy eso solo se sabe preguntando. Cada cabaña necesita una página propia que se pueda compartir por WhatsApp y que aparezca en buscadores.
 
 ## Usuarios
 - Huésped potencial (nacional / extranjero)
 - Agencias de viaje
 
 ## Historias de usuario
-- Como huésped potencial quiero ver las 3 cabañas en una sola página para compararlas rápidamente.
+- Como huésped potencial quiero ver las 3 cabañas y sus precios en una sola página para compararlas rápidamente.
 - Como huésped potencial quiero abrir el detalle de una cabaña para ver sus fotos, su capacidad y lo que incluye.
 - Como huésped potencial quiero ir desde una cabaña a consultar su disponibilidad para no tener que buscarla de nuevo.
 - Como familia quiero cambiar los textos y las fotos de las cabañas sin tocar el código.
 
 ## Criterios de aceptación
 1. **Dado** que abro `/cabanas`, **entonces** veo el título principal "Cabañas".
-2. **Dado** que abro `/cabanas`, **entonces** veo **3** cabañas y cada una muestra su nombre, una foto con texto alternativo y su capacidad ("Hasta N huéspedes").
+2. **Dado** que abro `/cabanas`, **entonces** veo **3** cabañas y cada una muestra su nombre, una foto con texto alternativo, su capacidad ("Hasta N huéspedes") y su precio ("$<precio> por 5 noches"): Casa del Árbol $405, Casa de Piedra $495 y Cabaña Ilaló $350.
 3. **Dado** que estoy en `/cabanas`, **cuando** hago clic en el nombre de una cabaña, **entonces** llego a `/cabanas/<id>` y el título principal es el nombre de esa cabaña.
-4. **Dado** que abro el detalle de una cabaña, **entonces** veo su descripción, su capacidad, su lista de comodidades y todas sus fotos, cada una con texto alternativo.
+4. **Dado** que abro el detalle de una cabaña, **entonces** veo su descripción, su capacidad, su lista de comodidades, su precio ("$<precio> por 5 noches"), el aviso "Estadía mínima: 5 noches" y todas sus fotos, cada una con texto alternativo.
 5. **Dado** que abro el detalle de una cabaña, **cuando** hago clic en "Consultar disponibilidad", **entonces** llego a la sección de disponibilidad de esa cabaña (spec 003).
 6. **Dado** que abro `/cabanas/<id>` con un id que no existe, **entonces** veo un mensaje de página no encontrada y un enlace para volver a "Cabañas".
 7. **Dado** que abro el detalle de una cabaña, **entonces** el título de la pestaña y la meta description son los de esa cabaña, tomados de `content/cabanas.json`.
@@ -29,16 +29,17 @@ El lodge tiene **3 cabañas**. Antes de reservar, el huésped necesita compararl
 
 ## Requisitos no funcionales
 - Las páginas se pre-renderizan (son HTML estático, sin `@client`).
-- Los datos de las cabañas viven en `content/cabanas.json` y las fotos en `web/images/` (`.webp`). Si se cambia el contenido, no cambia el código.
+- Los precios se guardan en `content/cabanas.json` como **total por 5 noches** en dólares (USD), y la estadía mínima como un dato del contenido (`estadiaMinimaNoches: 5`), no fijo en el código. Los datos de las cabañas viven en `content/cabanas.json` y las fotos en `web/images/` (`.webp`). Si se cambia el contenido, no cambia el código.
 - Hay un solo `h1` por página, los encabezados siguen un orden y todo se puede recorrer con el teclado.
 
 ## Contenido necesario (lo aporta la familia)
-- [ ] Nombre de cada una de las 3 cabañas
+- [x] Nombres: Casa del Árbol, Casa de Piedra, Cabaña Ilaló
+- [x] Precio total por 5 noches (USD): Casa del Árbol $405 · Casa de Piedra $495 · Cabaña Ilaló $350
+- [x] Estadía mínima: 5 noches (las tres cabañas)
 - [ ] Descripción de cada cabaña (2–4 oraciones)
 - [ ] Capacidad máxima de huéspedes de cada cabaña
 - [ ] Comodidades de cada cabaña (camas, baño, cocina, vista, etc.)
 - [ ] 3–6 fotos por cabaña (horizontales, mín. 1600 px de ancho)
-- [ ] ¿Se muestra el precio por noche? Si es así, el precio de cada cabaña
 
 ## SEO
 - `/cabanas` – Título: "Cabañas – Tree Tops Lodge" · Meta description: *(pendiente)*
@@ -49,6 +50,7 @@ El lodge tiene **3 cabañas**. Antes de reservar, el huésped necesita compararl
 - Reseñas, tours 360° y la versión en inglés.
 
 ## Preguntas abiertas
-- ¿Se publica el precio por noche o solo "Consultar"? ¿Cambia por temporada o por número de huéspedes?
-- ¿Cuáles serán los ids de las URL? Propuesta: el nombre en minúsculas y con guiones (`/cabanas/<nombre-de-la-cabana>`).
-- Mientras la familia no entregue el contenido, ¿usamos datos ficticios marcados como `PENDIENTE` para desarrollar y probar?
+- Para estadías de **más** de 5 noches, ¿el precio es proporcional (por ejemplo, $405 ÷ 5 = $81 por noche en la Casa del Árbol) o "a consultar"? Mientras no se decida, el sitio solo muestra el precio de 5 noches.
+- ¿El precio cambia por temporada o por número de huéspedes?
+- Ids de las URL propuestos: `/cabanas/casa-del-arbol`, `/cabanas/casa-de-piedra`, `/cabanas/cabana-ilalo`. ¿De acuerdo?
+- Mientras falten las descripciones, capacidades y fotos, ¿usamos textos marcados como `PENDIENTE` e imágenes de relleno para desarrollar y probar?
