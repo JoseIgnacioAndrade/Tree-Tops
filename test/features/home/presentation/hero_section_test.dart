@@ -28,7 +28,9 @@ void main() {
     tester.pumpComponent(HeroSection(contenido: contenido));
 
     expect(
-      find.byComponentPredicate((c) => c is img && c.src == '/images/prueba.webp' && c.alt == 'Imagen ficticia de prueba'),
+      find.byComponentPredicate(
+        (c) => c is img && c.src == '/images/prueba.webp' && c.alt == 'Imagen ficticia de prueba',
+      ),
       findsOneComponent,
     );
   });
