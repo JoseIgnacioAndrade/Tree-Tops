@@ -100,4 +100,5 @@ La configuración por entorno (Firestore, Auth) se pasa con `--dart-define-clien
 | [docs/cobertura.md](docs/cobertura.md) | Cobertura de pruebas por capa |
 | [docs/mcp.md](docs/mcp.md) | Servidor MCP de Dart y otras integraciones del agente |
 | [docs/bitacora_ia.md](docs/bitacora_ia.md) | Bitácora de uso de IA |
+| [docs/retrospectiva.md](docs/retrospectiva.md) | Qué funcionó, qué no y próximos pasos |
 | [docs/despliegue.md](docs/despliegue.md) | Firebase Hosting, cuentas de la familia y dominio |
