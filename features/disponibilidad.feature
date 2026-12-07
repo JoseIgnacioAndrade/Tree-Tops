@@ -2,8 +2,7 @@
 # Spec: specs/003-disponibilidad/spec.md (Aprobada)
 # Datos de prueba (Firebase Emulator): la Casa del Árbol tiene ocupadas
 # las noches del 2027-01-10 al 2027-01-14; "hoy" es 2027-01-05.
-# @pendiente se quita al empezar el ciclo TDD de la feature (rojo).
-@pendiente
+@emulador
 Característica: Consulta de disponibilidad
   Como huésped potencial
   quiero ver qué noches están libres en una cabaña
