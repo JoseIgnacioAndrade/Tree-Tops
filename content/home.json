@@ -1,0 +1,15 @@
+{
+  "titulo": "Tree Tops",
+  "frase": "PENDIENTE",
+  "presentacion": "PENDIENTE",
+  "ubicacion": "PENDIENTE",
+  "imagenPrincipal": {
+    "ruta": "/images/home-principal-provisional.svg",
+    "alt": "Imagen provisional: la foto principal del lodge está pendiente"
+  },
+  "textoBotonReserva": "Reservar",
+  "seo": {
+    "titulo": "Tree Tops Lodge – PENDIENTE",
+    "descripcion": "PENDIENTE"
+  }
+}

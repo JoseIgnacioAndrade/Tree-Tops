@@ -5,6 +5,12 @@
 // Generated with jaspr_builder
 
 import 'package:jaspr/server.dart';
+import 'package:tree_tops_web/components/counter.dart' as _counter;
+import 'package:tree_tops_web/components/header.dart' as _header;
+import 'package:tree_tops_web/constants/theme.dart' as _theme;
+import 'package:tree_tops_web/pages/about.dart' as _about;
+import 'package:tree_tops_web/pages/home.dart' as _home;
+import 'package:tree_tops_web/app.dart' as _app;
 
 /// Default [ServerOptions] for use with your Jaspr project.
 ///
@@ -22,4 +28,17 @@ import 'package:jaspr/server.dart';
 ///   runApp(...);
 /// }
 /// ```
-ServerOptions get defaultServerOptions => ServerOptions();
+ServerOptions get defaultServerOptions => ServerOptions(
+  clientId: 'main.client.dart.js',
+  clients: {
+    _about.About: ClientTarget<_about.About>('about'),
+    _home.Home: ClientTarget<_home.Home>('home'),
+  },
+  styles: () => [
+    ..._theme.styles,
+    ..._app.App.styles,
+    ..._counter.CounterState.styles,
+    ..._header.Header.styles,
+    ..._about.About.styles,
+  ],
+);
