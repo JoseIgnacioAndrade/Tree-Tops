@@ -92,12 +92,17 @@ jobs:
           sdk: stable
 
       # El artefacto de build-test apunta a Firebase Emulator; producción se
-      # construye aparte con la URL real de Firestore y el proyecto configurado.
+      # construye aparte con las URL reales de Firestore y Auth. La clave web de
+      # Firebase no es secreta (viaja al navegador): va en vars, no en secrets.
       - name: Build de producción
         run: |
           dart pub get
           dart pub global activate jaspr_cli
-          jaspr build --dart-define-client=FIRESTORE_URL=https://firestore.googleapis.com/v1 --dart-define-client=FIREBASE_PROJECT_ID=${{ vars.FIREBASE_PROJECT_ID }}
+          jaspr build \
+            --dart-define-client=FIRESTORE_URL=https://firestore.googleapis.com/v1 \
+            --dart-define-client=FIREBASE_PROJECT_ID=${{ vars.FIREBASE_PROJECT_ID }} \
+            --dart-define-client=AUTH_URL=https://identitytoolkit.googleapis.com/v1 \
+            --dart-define-client=FIREBASE_API_KEY=${{ vars.FIREBASE_API_KEY }}
 
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

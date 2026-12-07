@@ -31,10 +31,10 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 ## Presentation
 - [x] Test + impl: `PanelViewModel` (inicio de sesión, sin acceso, listas, confirmar/cancelar, conflicto, rechazar, cerrar sesión, sesión expirada)
 - [x] Test de componente + impl: `InicioSesionView` y `PanelView` (etiquetas, `dl` por solicitud, diálogo, texto escapado)
-- [ ] Impl: `PanelFamilia` (`@client`, foco y Escape), `PanelPage`, ruta `/panel`, `di_cliente.dart`
+- [x] Impl: `PanelFamilia` (`@client`, foco y Escape), `PanelPage`, ruta `/panel`, `di_cliente.dart`
 
 ## Cierre
-- [ ] Deploy del CI con `AUTH_URL` y `FIREBASE_API_KEY`; corregir la tabla de reglas en `docs/arquitectura.md`
-- [ ] `npm run reglas` y `npm run bdd:emulador` en verde
+- [x] Deploy del CI con `AUTH_URL` y `FIREBASE_API_KEY`; corregir la tabla de reglas en `docs/arquitectura.md`
+- [x] `npm run reglas` y `npm run bdd:emulador` en verde
 - [ ] `.\scripts\verificar.ps1` en verde
 - [ ] PR abierto con enlace a la spec (auto-revisión documentada)

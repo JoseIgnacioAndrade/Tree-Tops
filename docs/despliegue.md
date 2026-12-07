@@ -50,8 +50,19 @@ En GitHub: **Settings → Branches → Add branch ruleset** (o *Add rule*) para 
 4. En GitHub: **Settings → Secrets and variables → Actions → Variables → New variable**:
    - Nombre: `FIREBASE_PROJECT_ID`
    - Valor: el ID del proyecto de Firebase
-5. Haz commit de `.firebaserc` y de los cambios. A partir de ahí, cada PR tendrá su vista previa y cada merge a `main` publicará la web.
+5. Agrega también la variable `FIREBASE_API_KEY` con la **clave web** del proyecto (Firebase → Configuración del proyecto → General → *Clave de API web*). No es secreta: viaja al navegador, y la protección real son las reglas de Firestore. Aun así, restríngela a los dominios del sitio en Google Cloud → *APIs y servicios* → *Credenciales*.
+6. Haz commit de `.firebaserc` y de los cambios. A partir de ahí, cada PR tendrá su vista previa y cada merge a `main` publicará la web.
 
-## 4. Dominio propio (opcional)
+## 4. Firestore, Auth y cuentas de la familia (spec 005)
+
+1. En Firebase, activa **Firestore Database** (modo producción) y, en **Authentication → Sign-in method**, el proveedor **Correo electrónico/contraseña**. No actives el registro público desde el sitio: el sitio no tiene formulario de registro.
+2. Publica las reglas del repositorio: `firebase deploy --only firestore:rules`.
+3. Por cada persona de la familia que use el panel:
+   - En **Authentication → Users → Add user**, crea la cuenta con su correo y una **contraseña larga** (12 caracteres o más). Copia el **UID** que aparece en la lista.
+   - En **Firestore → Iniciar colección** `admins`, crea un documento cuyo **ID sea ese UID** (sin campos). Solo las cuentas con este documento pueden ver y decidir solicitudes.
+4. Para quitar el acceso a alguien: borra su documento de `admins` (y, si quieres, deshabilita la cuenta en Authentication).
+5. Si alguien olvida su contraseña, se cambia desde **Authentication → Users** (el sitio no tiene recuperación de contraseña).
+
+## 5. Dominio propio (opcional)
 
 En Firebase: **Hosting → Add custom domain** y sigue los pasos para añadir los registros DNS en tu proveedor de dominio.

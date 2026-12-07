@@ -134,3 +134,15 @@ function esFamilia() { request.auth != null && exists(/databases/$(database)/doc
 - **Expiración del token:** si la familia deja el panel abierto más de una hora, tiene que volver a entrar. Se acepta en el MVP y se documenta.
 - **Contraseña débil:** si la familia elige una contraseña débil, el panel queda expuesto. Se recomienda una contraseña larga en `docs/seguridad.md`; la autenticación en dos pasos queda fuera del MVP.
 - **La lista de aprobadas crece sin límite:** se acepta en el MVP. Si molesta, se mostrarán solo las de los próximos meses (spec futura).
+
+## Ajustes durante la implementación
+
+- **`AprobarSolicitud` revisa las noches también ante un error inesperado.** En producción, Firestore puede evaluar las reglas antes que la precondición `exists=false`. Crear una noche que ya existe sería un `update` que las reglas prohíben, así que la respuesta podría ser `403` y no `ALREADY_EXISTS`. Si después de un error hay noches ocupadas, el panel muestra el conflicto (criterio 7) en lugar de un error genérico.
+- **`403` sigue siendo `ErrorInesperado`**, no `SinAcceso`: el acceso se decide al iniciar sesión con `admins/{uid}`, y un `403` después indica un rechazo de las reglas. Solo `401` se convierte en `SesionExpirada`.
+- **`PrecondicionFallida`** se sumó a `FalloApp`. La produce `FirestoreRestClient.commit` y cada repositorio la traduce: doble envío = éxito en la 004, `NochesOcupadas` en la 005.
+- **Sin `FirebaseAuthRestClient` aparte:** `AutenticacionRepositoryFirebase` habla directamente con la API REST de Auth, porque una capa más no aportaba nada.
+- **Una sola vista, `PanelFamiliaView`**, con las acciones agrupadas en `AccionesPanel`, en lugar de dos componentes (`InicioSesionView` y `PanelView`). El inicio de sesión es una parte de la misma vista.
+- **Estado `PanelError`** (no estaba en el plan) para cuando no se pueden cargar las solicitudes, con los botones "Reintentar" y "Cerrar sesión".
+- **Lista de solicitudes:** el ViewModel recarga las tres listas después de cada decisión, así también aparecen las decisiones que tomó otra cuenta de la familia.
+- **Steps BDD:** `irAlMes` (en `features/soporte/calendario.ts`) ahora espera a que cada mes esté dibujado antes de pulsar "Mes siguiente". Antes, si se pulsaba mientras cargaba, los clics se acumulaban y el calendario se pasaba de largo. Esto también hace más estables los escenarios de la 003.
+- **Despliegue:** el CI pasa `AUTH_URL` y `FIREBASE_API_KEY` (variable `vars.FIREBASE_API_KEY`). `docs/despliegue.md` explica cómo crear las cuentas de la familia y su documento `admins/{uid}`.
