@@ -29,10 +29,10 @@ Orden: reglas (rojo/verde) → BDD (rojo) → TDD de adentro hacia afuera → BD
 
 ## Presentation
 - [x] Test + impl: `FormularioReservaViewModel` (sin parámetros, errores, enviando, enviada, red caída conserva valores, fechas ocupadas, un solo envío con doble acción)
-- [ ] Test de componente + impl: `FormularioReservaView` (labels, errores asociados, resumen y precio, botón enviando, confirmación)
-- [ ] Impl: `FormularioReserva` (`@client`, foco al primer error), `ReservarPage`, ruta `/reservar`, `di_cliente.dart`
+- [x] Test de componente + impl: `FormularioReservaView` (labels, errores asociados, resumen y precio, botón enviando, confirmación)
+- [x] Impl: `FormularioReserva` (`@client`, foco al primer error), `ReservarPage`, ruta `/reservar`, `di_cliente.dart`
 
 ## Cierre
-- [ ] `npm run reglas` y `npm run bdd:emulador` en verde
+- [x] `npm run reglas` y `npm run bdd:emulador` en verde
 - [ ] `.\scripts\verificar.ps1` en verde
 - [ ] PR abierto con enlace a la spec (auto-revisión documentada)

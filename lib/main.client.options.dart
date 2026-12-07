@@ -8,6 +8,8 @@ import 'package:jaspr/client.dart';
 
 import 'package:tree_tops_web/features/disponibilidad/presentation/components/disponibilidad_calendario.dart'
     deferred as _disponibilidad_calendario;
+import 'package:tree_tops_web/features/reservas/presentation/components/formulario_reserva.dart'
+    deferred as _formulario_reserva;
 
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
@@ -34,6 +36,12 @@ ClientOptions get defaultClientOptions => ClientOptions(
         mesesHaciaAdelante: p['mesesHaciaAdelante'] as int,
       ),
       loader: _disponibilidad_calendario.loadLibrary,
+    ),
+    'formulario_reserva': ClientLoader(
+      (p) => _formulario_reserva.FormularioReserva(
+        cabanasJson: p['cabanasJson'] as String,
+      ),
+      loader: _formulario_reserva.loadLibrary,
     ),
   },
 );

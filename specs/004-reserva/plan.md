@@ -93,3 +93,13 @@ El hook `Before @emulador` ya borra la base, así que cada escenario empieza sin
 
 - Sin App Check, cualquiera puede crear solicitudes válidas con un script (spam). Mitigación: las reglas limitan el formato y el tamaño, y la familia rechaza desde el panel. Se documenta.
 - `firebase` 13 (que necesita `rules-unit-testing`) suma dependencias de desarrollo. Se revisan con `npm audit`.
+
+## Ajustes durante la implementación
+
+- **Envío duplicado comprobado en el emulador:** un segundo `commit` con la misma id responde `409 ALREADY_EXISTS` (no `FAILED_PRECONDITION`); el cliente trata los dos como "ya creada". En producción, Firestore podría evaluar primero las reglas y responder `403` (sería un `update`, que las reglas prohíben). Solo pasaría si la primera respuesta se pierde y el huésped reintenta: vería "No pudimos enviar…" aunque la solicitud sí llegó. Se documenta en `docs/seguridad.md` como límite conocido.
+- **Estados del ViewModel:** "Enviando" es un indicador (`enviando`) dentro de `FormularioEditando`, porque mientras se envía el formulario sigue visible con lo escrito. Se agregó `FormularioCargando` para el pre-render en el servidor.
+- **Envío del formulario:** el botón `type="submit"` envía con `onClick`; con Enter en un campo, el navegador hace clic en ese botón (envío implícito de HTML). El evento `submit` del `<form>` solo evita recargar la página. Motivo: `Event.preventDefault()` no existe fuera del navegador y no se podía probar en `dart test`.
+- **`DatosInvalidos`** vive en `core/domain/fallos.dart` (porque `FalloApp` es `sealed`) y guarda los errores como `Map<Enum, String>` para no depender de `CampoReserva`.
+- **Criterio 4 en el BDD:** con la capacidad real (Casa del Árbol: 4), el escenario comprueba el mensaje exacto junto al campo, así que el step "veo un error que empieza con" no hizo falta.
+- **Vulnerabilidad de `@grpc/grpc-js` 1.9.x** (alta, la trae `firebase` 13): se fuerza la 1.14.7 con `overrides` en `package.json`. Las 22 pruebas de reglas pasan con esa versión.
+- **Criterio 9 en el BDD:** el enlace "Cabañas" también está en la cabecera, así que el step `veo el enlace "Cabañas"` siempre lo encuentra. El test de componente comprueba que el formulario muestra su propio enlace a `/cabanas`.
