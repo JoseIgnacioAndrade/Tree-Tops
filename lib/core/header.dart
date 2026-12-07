@@ -2,7 +2,7 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
-import '../constants/theme.dart';
+import 'theme.dart';
 
 class Header extends StatelessComponent {
   const Header({super.key});
@@ -12,10 +12,10 @@ class Header extends StatelessComponent {
     var activePath = context.url;
 
     return header([
-      nav([
+      nav(attributes: {'aria-label': 'Principal'}, [
         for (var route in [
-          (label: 'Home', path: '/'),
-          (label: 'About', path: '/about'),
+          (label: 'Inicio', path: '/'),
+          (label: 'Cabañas', path: '/cabanas'),
         ])
           div(classes: activePath == route.path ? 'active' : null, [
             Link(to: route.path, child: .text(route.label)),

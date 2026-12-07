@@ -1,7 +1,5 @@
 # language: es
 # Spec: specs/001-home/spec.md (Aprobada)
-# @pendiente se quita al empezar el ciclo TDD de la feature (rojo).
-@pendiente
 Característica: Página de inicio
   Como huésped potencial
   quiero conocer el lodge al entrar a la web
