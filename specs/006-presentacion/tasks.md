@@ -13,6 +13,6 @@
 - [x] BDD de 006 en verde y 001–005 sin cambios
 - [x] Capturas en `evidencias/` actualizadas
 - [x] `.\scripts\verificar.ps1` en verde
-- [ ] PR abierto con enlace a la spec
+- [x] PR abierto con enlace a la spec (#9)
 - [x] Casa del Árbol y Cabaña Ilaló: descripción y foto real
 - [ ] Antes de publicar: frase del lodge, foto principal, Casa de Piedra y comodidades de las tres cabañas
