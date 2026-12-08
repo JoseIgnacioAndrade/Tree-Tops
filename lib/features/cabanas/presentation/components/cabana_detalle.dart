@@ -31,7 +31,8 @@ class CabanaDetalle extends StatelessComponent {
       ]),
       section([
         h2([.text('Comodidades')]),
-        ul([
+        // Lista larga (unas 50): en columnas para no alargar la página.
+        ul(classes: 'cabana-comodidades', [
           for (final comodidad in cabana.comodidades) li([.text(comodidad)]),
         ]),
       ]),
@@ -53,6 +54,18 @@ class CabanaDetalle extends StatelessComponent {
     ]),
     css('.cabana-detalle section').styles(margin: .only(top: 2.5.rem)),
     css('.cabana-detalle p').styles(maxWidth: 48.rem),
+    css('.cabana-comodidades', [
+      css('&').styles(
+        padding: .only(left: 1.25.rem),
+        raw: {'columns': '15rem auto', 'column-gap': '2.5rem'},
+      ),
+      css('li').styles(
+        padding: .symmetric(vertical: 0.2.rem),
+        color: textoSuave,
+        raw: {'break-inside': 'avoid'},
+      ),
+      css('li::marker').styles(color: dorado),
+    ]),
     css('.cabana-galeria', [
       css('&').styles(display: .grid, gap: .all(1.rem)),
       css('&').styles(raw: {'grid-template-columns': 'repeat(auto-fill, minmax(min(100%, 22rem), 1fr))'}),
