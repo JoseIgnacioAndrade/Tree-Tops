@@ -27,7 +27,7 @@ Identidad visual **oscura y elegante** ("lodge de bosque"), elegida por el autor
 | Formas | Esquinas redondeadas, sombras suaves en tarjetas, fotos grandes. Animaciones mínimas y desactivadas si el usuario pide "reducir movimiento". |
 
 **Página de inicio, de arriba abajo:**
-1. **Portada a pantalla completa:** foto principal de fondo con un velo oscuro, `h1` "Tree Tops", la frase del lodge (mientras siga `PENDIENTE`, se muestra la ubicación) y dos botones: "Reservar" (a `/cabanas`, como en la spec 001) y "Conocer las cabañas" (baja a la sección de cabañas).
+1. **Portada a pantalla completa:** las fotos de las cabañas se van turnando de fondo (fundido cada 6 s, con un control para pausarlas y fijas si el usuario pidió reducir el movimiento), con un velo oscuro, `h1` "Tree Tops", la frase del lodge (mientras siga `PENDIENTE`, se muestra la ubicación) y dos botones: "Reservar" (a `/cabanas`, como en la spec 001) y "Conocer las cabañas" (baja a la sección de cabañas).
 2. **Franja de datos rápidos:** ubicación (p. ej. "A 35 minutos de Quito"), número de cabañas y estadía mínima. Se calculan del contenido; no se escriben a mano.
 3. **Presentación del lodge:** texto de presentación junto a una foto.
 4. **Nuestras cabañas:** una tarjeta por cabaña con foto grande, nombre (enlace a su página), capacidad y precio por 5 noches.
@@ -46,6 +46,8 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 6. **Dado** que navego con el teclado, **entonces** todos los enlaces y botones muestran el foco y siguen un orden lógico.
 7. **Dado** que abro `/`, `/cabanas` o `/cabanas/casa-del-arbol`, **entonces** la revisión automática de accesibilidad (axe) no encuentra problemas de contraste ni de estructura.
 8. Los escenarios BDD de las specs 001 a 005 siguen pasando sin cambios en su comportamiento.
+9. **Dado** que abro `/`, **entonces** la portada muestra la primera foto de cada cabaña, una tras otra, cada una con su `alt`; **cuando** marco "Pausar fotos", **entonces** dejan de cambiar (WCAG 2.2.2).
+10. **Dado** que el usuario pidió "reducir el movimiento" en su sistema, **entonces** la portada muestra una sola foto fija.
 
 ## Contenido necesario (lo aporta la familia)
 - [x] Casa del Árbol: descripción y una foto (entregadas el 2026-12-07)
@@ -69,7 +71,7 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 ## Decisiones (2026-12-07)
 - Estilo: **oscuro y elegante** (elegido por el autor).
 - Presentación del lodge y ubicación del inicio: se toman de la descripción de la Casa del Árbol ("Estamos ubicados a tan solo 35 minutos de Quito…"), con autorización del autor, hasta que llegue un texto propio del inicio.
-- Foto de portada: la de la Casa del Árbol, hasta que llegue una foto principal del lodge.
+- Foto de portada: ~~la de la Casa del Árbol~~ → por pedido del autor, la portada **rota entre la primera foto de cada cabaña** (criterios 9 y 10). La foto de `content/home.json` queda como respaldo si el catálogo no tuviera fotos. Sin JavaScript: animación CSS y una casilla nativa para pausar.
 
 ## Preguntas abiertas
 - ¿Cuál es la frase corta (eslogan) del lodge?

@@ -55,3 +55,43 @@ Then('la revisión de accesibilidad no encuentra problemas', async ({ page }) =>
   const resumen = resultado.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`);
   expect(resumen, 'problemas de accesibilidad encontrados por axe').toEqual([]);
 });
+
+// Criterios 9 y 10: portada que rota entre las fotos de las cabañas.
+const fotosPortada = (page: import('@playwright/test').Page) => page.locator('.portada-fotos img');
+
+Given('que el usuario prefiere reducir el movimiento', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+});
+
+When('marco la casilla {string}', async ({ page }, etiqueta: string) => {
+  await page.getByLabel(etiqueta).check();
+});
+
+Then('la portada tiene {int} fotos con texto alternativo', async ({ page }, cantidad: number) => {
+  await expect(fotosPortada(page)).toHaveCount(cantidad);
+  for (let i = 0; i < cantidad; i++) {
+    await expect(fotosPortada(page).nth(i)).toHaveAttribute('alt', /\S+/);
+  }
+});
+
+async function animaciones(page: import('@playwright/test').Page) {
+  return fotosPortada(page).evaluateAll((imgs) =>
+    imgs.map((img) => ({ nombre: getComputedStyle(img).animationName, estado: getComputedStyle(img).animationPlayState })),
+  );
+}
+
+Then('las fotos de la portada se van turnando', async ({ page }) => {
+  for (const a of await animaciones(page)) {
+    expect(a.nombre).not.toBe('none');
+    expect(a.estado).toBe('running');
+  }
+});
+
+Then('las fotos de la portada están en pausa', async ({ page }) => {
+  for (const a of await animaciones(page)) expect(a.estado).toBe('paused');
+});
+
+Then('las fotos de la portada están quietas', async ({ page }) => {
+  for (const a of await animaciones(page)) expect(a.nombre).toBe('none');
+  await expect(fotosPortada(page).first()).toHaveCSS('opacity', '1');
+});

@@ -70,3 +70,17 @@ Característica: Presentación visual y página de inicio
       | /                       |
       | /cabanas                |
       | /cabanas/casa-del-arbol |
+
+  # Criterio 9
+  Escenario: La portada muestra las fotos de las cabañas una tras otra y se puede pausar
+    Dado que abro la página de inicio
+    Entonces la portada tiene 3 fotos con texto alternativo
+    Y las fotos de la portada se van turnando
+    Cuando marco la casilla "Pausar fotos"
+    Entonces las fotos de la portada están en pausa
+
+  # Criterio 10
+  Escenario: Con "reducir movimiento" la portada queda fija
+    Dado que el usuario prefiere reducir el movimiento
+    Y que abro la página de inicio
+    Entonces las fotos de la portada están quietas
