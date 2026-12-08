@@ -62,6 +62,51 @@ void main() {
     });
   });
 
+  group('Ubicación (spec 010)', () {
+    final conUbicacion = Cabana(
+      id: 'cabana-uno',
+      nombre: 'Cabaña Uno',
+      descripcion: 'Descripción ficticia uno',
+      capacidad: 4,
+      comodidades: const ['Chimenea ficticia'],
+      precio: PrecioEstadia(dolares: 100, noches: 5),
+      estadiaMinimaNoches: 5,
+      fotos: [Imagen(ruta: '/images/a.webp', alt: 'Foto ficticia A')],
+      metaDescripcion: 'Meta',
+      ubicacion: 'Lugar Ficticio, Ciudad, País',
+    );
+
+    testComponents('el detalle muestra la sección Ubicación con el aviso y el mapa en pestaña nueva', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: conUbicacion));
+
+      expect(find.text('Ubicación'), findsOneComponent);
+      expect(find.text('Lugar Ficticio, Ciudad, País'), findsOneComponent);
+      expect(find.textContaining('aproximada'), findsOneComponent);
+      final mapa = find.byComponentPredicate(
+        (c) =>
+            c is a &&
+            c.href == 'https://www.google.com/maps/search/?api=1&query=Lugar%20Ficticio%2C%20Ciudad%2C%20Pa%C3%ADs' &&
+            c.target == Target.blank &&
+            c.attributes?['rel'] == 'noopener noreferrer',
+      );
+      expect(mapa, findsOneComponent);
+      expect(find.descendant(of: mapa, matching: find.text(' (se abre en una pestaña nueva)')), findsOneComponent);
+    });
+
+    testComponents('la tarjeta muestra la ubicación sin el país', (tester) async {
+      tester.pumpComponent(CabanaCard(cabana: conUbicacion));
+
+      expect(find.text('Lugar Ficticio, Ciudad'), findsOneComponent);
+    });
+
+    testComponents('sin ubicación no hay sección ni dato en la tarjeta', (tester) async {
+      tester.pumpComponent(div([CabanaDetalle(cabana: cabana), CabanaCard(cabana: cabana)]));
+
+      expect(find.text('Ubicación'), findsNothing);
+      expect(find.textContaining('aproximada'), findsNothing);
+    });
+  });
+
   group('CabanaDetalle', () {
     testComponents('muestra descripción, capacidad, precio y estadía mínima', (tester) async {
       tester.pumpComponent(CabanaDetalle(cabana: cabana));

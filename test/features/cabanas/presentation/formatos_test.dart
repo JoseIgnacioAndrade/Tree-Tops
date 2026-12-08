@@ -14,6 +14,17 @@ void main() {
     expect(textoCapacidad(null), 'Capacidad por confirmar');
   });
 
+  test('urlMapa: búsqueda de Google Maps con el lugar codificado (spec 010)', () {
+    final url = Uri.parse(urlMapa('Alangasí, Quito, Ecuador'));
+    expect(url.origin + url.path, 'https://www.google.com/maps/search/');
+    expect(url.queryParameters, {'api': '1', 'query': 'Alangasí, Quito, Ecuador'});
+  });
+
+  test('textoUbicacionCorta: sin el país', () {
+    expect(textoUbicacionCorta('Alangasí, Quito, Ecuador'), 'Alangasí, Quito');
+    expect(textoUbicacionCorta('Alangasí'), 'Alangasí');
+  });
+
   test('textoEstadiaMinima', () {
     expect(textoEstadiaMinima(5), 'Estadía mínima: 5 noches');
     expect(textoEstadiaMinima(1), 'Estadía mínima: 1 noche');

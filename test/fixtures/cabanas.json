@@ -30,7 +30,8 @@
         }
       ],
       "metaDescripcion": "Meta ficticia uno",
-      "airbnb": "https://airbnb.ejemplo.test/rooms/1"
+      "airbnb": "https://airbnb.ejemplo.test/rooms/1",
+      "ubicacion": "Lugar Ficticio, Ciudad"
     },
     {
       "id": "cabana-dos",
