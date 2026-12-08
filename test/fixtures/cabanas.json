@@ -1,0 +1,55 @@
+{
+  "seo": {
+    "titulo": "Cabañas – Prueba",
+    "descripcion": "Descripción ficticia del catálogo"
+  },
+  "cabanas": [
+    {
+      "id": "cabana-uno",
+      "nombre": "Cabaña Uno",
+      "descripcion": "Descripción ficticia uno",
+      "capacidad": 4,
+      "comodidades": [
+        "Chimenea ficticia",
+        "Baño privado ficticio"
+      ],
+      "precio": {
+        "dolares": 100,
+        "noches": 5
+      },
+      "estadiaMinimaNoches": 5,
+      "fotos": [
+        {
+          "ruta": "/images/uno-a.webp",
+          "alt": "Foto ficticia A de la Cabaña Uno"
+        },
+        {
+          "ruta": "/images/uno-b.webp",
+          "alt": "Foto ficticia B de la Cabaña Uno"
+        }
+      ],
+      "metaDescripcion": "Meta ficticia uno"
+    },
+    {
+      "id": "cabana-dos",
+      "nombre": "Cabaña Dos",
+      "descripcion": "Descripción ficticia dos",
+      "capacidad": null,
+      "comodidades": [
+        "Cocina ficticia"
+      ],
+      "precio": {
+        "dolares": 200,
+        "noches": 5
+      },
+      "estadiaMinimaNoches": 5,
+      "fotos": [
+        {
+          "ruta": "/images/dos.webp",
+          "alt": "Foto ficticia de la Cabaña Dos"
+        }
+      ],
+      "metaDescripcion": "Meta ficticia dos"
+    }
+  ]
+}

@@ -1,5 +1,10 @@
 import 'package:get_it/get_it.dart';
 
+import '../features/cabanas/data/datasources/cabanas_local_data_source.dart';
+import '../features/cabanas/data/repositories/cabana_repository_impl.dart';
+import '../features/cabanas/domain/repositories/cabana_repository.dart';
+import '../features/cabanas/domain/usecases/obtener_cabana.dart';
+import '../features/cabanas/domain/usecases/obtener_catalogo_cabanas.dart';
 import '../features/home/data/datasources/home_local_data_source.dart';
 import '../features/home/data/repositories/home_repository_impl.dart';
 import '../features/home/domain/repositories/home_repository.dart';
@@ -20,4 +25,11 @@ void configurarDependencias() {
     ..registerLazySingleton<HomeLocalDataSource>(HomeLocalDataSource.new)
     ..registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(sl()))
     ..registerFactory(() => ObtenerContenidoHome(sl()));
+
+  // Feature 002 – Cabañas
+  sl
+    ..registerLazySingleton<CabanasLocalDataSource>(CabanasLocalDataSource.new)
+    ..registerLazySingleton<CabanaRepository>(() => CabanaRepositoryImpl(sl()))
+    ..registerFactory(() => ObtenerCatalogoCabanas(sl()))
+    ..registerFactory(() => ObtenerCabana(sl()));
 }

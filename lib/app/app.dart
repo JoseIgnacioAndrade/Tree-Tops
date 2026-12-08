@@ -3,6 +3,9 @@ import 'package:jaspr/jaspr.dart';
 import 'package:jaspr_router/jaspr_router.dart';
 
 import '../core/header.dart';
+import '../core/no_encontrada_page.dart';
+import '../features/cabanas/domain/entities/catalogo_cabanas.dart';
+import '../features/cabanas/presentation/pages/cabana_detalle_page.dart';
 import '../features/cabanas/presentation/pages/cabanas_page.dart';
 import '../features/home/presentation/pages/home_page.dart';
 import 'di.dart';
@@ -11,8 +14,13 @@ import 'di.dart';
 ///
 /// Con rutas multi-page, este componente solo se construye en el servidor
 /// durante el pre-render; nunca se ejecuta en el navegador.
+///
+/// En modo static Jaspr no admite rutas con parámetros (`/cabanas/:id`), así que
+/// se registra una ruta por cabaña del [catalogo] (ver plan 002).
 class App extends StatelessComponent {
-  const App({super.key});
+  const App({required this.catalogo, super.key});
+
+  final CatalogoCabanas catalogo;
 
   @override
   Component build(BuildContext context) {
@@ -24,7 +32,16 @@ class App extends StatelessComponent {
             path: '/',
             builder: (context, state) => HomePage(obtenerContenido: sl()),
           ),
-          Route(path: '/cabanas', builder: (context, state) => const CabanasPage()),
+          Route(
+            path: '/cabanas',
+            builder: (context, state) => CabanasPage(catalogo: catalogo),
+          ),
+          for (final cabana in catalogo.cabanas)
+            Route(
+              path: '/cabanas/${cabana.id}',
+              builder: (context, state) => CabanaDetallePage(cabana: cabana),
+            ),
+          Route(path: '/404.html', builder: (context, state) => const NoEncontradaPage()),
         ],
       ),
     ]);

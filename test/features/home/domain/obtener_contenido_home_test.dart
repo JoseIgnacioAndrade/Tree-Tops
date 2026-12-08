@@ -1,8 +1,8 @@
 import 'package:mocktail/mocktail.dart';
 import 'package:test/test.dart';
 import 'package:tree_tops_web/features/home/domain/entities/contenido_home.dart';
-import 'package:tree_tops_web/features/home/domain/entities/imagen.dart';
-import 'package:tree_tops_web/features/home/domain/entities/seo.dart';
+import 'package:tree_tops_web/core/domain/imagen.dart';
+import 'package:tree_tops_web/core/domain/seo.dart';
 import 'package:tree_tops_web/features/home/domain/repositories/home_repository.dart';
 import 'package:tree_tops_web/features/home/domain/usecases/obtener_contenido_home.dart';
 

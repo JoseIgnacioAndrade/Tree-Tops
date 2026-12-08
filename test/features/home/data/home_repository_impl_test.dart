@@ -5,8 +5,8 @@ import 'package:tree_tops_web/features/home/data/datasources/home_local_data_sou
 import 'package:tree_tops_web/features/home/data/models/contenido_home_model.dart';
 import 'package:tree_tops_web/features/home/data/repositories/home_repository_impl.dart';
 import 'package:tree_tops_web/features/home/domain/entities/contenido_home.dart';
-import 'package:tree_tops_web/features/home/domain/entities/imagen.dart';
-import 'package:tree_tops_web/features/home/domain/entities/seo.dart';
+import 'package:tree_tops_web/core/domain/imagen.dart';
+import 'package:tree_tops_web/core/domain/seo.dart';
 
 void main() {
   final esperado = ContenidoHome(

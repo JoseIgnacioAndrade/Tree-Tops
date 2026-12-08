@@ -36,3 +36,7 @@ Then('veo el texto {string}', async ({ page }, texto: string) => {
 Then('estoy en la página {string}', async ({ page }, ruta: string) => {
   await expect(page).toHaveURL(new RegExp(`${ruta.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}/?$`));
 });
+
+Then('veo el enlace {string}', async ({ page }, texto: string) => {
+  await expect(page.getByRole('link', { name: texto, exact: true }).first()).toBeVisible();
+});

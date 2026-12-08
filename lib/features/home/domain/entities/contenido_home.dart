@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-import 'imagen.dart';
-import 'seo.dart';
+import '../../../../core/domain/imagen.dart';
+import '../../../../core/domain/seo.dart';
 
 /// Contenido de la página de inicio (spec 001).
 class ContenidoHome extends Equatable {
