@@ -1,6 +1,6 @@
 # Tree Tops – Sitio web del lodge
 
-Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://jaspr.site)** (modo estático, varias páginas) con **Arquitectura Limpia + SOLID**. Datos en **Firebase** (Firestore + Auth, por REST y sin backend propio). Se trabaja con agentes de IA (Google Antigravity y Claude Code) siguiendo la metodología **SDD → BDD → TDD**, con **CI/CD** en GitHub Actions.
+Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://jaspr.site)** (modo estático, varias páginas) con **Arquitectura Limpia + SOLID**. Datos en **Firebase** (Firestore + Auth, por REST y sin backend propio). Se trabaja con un agente de IA (**Claude Code**) siguiendo la metodología **SDD → BDD → TDD**, con **CI/CD** en GitHub Actions.
 
 ## Qué hace
 
@@ -45,10 +45,10 @@ Todas las capturas están en [evidencias/](evidencias/README.md) y se regeneran 
    El script:
    - genera la base de Jaspr
    - instala las dependencias de Dart y Node
-   - instala los skills oficiales de Jaspr para Antigravity
+   - instala los skills oficiales de Jaspr en `.agents/skills/`
    - instala Chromium para las pruebas
    - crea el primer commit
-3. Abre la carpeta en **Antigravity** (*File → Open Folder*) e instala la extensión **Dart**.
+3. Abre la carpeta en **VS Code** con las extensiones **Dart** y **Claude Code**.
 4. Prueba el sitio en local: `jaspr serve` y abre http://localhost:8080.
 5. Antes de cada PR, verifica todo de una vez:
    ```powershell
@@ -68,7 +68,7 @@ Todas las capturas están en [evidencias/](evidencias/README.md) y se regeneran 
 
 > **Nota sobre `spec/`:** las indicaciones del curso piden la carpeta `spec/`. Aquí se llama `specs/` (plural) porque hay una carpeta por feature (`specs/001-home/` … `specs/010-ubicacion/`) más la constitución y las plantillas. Los escenarios BDD de cada spec están en `features/`.
 
-En Antigravity, escribe **`/nueva-feature`** en el panel del agente para recorrer el ciclo completo.
+Con Claude Code, el agente sigue `AGENTS.md` y los skills de `.agents/skills/` en cada feature. (El workflow `/nueva-feature` de `.agents/workflows/` es para Google Antigravity, viene del andamiaje inicial y no se usó.)
 
 ## Estructura
 
