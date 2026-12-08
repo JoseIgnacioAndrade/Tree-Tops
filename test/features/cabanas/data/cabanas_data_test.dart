@@ -39,6 +39,8 @@ void main() {
       expect(catalogo.cabanas.last.capacidad, isNull);
       expect(uno.airbnb, Uri.parse('https://airbnb.ejemplo.test/rooms/1'));
       expect(catalogo.cabanas.last.airbnb, isNull);
+      expect(uno.ubicacion, 'Lugar Ficticio, Ciudad');
+      expect(catalogo.cabanas.last.ubicacion, isNull);
     });
 
     test('el error dice qué campo falta y en qué cabaña', () {
@@ -91,6 +93,28 @@ void main() {
           'casa-de-piedra': 'https://www.airbnb.com.ec/rooms/812821514119464442',
           'cabana-ilalo': 'https://www.airbnb.com.ec/rooms/1790881633541459508',
         },
+      );
+    });
+
+    test('content/cabanas.json: las tres cabañas están en Alangasí y /cabanas tiene descripción (spec 010)', () async {
+      final catalogo = await CabanaRepositoryImpl(const CabanasLocalDataSource()).obtenerCatalogo();
+
+      expect(catalogo.cabanas.map((c) => c.ubicacion), everyElement('Alangasí, Quito, Ecuador'));
+      expect(catalogo.cabanas, hasLength(3));
+      expect(catalogo.seo.descripcion, isNot('PENDIENTE'));
+      expect(catalogo.seo.descripcion, contains('Alangasí'));
+    });
+
+    test('una ubicación que no es texto da un error con la ruta del campo', () {
+      const json = '''
+        {"seo": {"titulo": "T", "descripcion": "D"}, "mesesHaciaAdelante": 12,
+         "cabanas": [{"id": "uno", "nombre": "Uno", "descripcion": "D", "capacidad": 2,
+                      "comodidades": [], "precio": {"dolares": 1, "noches": 5}, "estadiaMinimaNoches": 5,
+                      "fotos": [{"ruta": "/a.webp", "alt": "A"}], "metaDescripcion": "M", "ubicacion": 5}]}''';
+
+      expect(
+        () => CatalogoCabanasModel.fromJsonString(json),
+        throwsA(isA<FormatException>().having((e) => e.message, 'message', contains('cabanas[0].ubicacion'))),
       );
     });
 

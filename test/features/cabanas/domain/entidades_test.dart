@@ -10,6 +10,7 @@ Cabana cabanaDePrueba({
   List<Imagen>? fotos,
   int estadiaMinimaNoches = 5,
   Uri? airbnb,
+  String? ubicacion,
 }) => Cabana(
   id: id,
   nombre: 'Cabaña Uno',
@@ -21,6 +22,7 @@ Cabana cabanaDePrueba({
   fotos: fotos ?? [Imagen(ruta: '/images/uno.webp', alt: 'Foto ficticia')],
   metaDescripcion: 'Meta ficticia',
   airbnb: airbnb,
+  ubicacion: ubicacion,
 );
 
 void main() {
@@ -72,6 +74,9 @@ void main() {
 
     test('el enlace de Airbnb es opcional y debe ser https (spec 008)', () {
       expect(cabanaDePrueba().airbnb, isNull);
+      // Spec 010: la ubicación es opcional.
+      expect(cabanaDePrueba().ubicacion, isNull);
+      expect(cabanaDePrueba(ubicacion: 'Lugar Ficticio').ubicacion, 'Lugar Ficticio');
       final enlace = Uri.parse('https://airbnb.ejemplo.test/rooms/1');
       expect(cabanaDePrueba(airbnb: enlace).airbnb, enlace);
       expect(() => cabanaDePrueba(airbnb: Uri.parse('http://airbnb.ejemplo.test/rooms/1')), throwsArgumentError);

@@ -14,3 +14,13 @@ String textoCapacidad(int? capacidad) => switch (capacidad) {
 
 /// "Estadía mínima: 5 noches"
 String textoEstadiaMinima(int noches) => 'Estadía mínima: ${_noches(noches)}';
+
+/// Búsqueda de [lugar] en Google Maps (formato documentado "Maps URLs", sin
+/// clave de API). Spec 010.
+String urlMapa(String lugar) => 'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(lugar)}';
+
+/// "Alangasí, Quito, Ecuador" → "Alangasí, Quito" (para las tarjetas).
+String textoUbicacionCorta(String ubicacion) {
+  final partes = ubicacion.split(',').map((p) => p.trim()).toList();
+  return partes.length > 2 ? partes.take(2).join(', ') : ubicacion;
+}

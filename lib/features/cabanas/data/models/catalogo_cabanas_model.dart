@@ -56,6 +56,7 @@ class CatalogoCabanasModel {
         null => null,
         final enlace => Uri.parse(enlace),
       },
+      ubicacion: json.textoOpcional('ubicacion'),
     );
   }
 }
