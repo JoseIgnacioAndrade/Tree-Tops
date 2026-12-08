@@ -10,6 +10,12 @@ test-results/
 playwright-report/
 blob-report/
 
+# Secretos locales (enlaces iCal de Airbnb, claves): nunca al repo
+.env
+.env.*
+!.env.example
+*service-account*.json
+
 # Firebase
 .firebase/
 *-debug.log
