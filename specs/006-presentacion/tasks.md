@@ -17,4 +17,9 @@
 - [x] Casa del Árbol, Cabaña Ilaló y Casa de Piedra: descripción y foto real
 - [x] Portada que rota entre las fotos de las cabañas, con pausa (criterios 9 y 10)
 - [x] Imágenes provisionales `.svg` borradas
-- [ ] Antes de publicar: frase del lodge y comodidades de las tres cabañas
+- [x] Comodidades de las tres cabañas
+- [x] Logo provisional en el encabezado, el pie y la pestaña (criterio 11)
+- [x] Portada más limpia: logo, ícono de pausa y datos bajo el título
+- [x] Portada dividida con marco de arco, "opción A" (criterio 12)
+- [x] Capturas en `evidencias/` actualizadas con la portada nueva
+- [ ] Antes de publicar: frase del lodge

@@ -96,3 +96,13 @@ Característica: Presentación visual y página de inicio
       | /                       |
       | /cabanas                |
       | /cabanas/casa-del-arbol |
+
+  # Criterio 12
+  Escenario: En escritorio el texto y las fotos de la portada van lado a lado
+    Dado que abro la página de inicio
+    Entonces el texto de la portada está a la izquierda de las fotos, sin taparlas
+
+  Escenario: En un celular las fotos de la portada van arriba del texto
+    Dado que uso un celular de 375 px de ancho
+    Y que abro la página de inicio
+    Entonces las fotos de la portada están arriba del texto, sin taparlo

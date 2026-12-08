@@ -6,8 +6,9 @@ import '../../../../core/domain/imagen.dart';
 import '../../../../core/theme.dart';
 import '../../domain/entities/contenido_home.dart';
 
-/// Portada a pantalla completa de la página de inicio (spec 006): fotos de
-/// fondo con velo oscuro, nombre del lodge, subtítulo y dos llamados.
+/// Portada de la página de inicio (spec 006): a la izquierda el logo, el
+/// subtítulo, los datos y dos llamados; a la derecha las fotos en un marco con
+/// forma de arco (criterio 12). En el celular, las fotos van arriba.
 ///
 /// Con varias [fotos], se turnan con un fundido CSS (criterio 9) y una casilla
 /// nativa "Pausar fotos" las detiene (WCAG 2.2.2). Con "reducir movimiento",
@@ -54,6 +55,18 @@ class HeroSection extends StatelessComponent {
             loading: i == 0 ? null : MediaLoading.lazy,
             styles: rota ? _animacion(i, lista.length) : null,
           ),
+        // Botón redondo en la esquina: ⏸ mientras rotan, ▶ en pausa (dibujados con CSS).
+        if (rota)
+          label(
+            htmlFor: 'portada-pausa',
+            classes: 'portada-pausa',
+            attributes: {'title': 'Pausar fotos'},
+            [
+              span(classes: 'icono-pausa', attributes: {'aria-hidden': 'true'}, []),
+              span(classes: 'icono-reanudar', attributes: {'aria-hidden': 'true'}, []),
+              span(classes: 'solo-lectores', [.text('Pausar fotos')]),
+            ],
+          ),
       ]),
       div(classes: 'portada-contenido', [
         // El logo ya dice "Tree Tops": el nombre queda como texto solo para
@@ -73,18 +86,6 @@ class HeroSection extends StatelessComponent {
           a(href: '/#nuestras-cabanas', classes: 'boton-secundario', [.text('Conocer las cabañas')]),
         ]),
       ]),
-      // Botón redondo en la esquina: ⏸ mientras rotan, ▶ en pausa (dibujados con CSS).
-      if (rota)
-        label(
-          htmlFor: 'portada-pausa',
-          classes: 'portada-pausa',
-          attributes: {'title': 'Pausar fotos'},
-          [
-            span(classes: 'icono-pausa', attributes: {'aria-hidden': 'true'}, []),
-            span(classes: 'icono-reanudar', attributes: {'aria-hidden': 'true'}, []),
-            span(classes: 'solo-lectores', [.text('Pausar fotos')]),
-          ],
-        ),
     ]);
   }
 
@@ -118,11 +119,28 @@ class HeroSection extends StatelessComponent {
     ..._fundidos,
     css('.portada', [
       css('&').styles(
-        display: .flex,
+        display: .grid,
         position: .relative(),
-        minHeight: 88.vh,
+        maxWidth: anchoContenido,
+        padding: .only(top: 3.5.rem, right: 1.5.rem, bottom: 4.5.rem, left: 1.5.rem),
+        margin: .symmetric(horizontal: .auto),
+        alignItems: .center,
+        gap: Gap(row: 2.5.rem, column: 4.rem),
+        raw: {'grid-template-columns': 'minmax(0, 1.05fr) minmax(0, 1fr)'},
+      ),
+      // Marco en arco con un filete dorado: las fotos se ven completas y nítidas.
+      css('.portada-fotos').styles(
+        position: .relative(),
         overflow: .hidden,
-        alignItems: .end,
+        raw: {
+          'grid-column': '2',
+          'grid-row': '1',
+          'aspect-ratio': '4 / 5',
+          'border-radius': '999px 999px 18px 18px',
+          'outline': '1px solid rgba(201, 164, 92, 0.55)',
+          'outline-offset': '12px',
+          'box-shadow': '0 30px 60px rgba(0, 0, 0, 0.5)',
+        },
       ),
       css('.portada-foto').styles(
         position: .absolute(top: .zero, left: .zero),
@@ -184,33 +202,17 @@ class HeroSection extends StatelessComponent {
           'border-left': '0.8rem solid currentColor',
         },
       ),
-      css('.portada-pausa-control:checked ~ .portada-pausa').styles(
+      css('.portada-pausa-control:checked ~ .portada-fotos .portada-pausa').styles(
         border: .all(width: 1.px, color: dorado),
         color: dorado,
       ),
-      css('.portada-pausa-control:checked ~ .portada-pausa .icono-pausa').styles(display: .none),
-      css('.portada-pausa-control:checked ~ .portada-pausa .icono-reanudar').styles(display: .block),
-      css('.portada-pausa-control:focus-visible ~ .portada-pausa').styles(
+      css('.portada-pausa-control:checked ~ .portada-fotos .icono-pausa').styles(display: .none),
+      css('.portada-pausa-control:checked ~ .portada-fotos .icono-reanudar').styles(display: .block),
+      css('.portada-pausa-control:focus-visible ~ .portada-fotos .portada-pausa').styles(
         outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
         raw: {'outline-offset': '3px'},
       ),
-      // Velo oscuro: el texto crema siempre tiene contraste sobre la foto.
-      css('&::after').styles(
-        content: '',
-        position: .absolute(top: .zero, right: .zero, bottom: .zero, left: .zero),
-        raw: {
-          'background':
-              'linear-gradient(180deg, rgba(14,23,18,0.35) 0%, rgba(14,23,18,0.55) 45%, rgba(14,23,18,0.96) 100%)',
-        },
-      ),
-      css('.portada-contenido').styles(
-        position: .relative(),
-        zIndex: ZIndex(1),
-        width: 100.percent,
-        maxWidth: anchoContenido,
-        padding: .only(top: 6.rem, right: 1.5.rem, bottom: 4.rem, left: 1.5.rem),
-        margin: .symmetric(horizontal: .auto),
-      ),
+      css('.portada-contenido').styles(raw: {'grid-column': '1', 'grid-row': '1'}),
       css('h1').styles(margin: .zero, lineHeight: .zero),
       css('.portada-logo').styles(
         width: 12.rem,
@@ -249,6 +251,15 @@ class HeroSection extends StatelessComponent {
         raw: {'content': '"·"'},
       ),
       css('.portada-acciones').styles(display: .flex, flexWrap: .wrap, gap: .all(1.rem)),
+    ]),
+    // Celular: una columna, primero las fotos (más anchas que altas) y luego el texto.
+    css.media(MediaQuery.raw('(max-width: 760px)'), [
+      css('.portada').styles(
+        padding: .only(top: 2.rem, right: 1.5.rem, bottom: 3.rem, left: 1.5.rem),
+        raw: {'grid-template-columns': 'minmax(0, 1fr)'},
+      ),
+      css('.portada .portada-fotos').styles(raw: {'grid-column': '1', 'grid-row': '1', 'aspect-ratio': '4 / 3'}),
+      css('.portada .portada-contenido').styles(raw: {'grid-column': '1', 'grid-row': '2'}),
     ]),
   ];
 }

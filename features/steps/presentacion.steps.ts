@@ -114,3 +114,22 @@ Then('la pestaña usa el logo como ícono', async ({ page, request }) => {
   expect(respuesta.ok()).toBe(true);
   await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute('href', /logo-tree-tops-180\.png/);
 });
+
+// Criterio 12: portada dividida (texto y fotos nunca se superponen).
+async function cajasPortada(page: import('@playwright/test').Page) {
+  const texto = await page.locator('.portada-contenido').boundingBox();
+  const fotos = await page.locator('.portada-fotos').boundingBox();
+  expect(texto, 'el texto de la portada debe verse').not.toBeNull();
+  expect(fotos, 'las fotos de la portada deben verse').not.toBeNull();
+  return { texto: texto!, fotos: fotos! };
+}
+
+Then('el texto de la portada está a la izquierda de las fotos, sin taparlas', async ({ page }) => {
+  const { texto, fotos } = await cajasPortada(page);
+  expect(texto.x + texto.width).toBeLessThanOrEqual(fotos.x);
+});
+
+Then('las fotos de la portada están arriba del texto, sin taparlo', async ({ page }) => {
+  const { texto, fotos } = await cajasPortada(page);
+  expect(fotos.y + fotos.height).toBeLessThanOrEqual(texto.y);
+});
