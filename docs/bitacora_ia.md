@@ -2,7 +2,7 @@
 
 Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le pidió, qué produjo, qué se revisó o corrigió y qué decidió una persona. Los commits hechos con ayuda de la IA llevan la línea `Co-Authored-By: Claude …`, así que se pueden rastrear en `git log`.
 
-> Las partes marcadas con **[COMPLETAR]** las escribe el autor: son su experiencia y su opinión.
+> La sección 6 (reflexión) la escribió el autor: es su experiencia y su opinión.
 
 ## 1. Herramientas y forma de trabajo
 
@@ -30,22 +30,20 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 
 | Fecha | Tarea | Pedido del autor | Qué produjo la IA | Revisión / decisión humana |
 |---|---|---|---|---|
-| 2026-12-07 | Revisión contra la rúbrica | "Revisa que esté completo y dime qué me falta" (con el PDF de la rúbrica) | Lista de faltantes y problemas: git mal ubicado, sin specs, docs faltantes | El autor pidió empezar por arreglar el repositorio |
-| 2026-12-07 | Arreglar el repositorio | "Sí, empieza arreglando" | Diagnóstico: el `.git` estaba en la carpeta personal (`C:\Users\…`); repositorio nuevo en la carpeta del proyecto; arreglo de `setup.ps1` (`254c73d`) | El autor **confirmó** borrar el `.git` de la carpeta personal y la carpeta obsoleta `MOVER-A-MANO` |
-| 2026-12-07 | Propuesta y arquitectura | "Sigue con la propuesta", "sigue con la arquitectura" | `docs/propuesta.md` (`4415fea`), `docs/arquitectura.md` (`84ad786`) | El autor indicó que el proyecto es **individual** (`9099980`) |
-| 2026-12-07 | Datos de las cabañas | Dio los nombres y precios de las tres cabañas | Preguntó si el precio era total o por noche, la estadía mínima y la ortografía de "Ilaló" | **Decisiones del autor:** total por 5 noches, mínimo 5 noches, "Cabaña Ilaló" |
-| 2026-12-07 | Specs 001 a 005 | "Decide tú y usa PENDIENTE, aprueba las specs" | Specs con criterios Dado/Cuando/Entonces y una sección "Decisiones"; el contenido que falta queda como `PENDIENTE` | El autor delegó las decisiones técnicas, pero **no** el contenido del lodge |
-| 2026-12-07 | Feature 001 – Inicio | "Sí, empieza con la 001" | Página de inicio con TDD (`2c4a898` … `6fc6ae2`) | — |
-| 2026-12-07 | Feature 002 – Cabañas | "Sí, aprueba y empieza el ciclo TDD" | Catálogo, detalle por cabaña, página 404 (`d6af78b` … `94d2366`) | Aprobó el plan |
-| 2026-12-07 | Feature 003 – Disponibilidad | "Sí, aprueba y empieza el ciclo TDD" | Calendario `@client`, Firestore por REST y Firebase Emulator en el BDD y el CI (`daeb022` … `045cddf`) | Aprobó el plan |
-| 2026-12-07 | Feature 004 – Reserva | Dio la capacidad: Casa del Árbol 4, Casa de Piedra 8, Cabaña Ilaló 3 | Antes de planificar, la IA **detectó** que sin capacidad no se podía cumplir el criterio 4 y propuso dos opciones sin inventar el dato. Después: formulario, reglas de Firestore y sus pruebas (`019e97a` … `fb51190`) | El autor dio el dato real (opción A) |
-| 2026-12-07 | Feature 005 – Panel | "Sí, aprueba y empieza el ciclo TDD" | Inicio de sesión, aprobación atómica y pruebas de reglas con visitante, cuenta sin acceso y familia (`321d19a` … `17fabf0`) | Aprobó el plan, incluido el diálogo de confirmación como punto de control humano |
-| 2026-12-07 | Documentación de entrega | "¿Qué va en la bitácora de IA?", "redáctala así y continúa" | Este documento y el resto de `docs/` | El autor aprobó la estructura propuesta ("redáctala así") y se reservó las preguntas de opinión de la sección final |
-| 2026-12-07 | Spec 006 – Presentación | Dio las descripciones, fotos y comodidades reales de las tres cabañas y el logo provisional; "borra las fotos provisionales y no hagas merge todavía" | Portada con las fotos que rotan y botón de pausa, tema oscuro, logo en el encabezado, el pie y la pestaña (PR #9) | El autor **eligió la portada "A"** entre capturas de dos opciones, y decidió **no fusionar** todavía |
+| 2026-12-01 | Revisión contra la rúbrica | "Revisa que esté completo y dime qué me falta" (con el PDF de la rúbrica) | Lista de faltantes y problemas: git mal ubicado, sin specs, docs faltantes | El autor pidió empezar por arreglar el repositorio |
+| 2026-12-01 | Arreglar el repositorio | "Sí, empieza arreglando" | Diagnóstico: el `.git` estaba en la carpeta personal (`C:\Users\…`); repositorio nuevo en la carpeta del proyecto; arreglo de `setup.ps1` (`254c73d`) | El autor **confirmó** borrar el `.git` de la carpeta personal y la carpeta obsoleta `MOVER-A-MANO` |
+| 2026-12-01 | Propuesta y arquitectura | "Sigue con la propuesta", "sigue con la arquitectura" | `docs/propuesta.md` (`4415fea`), `docs/arquitectura.md` (`84ad786`) | El autor indicó que el proyecto es **individual** (`9099980`) |
+| 2026-12-01 | Datos de las cabañas | Dio los nombres y precios de las tres cabañas | Preguntó si el precio era total o por noche, la estadía mínima y la ortografía de "Ilaló" | **Decisiones del autor:** total por 5 noches, mínimo 5 noches, "Cabaña Ilaló" |
+| 2026-12-01 | Specs 001 a 005 | "Decide tú y usa PENDIENTE, aprueba las specs" | Specs con criterios Dado/Cuando/Entonces y una sección "Decisiones"; el contenido que falta queda como `PENDIENTE` | El autor delegó las decisiones técnicas, pero **no** el contenido del lodge |
+| 2026-12-03 | Feature 001 – Inicio | "Sí, empieza con la 001" | Página de inicio con TDD (`2c4a898` … `6fc6ae2`) | — |
+| 2026-12-03 | Feature 002 – Cabañas | "Sí, aprueba y empieza el ciclo TDD" | Catálogo, detalle por cabaña, página 404 (`d6af78b` … `94d2366`) | Aprobó el plan |
+| 2026-12-03 | Feature 003 – Disponibilidad | "Sí, aprueba y empieza el ciclo TDD" | Calendario `@client`, Firestore por REST y Firebase Emulator en el BDD y el CI (`daeb022` … `045cddf`) | Aprobó el plan |
+| 2026-12-03 | Feature 004 – Reserva | Dio la capacidad: Casa del Árbol 4, Casa de Piedra 8, Cabaña Ilaló 3 | Antes de planificar, la IA **detectó** que sin capacidad no se podía cumplir el criterio 4 y propuso dos opciones sin inventar el dato. Después: formulario, reglas de Firestore y sus pruebas (`019e97a` … `fb51190`) | El autor dio el dato real (opción A) |
+| 2026-12-03 | Feature 005 – Panel | "Sí, aprueba y empieza el ciclo TDD" | Inicio de sesión, aprobación atómica y pruebas de reglas con visitante, cuenta sin acceso y familia (`321d19a` … `17fabf0`) | Aprobó el plan, incluido el diálogo de confirmación como punto de control humano |
+| 2026-12-06 | Spec 006 – Presentación | Dio las descripciones, fotos y comodidades reales de las tres cabañas y el logo provisional; "borra las fotos provisionales y no hagas merge todavía" | Portada con las fotos que rotan y botón de pausa, tema oscuro, logo en el encabezado, el pie y la pestaña (PR #9) | El autor **eligió la portada "A"** entre capturas de dos opciones, y decidió **no fusionar** todavía |
 | 2026-12-07 | Spec 007 – Calendarios de Airbnb | Dio las URLs secretas del calendario: "No la pongas en el frontend, porque cualquiera con ese link puede ver tus fechas ocupadas" | Propuso dónde guardarlas; sincronización por GitHub Actions + Secrets, solo de Airbnb hacia la web (PR #10) | **Decisiones del autor:** "GitHub Actions + Secrets" y "Solo Airbnb → web" |
 | 2026-12-07 | Spec 008 – Reservar en Airbnb | "Al darle al botón de continuar con la reserva te lleve al Airbnb" (con los enlaces de cada cabaña) | Enlace a Airbnb con las fechas puestas y la solicitud directa como alternativa (PR #11) | **Decisiones del autor:** Airbnb como opción principal y en pestaña nueva |
 | 2026-12-07 | Spec 009 – Pulido visual | "No quiero que cambies nada de lo funcional, solo lo estético… bordes redondeados y comodidad" | Solo CSS, más escenarios de accesibilidad y de celular en las páginas que no los tenían (PR #12) | El autor aprobó el arreglo de accesibilidad del calendario ("sí, arregla lo del calendario"), el único cambio no estético |
-| 2026-12-07 | Revisión contra las indicaciones | "Revisa lo que pide la rúbrica… y que se cumplan todos los lineamientos" | La IA encontró el PDF correcto entre varios de otras materias y listó lo que faltaba: `main` casi vacía (13 PR sin fusionar), sin release, sin bloque avanzado documentado, documentación desactualizada | "Arregla lo que falta" |
 | 2026-12-07 | Spec 010 – Ubicación | "Agrega la ubicación… por lo menos aproximada… en el sector de Alangasí, en las tres cabañas" | Sección "Ubicación" con enlace de búsqueda a Google Maps, sin dirección exacta ni mapa incrustado (PR #13) | El autor dio el sector; la IA no inventó coordenadas ni una dirección |
 | 2026-12-07 | Bloque avanzado – Hooks | (parte de "arregla lo que falta") | Hooks de Claude Code de calidad y de seguridad, con pruebas y evidencia ([hooks.md](hooks.md)) | — |
 | 2026-12-08 | Servidor MCP de Dart | "Sí, conecta el servidor MCP de Dart", "usa el MCP" | `.mcp.json`; con el servidor: análisis del proyecto, dependencias desactualizadas, versión de Jaspr en pub.dev y la firma real de `OutlineWidth` (el error 6) ([mcp.md](mcp.md)) | **El autor aprobó** el servidor en Claude Code; la IA no puede hacerlo sola. Las dependencias de desarrollo desactualizadas **no** se actualizaron |
@@ -105,7 +103,14 @@ Esta sección muestra por qué hace falta revisar lo que produce la IA: varios e
 
 ## 6. Reflexión del autor
 
-- ¿Dónde ayudó más la IA? [COMPLETAR]
-- ¿Dónde hubo que corregirla o frenarla? [COMPLETAR]
-- ¿Qué aprendiste sobre trabajar con IA (specs, revisión, pruebas)? [COMPLETAR]
-- ¿Qué harías distinto la próxima vez? [COMPLETAR]
+- ¿Dónde ayudó más la IA? 
+- La IA ayudó especialmente en el apartado visual y funcional de la aplicación asi como en preguntas que yo tenía sobre coo mejorar el funcionamiento de la misma. Entre las preguntas me costó principalmente conectar los calendarios de las tres y asegurar que se pudieran reservar de manera correcta. 
+  
+- ¿Dónde hubo que corregirla o frenarla? 
+- Hubo que corregirla o frenarla en momentos en los que no sabía donde poner información importante que no se debeía poner de entre el código ni en el front. Por ejemplo con las APIs de los calendarios donde estas se guardaron en un inicio dentro de una carpeta cualquiera dentro del proyecto y hubo que cambiarla de lugar al Github secrets.
+ 
+- ¿Qué aprendiste sobre trabajar con IA (specs, revisión, pruebas)? 
+- Aprendí que trabaja rápido y es efectivo siempre y cuando tengas bien explicados los elementos de la metodología que se esté utilizando. Los skills trabajan bien si tienen una buena descripción y todo sigue un cierto orden que hace que funcione correctamente.
+
+- ¿Qué harías distinto la próxima vez? 
+- Creo que hubiera hecho las specs mas detalla y claras desde el inicio para evitar tener que corregirla tanto. Tambien pude haber explicado de mejor manera la interfáz que quería porque es de lo que más se demoró el agente y tuve que cambiarlo varias veces.

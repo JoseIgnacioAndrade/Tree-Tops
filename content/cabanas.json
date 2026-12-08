@@ -68,6 +68,30 @@
         {
           "ruta": "/images/cabanas/casa-del-arbol-terraza.webp",
           "alt": "La Casa del Árbol vista desde abajo: terraza de madera oscura con baranda y una hamaca naranja, entre las ramas de grandes árboles de guaba"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-sala.webp",
+          "alt": "La sala vista desde arriba: piso de madera, un tronco de árbol que la atraviesa, una lámpara de velas, un sofá, la mesa de comedor y, al fondo, el balcón con una hamaca entre la vegetación"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, veladores de madera con lámparas a cada lado, un cuadro de un campo de flores y techo de madera con vigas"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-altillo.webp",
+          "alt": "Dormitorio en el altillo: dos camas con cobijas de rayas de colores, techo inclinado de esterilla con tragaluces y dos ventanas hacia los árboles"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-cocina.webp",
+          "alt": "Cocina con estufa a gas y horno, fregadero, microondas, repisas con vajilla y una ventana"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-balcon.webp",
+          "alt": "Vista desde el balcón: una hamaca roja y naranja frente a la baranda de madera y un árbol frondoso con frutos anaranjados"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-exterior.webp",
+          "alt": "La casa por fuera: dos pisos con paredes de color café y techo inclinado, junto a un área cubierta con bancas de madera y troncos como asientos"
         }
       ],
       "metaDescripcion": "Casa del Árbol en Tree Tops, a 35 minutos de Quito: atravesada por tres árboles de guaba, con privacidad, naturaleza y espacios para la familia.",
@@ -151,6 +175,30 @@
         {
           "ruta": "/images/cabanas/casa-de-piedra-exterior.webp",
           "alt": "La Casa de Piedra: casa de madera con un amplio portal techado, muebles de exterior y plantas trepadoras, frente a un jardín de césped y grava rodeado de árboles"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-jacuzzi-jardin.webp",
+          "alt": "El jacuzzi al aire libre, con borde de piedras de río, junto a un área techada con mesa de comedor, fregadero y parrilla, frente al jardín y un bosque de eucaliptos"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-dormitorio-piedra.webp",
+          "alt": "Dormitorio con paredes de piedra: cama de dos plazas con veladores y lámparas, televisión sobre una repisa de madera y cómodas"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, cabecera de madera, tres cuadros con soles y una ventana con cortinas hacia el jardín"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-literas.webp",
+          "alt": "Habitación con una litera de madera de dos camas y su escalera"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-jacuzzi-patio.webp",
+          "alt": "El jacuzzi en el patio, frente a un ventanal con cortinas que da a los dormitorios"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-bano.webp",
+          "alt": "Baño con lavabo sobre un mueble de madera, inodoro, espejo, repisas y toalla"
         }
       ],
       "metaDescripcion": "Casa de Piedra en Tree Tops: tranquilidad bajo un manto verde, con microclima andino, canto de aves y el correr del agua. Ideal para la familia.",
@@ -222,6 +270,18 @@
         {
           "ruta": "/images/cabanas/cabana-ilalo-exterior.webp",
           "alt": "La Cabaña Ilaló, de madera y metal negro sobre pilotes, con una amplia terraza y hamacas debajo; en primer plano, una llama sobre el césped"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-sala.webp",
+          "alt": "Sala y cocina abiertas, con paredes de madera clara y estructura de metal negro: un sofá cubierto con una manta de colores, una mesa baja de madera, la refrigeradora, el microondas y un horno pequeño"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, cabecera de tronco de madera natural, veladores con lámparas, un cuadro de un campo verde y un clóset junto a la puerta del baño"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-cocina.webp",
+          "alt": "Cocina con encimera de madera, cocineta a gas, fregadero, refrigeradora y microondas, y una barra de madera con taburetes"
         }
       ],
       "metaDescripcion": "Cabaña Ilaló en Tree Tops: un espacio tranquilo y con estilo para relajarte y despertar rodeado de animales andinos y naturaleza.",
