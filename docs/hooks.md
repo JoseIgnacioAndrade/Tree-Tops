@@ -70,5 +70,5 @@ Al probar los hooks en vivo aparecieron tres errores que las pruebas unitarias n
 ## Límites
 
 - Los hooks solo funcionan con Claude Code. Con otro agente (por ejemplo Antigravity) siguen valiendo AGENTS.md, la protección de `main` en GitHub y el CI.
-- **Falsos positivos a propósito:** la regla de `.env` mira el texto del comando, no qué archivo se abre. Durante el cierre bloqueó `grep -n "claude\|\.env" .gitignore` (que solo buscaba en `.gitignore`). Se prefirió así: es más seguro bloquear de más y reformular el comando que dejar pasar una lectura del archivo con secretos.
+- **Falsos positivos a propósito:** la regla de `.env` mira el texto del comando, no qué archivo se abre. Durante el cierre bloqueó `grep -n "claude\|\.env" .gitignore` (que solo buscaba en `.gitignore`). Se prefirió así: es más seguro bloquear de más y reformular el comando que dejar pasar una lectura del archivo con secretos. Lo mismo pasó con la regla de borrados: bloqueó el comando que abría este mismo PR porque la descripción **mencionaba** el comando de borrado recursivo como texto; se reescribió la descripción ("borrados recursivos").
 - `proteger.mjs` revisa el texto del comando: un comando muy rebuscado (una variable que arma `main`) podría pasar. Es una red de seguridad, no la única barrera; la protección de la rama en GitHub sigue activa.
