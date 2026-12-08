@@ -56,4 +56,46 @@ void main() {
     expect(find.byComponentPredicate((c) => c is a && c.href == '/#nuestras-cabanas'), findsOneComponent);
     expect(find.text('Conocer las cabañas'), findsOneComponent);
   });
+
+  group('portada con varias fotos', () {
+    final fotos = [
+      Imagen(ruta: '/images/uno.webp', alt: 'Foto ficticia uno'),
+      Imagen(ruta: '/images/dos.webp', alt: 'Foto ficticia dos'),
+      Imagen(ruta: '/images/tres.webp', alt: 'Foto ficticia tres'),
+    ];
+
+    testComponents('muestra todas las fotos con su alt, en lugar de la imagen principal', (tester) async {
+      tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: fotos));
+
+      expect(find.tag('img'), findsNComponents(3));
+      for (final foto in fotos) {
+        expect(find.byComponentPredicate((c) => c is img && c.src == foto.ruta && c.alt == foto.alt), findsOneComponent);
+      }
+      expect(find.byComponentPredicate((c) => c is img && c.src == '/images/prueba.webp'), findsNothing);
+    });
+
+    testComponents('tiene una casilla "Pausar fotos" con su etiqueta', (tester) async {
+      tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: fotos));
+
+      expect(
+        find.byComponentPredicate((c) => c is input && c.type == InputType.checkbox && c.id == 'portada-pausa'),
+        findsOneComponent,
+      );
+      expect(find.byComponentPredicate((c) => c is label && c.htmlFor == 'portada-pausa'), findsOneComponent);
+      expect(find.text('Pausar fotos'), findsOneComponent);
+    });
+
+    testComponents('con una sola foto no hay casilla de pausa', (tester) async {
+      tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: [fotos.first]));
+
+      expect(find.tag('img'), findsOneComponent);
+      expect(find.tag('input'), findsNothing);
+    });
+
+    testComponents('sin fotos usa la imagen principal del contenido', (tester) async {
+      tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: const []));
+
+      expect(find.byComponentPredicate((c) => c is img && c.src == '/images/prueba.webp'), findsOneComponent);
+    });
+  });
 }
