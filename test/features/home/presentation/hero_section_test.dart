@@ -80,6 +80,12 @@ void main() {
     expect(find.text('Conocer las cabañas'), findsOneComponent);
   });
 
+  /// Solo las fotos de fondo (el logo del título es otra imagen).
+  Finder fotosDeFondo() => find.descendant(
+    of: find.byComponentPredicate((c) => c is div && c.classes == 'portada-fotos'),
+    matching: find.tag('img'),
+  );
+
   group('portada con varias fotos', () {
     final fotos = [
       Imagen(ruta: '/images/uno.webp', alt: 'Foto ficticia uno'),
@@ -90,7 +96,7 @@ void main() {
     testComponents('muestra todas las fotos con su alt, en lugar de la imagen principal', (tester) async {
       tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: fotos));
 
-      expect(find.tag('img'), findsNComponents(3));
+      expect(fotosDeFondo(), findsNComponents(3));
       for (final foto in fotos) {
         expect(
           find.byComponentPredicate((c) => c is img && c.src == foto.ruta && c.alt == foto.alt),
@@ -131,7 +137,7 @@ void main() {
     testComponents('con una sola foto no hay casilla de pausa', (tester) async {
       tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: [fotos.first]));
 
-      expect(find.tag('img'), findsOneComponent);
+      expect(fotosDeFondo(), findsOneComponent);
       expect(find.tag('input'), findsNothing);
     });
 
