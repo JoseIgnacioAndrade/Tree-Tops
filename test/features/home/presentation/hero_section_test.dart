@@ -132,6 +132,9 @@ void main() {
       // Ya no va dentro del bloque de texto: es un control de la foto.
       final contenido = find.byComponentPredicate((c) => c is div && c.classes == 'portada-contenido');
       expect(find.descendant(of: contenido, matching: etiqueta), findsNothing);
+      // Va en la esquina del marco de las fotos (portada dividida, criterio 12).
+      final marco = find.byComponentPredicate((c) => c is div && c.classes == 'portada-fotos');
+      expect(find.descendant(of: marco, matching: etiqueta), findsOneComponent);
     });
 
     testComponents('con una sola foto no hay casilla de pausa', (tester) async {
