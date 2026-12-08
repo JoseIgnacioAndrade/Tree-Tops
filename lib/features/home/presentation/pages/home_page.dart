@@ -20,7 +20,14 @@ class HomePage extends AsyncStatelessComponent {
     final contenido = await obtenerContenido();
     return main_(classes: 'inicio', [
       Document.head(title: contenido.seo.titulo, meta: {'description': contenido.seo.descripcion}),
-      HeroSection(contenido: contenido),
+      HeroSection(
+        contenido: contenido,
+        // La portada rota entre la primera foto de cada cabaña (spec 006, criterio 9).
+        fotos: [
+          for (final cabana in catalogo.cabanas)
+            if (cabana.fotos.isNotEmpty) cabana.fotos.first,
+        ],
+      ),
       DatosRapidos(ubicacion: contenido.ubicacion, catalogo: catalogo),
       PresentacionLodge(titulo: contenido.titulo, texto: contenido.presentacion),
       NuestrasCabanas(catalogo: catalogo),

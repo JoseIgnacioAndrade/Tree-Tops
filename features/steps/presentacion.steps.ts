@@ -64,7 +64,9 @@ Given('que el usuario prefiere reducir el movimiento', async ({ page }) => {
 });
 
 When('marco la casilla {string}', async ({ page }, etiqueta: string) => {
-  await page.getByLabel(etiqueta).check();
+  // La casilla está oculta a la vista: se marca con su etiqueta, como un usuario.
+  await page.locator('label', { hasText: etiqueta }).click();
+  await expect(page.getByLabel(etiqueta)).toBeChecked();
 });
 
 Then('la portada tiene {int} fotos con texto alternativo', async ({ page }, cantidad: number) => {

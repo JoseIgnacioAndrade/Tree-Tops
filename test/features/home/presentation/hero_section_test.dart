@@ -69,7 +69,10 @@ void main() {
 
       expect(find.tag('img'), findsNComponents(3));
       for (final foto in fotos) {
-        expect(find.byComponentPredicate((c) => c is img && c.src == foto.ruta && c.alt == foto.alt), findsOneComponent);
+        expect(
+          find.byComponentPredicate((c) => c is img && c.src == foto.ruta && c.alt == foto.alt),
+          findsOneComponent,
+        );
       }
       expect(find.byComponentPredicate((c) => c is img && c.src == '/images/prueba.webp'), findsNothing);
     });
