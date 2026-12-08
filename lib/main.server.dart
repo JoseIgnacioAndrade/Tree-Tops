@@ -4,8 +4,8 @@
 /// To run code on the client, check the `main.client.dart` file.
 library;
 
-import 'package:jaspr/dom.dart';
 // Server-specific Jaspr import.
+import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 // Imports the [App] component.
@@ -36,23 +36,12 @@ Future<void> main() async {
     Document(
       title: 'Tree Tops',
       lang: 'es',
-      styles: [
-        // Special import rule to include to another css file.
-        css.import('https://fonts.googleapis.com/css?family=Roboto'),
-        // Each style rule takes a valid css selector and a set of styles.
-        // Styles are defined using type-safe css bindings and can be freely chained and nested.
-        css('html, body').styles(
-          width: 100.percent,
-          minHeight: 100.vh,
-          padding: .zero,
-          margin: .zero,
-          fontFamily: const .list([FontFamily('Roboto'), FontFamilies.sansSerif]),
-        ),
-        css('h1').styles(
-          margin: .unset,
-          fontSize: 4.rem,
-        ),
+      // Ícono de la pestaña y de la pantalla de inicio del celular: el logo (spec 006, criterio 11).
+      head: [
+        link(rel: 'icon', href: '/favicon.ico', attributes: {'sizes': '16x16 32x32 48x48'}),
+        link(rel: 'apple-touch-icon', href: '/images/logo-tree-tops-180.png'),
       ],
+      // Los estilos globales viven en lib/core/theme.dart (spec 006).
       body: App(catalogo: catalogo),
     ),
   );

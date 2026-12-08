@@ -6,6 +6,7 @@ import '../../../disponibilidad/presentation/formatos_fecha.dart';
 import '../../domain/entities/datos_solicitud.dart';
 import '../../domain/entities/parametros_reserva.dart';
 import '../formulario_reserva_view_model.dart';
+import '../../../../core/theme.dart';
 
 /// Vista del formulario de reserva: dibuja un [EstadoFormulario] y avisa las acciones.
 ///
@@ -163,8 +164,9 @@ class FormularioReservaView extends StatelessComponent {
       css('.reserva-resumen').styles(
         padding: .all(1.rem),
         margin: .only(bottom: 1.5.rem),
-        border: .all(width: 1.px, color: const Color('#8a8a8a')),
-        radius: .all(.circular(4.px)),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(12.px)),
+        backgroundColor: superficie,
       ),
       css('.reserva-cabana').styles(fontWeight: .bold),
       css('.reserva-campo', [
@@ -176,21 +178,21 @@ class FormularioReservaView extends StatelessComponent {
         ),
         css('input, textarea').styles(
           padding: .all(0.5.rem),
-          border: .all(width: 1.px, color: const Color('#6b6b6b')),
-          radius: .all(.circular(4.px)),
+          border: .all(width: 1.px, color: const Color('#7D8C82')),
+          radius: .all(.circular(8.px)),
           fontSize: 1.rem,
         ),
         css('[aria-invalid="true"]').styles(
-          border: .all(width: 2.px, color: const Color('#b00020')),
+          border: .all(width: 2.px, color: colorError),
         ),
       ]),
-      css('.reserva-error').styles(margin: .zero, color: const Color('#b00020')),
-      css('.reserva-privacidad').styles(fontSize: 0.9.rem),
-      css('.reserva-aviso p').styles(color: const Color('#b00020'), fontWeight: .bold),
+      css('.reserva-error').styles(margin: .zero, color: colorError),
+      css('.reserva-privacidad').styles(color: textoSuave, fontSize: 0.9.rem),
+      css('.reserva-aviso p').styles(color: colorError, fontWeight: .bold),
       css(
         'input:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible, h2:focus-visible',
       ).styles(
-        outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+        outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
       ),
     ]),
   ];

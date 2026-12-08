@@ -21,6 +21,13 @@ class CatalogoCabanas extends Equatable {
   final Seo seo;
   final int mesesHaciaAdelante;
 
+  /// La estadía mínima más corta entre las cabañas (lo que se anuncia como
+  /// "Desde N noches"), o `null` si no hay cabañas.
+  int? get estadiaMinimaNoches {
+    if (cabanas.isEmpty) return null;
+    return cabanas.map((c) => c.estadiaMinimaNoches).reduce((a, b) => a < b ? a : b);
+  }
+
   /// La cabaña con ese [id], o `null` si no existe.
   Cabana? buscar(String id) {
     for (final cabana in cabanas) {

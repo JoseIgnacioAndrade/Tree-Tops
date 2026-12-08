@@ -44,6 +44,22 @@ void main() {
     });
   });
 
+  group('CabanaCard en otras páginas', () {
+    testComponents('puede usar h3 como título (por ejemplo, dentro de una sección con h2)', (tester) async {
+      tester.pumpComponent(CabanaCard(cabana: cabana, nivelTitulo: 3));
+
+      final enlace = find.byComponentPredicate((c) => c is a && c.href == '/cabanas/cabana-uno');
+      expect(find.descendant(of: find.tag('h3'), matching: enlace), findsOneComponent);
+      expect(find.tag('h2'), findsNothing);
+    });
+
+    testComponents('la foto se carga en diferido (lazy)', (tester) async {
+      tester.pumpComponent(CabanaCard(cabana: cabana));
+
+      expect(find.byComponentPredicate((c) => c is img && c.loading == MediaLoading.lazy), findsOneComponent);
+    });
+  });
+
   group('CabanaDetalle', () {
     testComponents('muestra descripción, capacidad, precio y estadía mínima', (tester) async {
       tester.pumpComponent(CabanaDetalle(cabana: cabana));
@@ -59,6 +75,12 @@ void main() {
 
       expect(find.descendant(of: find.tag('ul'), matching: find.tag('li')), findsNComponents(2));
       expect(find.text('Chimenea ficticia'), findsOneComponent);
+    });
+
+    testComponents('la lista de comodidades tiene su clase para mostrarse en columnas', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(find.byComponentPredicate((c) => c is ul && c.classes == 'cabana-comodidades'), findsOneComponent);
     });
 
     testComponents('muestra todas las fotos con su texto alternativo', (tester) async {

@@ -7,6 +7,7 @@
 import 'package:jaspr/server.dart';
 import 'package:tree_tops_web/app/app.dart' as _app;
 import 'package:tree_tops_web/core/header.dart' as _header;
+import 'package:tree_tops_web/core/pie_pagina.dart' as _pie_pagina;
 import 'package:tree_tops_web/core/theme.dart' as _theme;
 import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_card.dart'
     as _cabana_card;
@@ -20,6 +21,8 @@ import 'package:tree_tops_web/features/disponibilidad/presentation/components/di
     as _disponibilidad_calendario;
 import 'package:tree_tops_web/features/home/presentation/components/hero_section.dart'
     as _hero_section;
+import 'package:tree_tops_web/features/home/presentation/components/secciones_inicio.dart'
+    as _secciones_inicio;
 import 'package:tree_tops_web/features/panel/presentation/components/panel_familia.dart'
     as _panel_familia;
 import 'package:tree_tops_web/features/panel/presentation/components/panel_familia_view.dart'
@@ -67,11 +70,15 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._theme.styles,
     ..._app.App.styles,
     ..._header.Header.styles,
+    ..._pie_pagina.PiePagina.styles,
     ..._cabana_card.CabanaCard.styles,
     ..._cabana_detalle.CabanaDetalle.styles,
     ..._cabanas_page.CabanasPage.styles,
     ..._calendario_view.CalendarioView.styles,
     ..._hero_section.HeroSection.styles,
+    ..._secciones_inicio.LlamadoFinal.styles,
+    ..._secciones_inicio.NuestrasCabanas.styles,
+    ..._secciones_inicio.PresentacionLodge.styles,
     ..._panel_familia_view.PanelFamiliaView.styles,
     ..._formulario_reserva_view.FormularioReservaView.styles,
   ],

@@ -12,6 +12,7 @@
     "capturas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"playwright test -c playwright.capturas.config.ts\""
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "^1.65.1",
     "firebase": "13.4.0",
