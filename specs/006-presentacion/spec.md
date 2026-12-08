@@ -49,6 +49,7 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 9. **Dado** que abro `/`, **entonces** la portada muestra la primera foto de cada cabaña, una tras otra, cada una con su `alt`; **cuando** marco "Pausar fotos" (un botón con ícono en la esquina de la portada, con ese nombre para lectores de pantalla), **entonces** dejan de cambiar (WCAG 2.2.2).
 10. **Dado** que el usuario pidió "reducir el movimiento" en su sistema, **entonces** la portada muestra una sola foto fija.
 11. **Dado** que abro cualquier página, **entonces** el encabezado muestra el logo del lodge (con `alt`) como enlace al inicio, y la pestaña del navegador usa el logo como ícono.
+12. **Dado** que abro `/` en escritorio, **entonces** el texto de la portada (logo, subtítulo, datos y botones) queda a la izquierda y las fotos a la derecha, en un marco con forma de arco; **dado** que la abro en un celular, **entonces** las fotos van arriba y el texto debajo. El texto nunca va sobre la foto.
 
 ## Contenido necesario (lo aporta la familia)
 - [x] Casa del Árbol: descripción y una foto (entregadas el 2026-12-07)
@@ -78,6 +79,8 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 - Logo (criterio 11): el autor entregó un logo provisional circular. Se recorta al círculo con el borde transparente (`scripts/logo.mjs`) y se usa en el encabezado, el pie y el ícono de la pestaña.
 
 - Portada más limpia (2026-12-07, pedido del autor): el logo reemplaza al texto grande "Tree Tops" (que ya está en la cabecera), "Pausar fotos" pasa a ser un ícono ⏸/▶ en la esquina y los datos rápidos van en una línea bajo el título en lugar de una franja aparte.
+
+- Portada dividida, "opción A" (2026-12-07, elegida por el autor entre la A y la C con capturas): las fotos actuales (960–1400 px, una vertical) se ven borrosas y mal recortadas a pantalla completa. En un marco de media pantalla se ven nítidas y completas, y el texto queda sobre fondo liso. Si llegan fotos horizontales de 1920 px o más, se puede volver a evaluar la portada a pantalla completa ("opción C").
 
 ## Preguntas abiertas
 - ¿Cuál es la frase corta (eslogan) del lodge?
