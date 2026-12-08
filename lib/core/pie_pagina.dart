@@ -72,6 +72,14 @@ class PiePagina extends StatelessComponent {
         gap: .all(1.5.rem),
         listStyle: .none,
       ),
+      css('.pie-enlaces a').styles(
+        color: texto,
+        textDecoration: TextDecoration(line: .none),
+      ),
+      css('.pie-enlaces a:hover').styles(
+        color: doradoClaro,
+        textDecoration: TextDecoration(line: .underline),
+      ),
       css('.pie-copyright').styles(margin: .zero, color: textoSuave, fontSize: 0.875.rem),
     ]),
   ];

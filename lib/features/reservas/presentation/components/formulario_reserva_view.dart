@@ -160,15 +160,33 @@ class FormularioReservaView extends StatelessComponent {
   @css
   static List<StyleRule> get styles => [
     css('.reserva', [
-      css('&').styles(maxWidth: 40.rem),
+      css('&').styles(maxWidth: 44.rem),
       css('.reserva-resumen').styles(
-        padding: .all(1.rem),
+        padding: .symmetric(vertical: 1.25.rem, horizontal: 1.5.rem),
         margin: .only(bottom: 1.5.rem),
-        border: .all(width: 1.px, color: borde),
-        radius: .all(.circular(12.px)),
+        border: .all(width: 1.px, color: dorado),
+        radius: .all(.circular(18.px)),
         backgroundColor: superficie,
       ),
-      css('.reserva-cabana').styles(fontWeight: .bold),
+      css('.reserva-resumen p').styles(
+        margin: .symmetric(vertical: 0.3.rem),
+        color: textoSuave,
+      ),
+      css('.reserva-resumen .reserva-cabana').styles(
+        margin: .only(bottom: 0.5.rem),
+        color: texto,
+        fontFamily: fuenteTitulos,
+        fontSize: 1.6.rem,
+        fontWeight: .w600,
+      ),
+      // El formulario en una tarjeta (spec 009).
+      css('form').styles(
+        padding: .all(1.75.rem),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(18.px)),
+        backgroundColor: superficie,
+      ),
+      css('label').styles(fontWeight: .w500),
       css('.reserva-campo', [
         css('&').styles(
           display: .flex,
@@ -177,9 +195,9 @@ class FormularioReservaView extends StatelessComponent {
           gap: .all(0.25.rem),
         ),
         css('input, textarea').styles(
-          padding: .all(0.5.rem),
+          padding: .symmetric(vertical: 0.75.rem, horizontal: 1.rem),
           border: .all(width: 1.px, color: const Color('#7D8C82')),
-          radius: .all(.circular(8.px)),
+          radius: .all(.circular(12.px)),
           fontSize: 1.rem,
         ),
         css('[aria-invalid="true"]').styles(

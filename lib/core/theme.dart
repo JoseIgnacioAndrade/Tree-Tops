@@ -64,6 +64,15 @@ List<StyleRule> get styles => [
   css('h1').styles(raw: {'font-size': 'clamp(2.5rem, 6vw, 4.5rem)'}),
   css('h2').styles(raw: {'font-size': 'clamp(1.9rem, 4vw, 2.75rem)'}),
   css('h3').styles(fontSize: 1.6.rem),
+  // Títulos de las páginas internas: una línea dorada corta debajo (spec 009).
+  css('main:not(.inicio) h1::after').styles(
+    display: .block,
+    width: 3.5.rem,
+    height: 2.px,
+    margin: .only(top: 0.9.rem),
+    backgroundColor: dorado,
+    raw: {'content': '""'},
+  ),
   css('a').styles(color: dorado),
   css('a:hover').styles(color: doradoClaro),
   css('img').styles(maxWidth: 100.percent),
@@ -120,15 +129,26 @@ List<StyleRule> get styles => [
   ]),
   // Botones y campos de formularios (calendario, reserva, panel).
   css('button').styles(
-    padding: .symmetric(vertical: 0.5.rem, horizontal: 1.rem),
+    padding: .symmetric(vertical: 0.6.rem, horizontal: 1.25.rem),
     border: .all(width: 1.px, color: borde),
-    radius: .all(.circular(8.px)),
+    radius: .all(.circular(999.px)),
     color: texto,
     fontFamily: fuenteTexto,
     fontSize: 1.rem,
+    fontWeight: .w500,
     backgroundColor: superficieAlta,
     cursor: .pointer,
   ),
+  // El botón que envía un formulario es el principal: dorado (spec 009).
+  css('form button[type="submit"]').styles(
+    padding: .symmetric(vertical: 0.85.rem, horizontal: 1.9.rem),
+    border: .all(width: 1.px, color: dorado),
+    color: fondo,
+    fontWeight: .w600,
+    backgroundColor: dorado,
+  ),
+  css('form button[type="submit"]:hover:not(:disabled)').styles(backgroundColor: doradoClaro),
+  css('form button[type="submit"]:disabled').styles(raw: {'opacity': '0.65'}),
   css('button:hover:not(:disabled)').styles(
     border: .all(width: 1.px, color: dorado),
   ),
@@ -138,6 +158,13 @@ List<StyleRule> get styles => [
     fontFamily: fuenteTexto,
     fontSize: 1.rem,
     backgroundColor: const Color('#0B130F'),
+    raw: {'transition': 'border-color 0.2s'},
+  ),
+  css('input:focus').styles(
+    border: .all(width: 1.px, color: dorado),
+  ),
+  css('textarea:focus').styles(
+    border: .all(width: 1.px, color: dorado),
   ),
   css.media(MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
     css('*, *::before, *::after').styles(

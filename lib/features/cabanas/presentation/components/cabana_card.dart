@@ -38,7 +38,7 @@ class CabanaCard extends StatelessComponent {
         overflow: .hidden,
         padding: .only(bottom: 1.25.rem),
         border: .all(width: 1.px, color: borde),
-        radius: .all(.circular(14.px)),
+        radius: .all(.circular(18.px)),
         flexDirection: .column,
         gap: .all(0.35.rem),
         backgroundColor: superficie,

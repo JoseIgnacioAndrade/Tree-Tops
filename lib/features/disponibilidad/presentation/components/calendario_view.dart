@@ -147,27 +147,27 @@ class CalendarioView extends StatelessComponent {
     css('.calendario', [
       css('.calendario-cabecera').styles(
         display: .flex,
+        flexWrap: .wrap,
         justifyContent: .spaceBetween,
         alignItems: .center,
-        gap: .all(1.rem),
+        gap: .all(0.75.rem),
       ),
+      css('.calendario-cabecera h3').styles(margin: .zero, raw: {'text-transform': 'capitalize'}),
       css('.calendario-dias').styles(
         display: .grid,
-        gap: .all(0.25.rem),
-        gridTemplate: GridTemplate(
-          columns: GridTracks([
-            GridTrack.repeat(TrackRepeat(7), [GridTrack(TrackSize.fr(1))]),
-          ]),
-        ),
+        margin: .only(top: 1.rem),
         textAlign: .center,
+        // minmax(0, 1fr): los días se achican en pantallas angostas.
+        raw: {'gap': 'clamp(0.2rem, 1vw, 0.4rem)', 'grid-template-columns': 'repeat(7, minmax(0, 1fr))'},
       ),
       css('.calendario-dia', [
         css('&').styles(
           display: .flex,
+          minWidth: .zero,
           minHeight: 3.rem,
-          padding: .all(0.25.rem),
+          padding: .symmetric(vertical: 0.25.rem, horizontal: .zero),
           border: .all(width: 1.px, color: borde),
-          radius: .all(.circular(4.px)),
+          radius: .all(.circular(10.px)),
           flexDirection: .column,
           alignItems: .center,
           justifyContent: .center,
@@ -181,7 +181,15 @@ class CalendarioView extends StatelessComponent {
           outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
         ),
       ]),
-      css('.calendario-ocupada').styles(fontSize: 0.7.rem),
+      css('.calendario-semana').styles(
+        color: textoSuave,
+        fontSize: 0.8.rem,
+        fontWeight: .w600,
+        letterSpacing: 0.12.em,
+      ),
+      css(
+        '.calendario-ocupada',
+      ).styles(maxWidth: 100.percent, overflow: .hidden, fontSize: 0.7.rem, raw: {'text-overflow': 'clip'}),
       css('.calendario-acciones').styles(
         display: .flex,
         margin: .only(top: 1.rem),
@@ -189,7 +197,8 @@ class CalendarioView extends StatelessComponent {
         alignItems: .start,
         gap: .all(0.75.rem),
       ),
-      css('.calendario-directa').styles(color: texto),
+      css('.calendario-directa').styles(color: textoSuave, fontSize: 0.95.rem),
+      css('.calendario-directa:hover').styles(color: doradoClaro),
     ]),
   ];
 }
