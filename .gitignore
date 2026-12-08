@@ -14,6 +14,8 @@ blob-report/
 .env
 .env.*
 !.env.example
+# Configuración personal de Claude Code (la del proyecto, .claude/settings.json, sí se versiona)
+.claude/settings.local.json
 *service-account*.json
 
 # Firebase

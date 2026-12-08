@@ -9,6 +9,7 @@
     "bdd:emulador": "firebase emulators:exec --only firestore,auth --project demo-treetops \"npm run bdd\"",
     "emulador": "firebase emulators:start --only firestore,auth --project demo-treetops",
     "sync:airbnb:emulador": "dart run bin/sincronizar_airbnb.dart --env-file .env --emulador 127.0.0.1:8085 --proyecto demo-treetops",
+    "hooks:test": "node --test scripts/hooks/reglas.test.mjs",
     "reglas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"node --test firestore-tests/*.test.mjs\"",
     "capturas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"playwright test -c playwright.capturas.config.ts\""
   },
