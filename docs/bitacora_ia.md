@@ -114,3 +114,21 @@ Esta sección muestra por qué hace falta revisar lo que produce la IA: varios e
 
 - ¿Qué harías distinto la próxima vez? 
 - Creo que hubiera hecho las specs mas detalla y claras desde el inicio para evitar tener que corregirla tanto. Tambien pude haber explicado de mejor manera la interfáz que quería porque es de lo que más se demoró el agente y tuve que cambiarlo varias veces.
+
+## 7. Resumen: requisitos de la rúbrica y cómo se cumplieron
+
+| Requisito | Para qué | Cómo se usó |
+|---|---|---|
+| **MCP de Dart** | Que la IA consulte el código y las versiones reales en vez de inventarlas | Conectado con `.mcp.json`. Con él: análisis del proyecto sin errores (`analyze_files`), revisión de dependencias (`pub outdated`), versión de Jaspr en pub.dev (0.23.5) y la firma real de `OutlineWidth`, una función que la IA había inventado antes (error 6) |
+| **MCP de VS Code** | Que la IA vea los errores del editor al instante | Le entregó al agente los errores de tipos del editor (`getDiagnostics`) mientras programaba |
+| **AGENTS.md** | Las reglas fijas del agente | Metodología, arquitectura, calidad y "no inventar contenido del lodge" |
+| **Skills** (`.agents/skills/`) | Instrucciones por tarea | `sdd-spec`, `bdd-acceptance`, `tdd-cycle` y los de Jaspr guiaron cada spec, sus escenarios y sus pruebas |
+| **SDD** | Definir antes de programar | 10 specs aprobadas por el autor en `specs/` antes de escribir código |
+| **BDD** | Probar lo que pide la spec, como usuario | 87 escenarios en español (`features/*.feature`) con Playwright, que además revisan la accesibilidad con axe |
+| **TDD** | Código probado desde el inicio | Primero la prueba que falla, después el código: 301 pruebas de Dart |
+| **Hooks** (bloque avanzado) | Controles automáticos sobre el agente | Uno formatea y analiza cada archivo Dart que la IA edita; otro bloquea los push a `main`, los force push, los borrados de carpetas y la lectura de `.env` ([hooks.md](hooks.md)) |
+| **CI** (GitHub Actions) | Que nada roto llegue a `main` | Cada PR corre formato, análisis, pruebas, build, BDD y reglas; `main` está protegida |
+| **Seguridad** | Proteger datos y secretos | Reglas de Firestore con 41 pruebas; las URLs de Airbnb solo en GitHub Secrets; modelo de amenazas y `npm audit` documentados ([seguridad.md](seguridad.md)) |
+| **Firebase** | Base de datos, cuentas y publicación | Emulador local para las pruebas. El proyecto real está creado pero sin publicar, por decisión del autor (el sitio sigue en etapa de demo) |
+| **Bitácora de IA** | Mostrar qué hizo la IA y qué decidió el autor | Este documento: sesiones, 23 errores de la IA y cómo se detectaron, y la reflexión del autor |
+| **Release v1.0** | La versión de entrega | La etiqueta `v1.0` con el sitio compilado adjunto en `.zip` |
