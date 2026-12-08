@@ -9,7 +9,7 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 | Herramienta | Uso |
 |---|---|
 | **Claude Code** (extensión de VS Code), modelo Claude Opus 5.5 | Specs, planes, tests, código, pruebas de reglas, BDD, documentación y revisión. Ejecuta comandos (`dart test`, `jaspr build`, emulador) y hace commits. |
-| _Ninguna otra_ | El autor usó **solo Claude Code**. La carpeta `.agents/` (skills, el workflow `nueva-feature.md` y `mcp_config.json`) viene del andamiaje inicial (`25550f8`): Claude Code lee los skills porque `AGENTS.md` lo indica, pero el workflow y el servidor MCP de Dart no se llegaron a usar. |
+| _Ninguna otra_ | El autor usó **solo Claude Code**. La carpeta `.agents/` (skills, el workflow `nueva-feature.md` y `mcp_config.json`) viene del andamiaje inicial (`25550f8`): Claude Code lee los skills porque `AGENTS.md` lo indica, pero el workflow no se usó. El servidor MCP de Dart se conectó a Claude Code al cierre, con `.mcp.json` ([mcp.md](mcp.md)). |
 
 **Reglas que sigue la IA** (están versionadas en el repositorio):
 
@@ -48,6 +48,7 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 | 2026-12-07 | Revisión contra las indicaciones | "Revisa lo que pide la rúbrica… y que se cumplan todos los lineamientos" | La IA encontró el PDF correcto entre varios de otras materias y listó lo que faltaba: `main` casi vacía (13 PR sin fusionar), sin release, sin bloque avanzado documentado, documentación desactualizada | "Arregla lo que falta" |
 | 2026-12-07 | Spec 010 – Ubicación | "Agrega la ubicación… por lo menos aproximada… en el sector de Alangasí, en las tres cabañas" | Sección "Ubicación" con enlace de búsqueda a Google Maps, sin dirección exacta ni mapa incrustado (PR #13) | El autor dio el sector; la IA no inventó coordenadas ni una dirección |
 | 2026-12-07 | Bloque avanzado – Hooks | (parte de "arregla lo que falta") | Hooks de Claude Code de calidad y de seguridad, con pruebas y evidencia ([hooks.md](hooks.md)) | — |
+| 2026-12-08 | Servidor MCP de Dart | "Sí, conecta el servidor MCP de Dart", "usa el MCP" | `.mcp.json`; con el servidor: análisis del proyecto, dependencias desactualizadas, versión de Jaspr en pub.dev y la firma real de `OutlineWidth` (el error 6) ([mcp.md](mcp.md)) | **El autor aprobó** el servidor en Claude Code; la IA no puede hacerlo sola. Las dependencias de desarrollo desactualizadas **no** se actualizaron |
 
 ## 3. Errores de la IA y cómo se detectaron
 
