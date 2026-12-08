@@ -175,6 +175,30 @@
         {
           "ruta": "/images/cabanas/casa-de-piedra-exterior.webp",
           "alt": "La Casa de Piedra: casa de madera con un amplio portal techado, muebles de exterior y plantas trepadoras, frente a un jardín de césped y grava rodeado de árboles"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-jacuzzi-jardin.webp",
+          "alt": "El jacuzzi al aire libre, con borde de piedras de río, junto a un área techada con mesa de comedor, fregadero y parrilla, frente al jardín y un bosque de eucaliptos"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-dormitorio-piedra.webp",
+          "alt": "Dormitorio con paredes de piedra: cama de dos plazas con veladores y lámparas, televisión sobre una repisa de madera y cómodas"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, cabecera de madera, tres cuadros con soles y una ventana con cortinas hacia el jardín"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-literas.webp",
+          "alt": "Habitación con una litera de madera de dos camas y su escalera"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-jacuzzi-patio.webp",
+          "alt": "El jacuzzi en el patio, frente a un ventanal con cortinas que da a los dormitorios"
+        },
+        {
+          "ruta": "/images/cabanas/casa-de-piedra-bano.webp",
+          "alt": "Baño con lavabo sobre un mueble de madera, inodoro, espejo, repisas y toalla"
         }
       ],
       "metaDescripcion": "Casa de Piedra en Tree Tops: tranquilidad bajo un manto verde, con microclima andino, canto de aves y el correr del agua. Ideal para la familia.",
