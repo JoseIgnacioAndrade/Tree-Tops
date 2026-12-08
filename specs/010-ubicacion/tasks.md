@@ -7,4 +7,4 @@
 - [x] Sección "Ubicación" en el detalle y dato en la tarjeta (TDD)
 - [x] Contenido: Alangasí en las tres cabañas y descripción SEO de `/cabanas`
 - [x] `.\scripts\verificar.ps1` en verde
-- [ ] PR abierto con enlace a la spec
+- [x] PR abierto con enlace a la spec
