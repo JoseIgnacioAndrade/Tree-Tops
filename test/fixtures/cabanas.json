@@ -29,7 +29,8 @@
           "alt": "Foto ficticia B de la Cabaña Uno"
         }
       ],
-      "metaDescripcion": "Meta ficticia uno"
+      "metaDescripcion": "Meta ficticia uno",
+      "airbnb": "https://airbnb.ejemplo.test/rooms/1"
     },
     {
       "id": "cabana-dos",

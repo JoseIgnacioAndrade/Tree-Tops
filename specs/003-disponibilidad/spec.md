@@ -16,6 +16,8 @@ Hoy, para saber si una cabaña está libre hay que escribir y esperar a que la f
 - Como huésped potencial quiero continuar a la solicitud de reserva con mis fechas ya cargadas para no volver a escribirlas.
 
 ## Criterios de aceptación
+> **Actualizado por la spec 008 (2026-12-07):** en las cabañas con enlace de Airbnb, "Continuar con la reserva" se llama "Reservar en Airbnb" y abre Airbnb con las fechas. La solicitud directa (criterio 7) queda como enlace "o solicitar directamente a la familia".
+
 1. **Dado** que abro el detalle de una cabaña, **entonces** veo un calendario del mes actual en el que las noches ocupadas dicen "Ocupada" (en texto, no solo con color).
 2. **Dado** que veo el calendario, **cuando** hago clic en "Mes siguiente", **entonces** veo el mes siguiente; **y** el botón "Mes anterior" está desactivado cuando estoy en el mes actual.
 3. **Dado** que veo el calendario, **entonces** no puedo seleccionar fechas anteriores a hoy.

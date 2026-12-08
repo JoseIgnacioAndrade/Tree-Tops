@@ -31,6 +31,8 @@ final class CalendarioListo extends EstadoCalendario {
     required this.puedeIrSiguiente,
     required this.urlReserva,
     required Set<Fecha> ocupadas,
+    this.conAirbnb = false,
+    this.urlAirbnb,
   }) : _ocupadas = ocupadas;
 
   final Mes mes;
@@ -42,6 +44,12 @@ final class CalendarioListo extends EstadoCalendario {
 
   /// Destino de "Continuar con la reserva"; `null` si la selección no es válida.
   final String? urlReserva;
+
+  /// La cabaña se reserva en Airbnb (spec 008): el botón principal va allá.
+  final bool conAirbnb;
+
+  /// Página de Airbnb con `check_in` y `check_out`; `null` si la selección no es válida.
+  final String? urlAirbnb;
   final Set<Fecha> _ocupadas;
 
   bool estaOcupada(Fecha dia) => _ocupadas.contains(dia);
@@ -65,6 +73,7 @@ class DisponibilidadViewModel {
     required this.cabanaId,
     required this.estadiaMinimaNoches,
     required this.mesesHaciaAdelante,
+    this.enlaceAirbnb,
     EvaluarSeleccion evaluar = const EvaluarSeleccion(),
   }) : _consultar = consultar,
        _evaluar = evaluar,
@@ -79,6 +88,9 @@ class DisponibilidadViewModel {
   final String cabanaId;
   final int estadiaMinimaNoches;
   final int mesesHaciaAdelante;
+
+  /// Página pública de la cabaña en Airbnb (spec 008); `null` si no tiene.
+  final String? enlaceAirbnb;
   final Fecha _hoy;
 
   late Mes _mes;
@@ -155,9 +167,22 @@ class DisponibilidadViewModel {
           Valida(:final rango) => '/reservar?cabana=$cabanaId&llegada=${rango.llegada}&salida=${rango.salida}',
           _ => null,
         },
+        conAirbnb: enlaceAirbnb != null,
+        urlAirbnb: switch ((evaluacion, enlaceAirbnb)) {
+          (Valida(:final rango), final String enlace) => _conFechas(enlace, rango.llegada, rango.salida),
+          _ => null,
+        },
         ocupadas: ocupadas,
       ),
     );
+  }
+
+  /// Agrega las fechas que Airbnb entiende, conservando los parámetros que ya tenga el enlace.
+  static String _conFechas(String enlace, Fecha llegada, Fecha salida) {
+    final uri = Uri.parse(enlace);
+    return uri
+        .replace(queryParameters: {...uri.queryParameters, 'check_in': '$llegada', 'check_out': '$salida'})
+        .toString();
   }
 
   void _cambiar(EstadoCalendario nuevo) {

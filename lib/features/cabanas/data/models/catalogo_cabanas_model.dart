@@ -52,6 +52,10 @@ class CatalogoCabanasModel {
           Imagen(ruta: fotos.elemento(i).texto('ruta'), alt: fotos.elemento(i).texto('alt')),
       ],
       metaDescripcion: json.texto('metaDescripcion'),
+      airbnb: switch (json.textoOpcional('airbnb')) {
+        null => null,
+        final enlace => Uri.parse(enlace),
+      },
     );
   }
 }
@@ -75,6 +79,14 @@ class _Lector {
     final valor = _campo(campo);
     if (valor is! String || valor.trim().isEmpty) throw _error(_hijo(campo), 'un texto no vacío');
     return valor;
+  }
+
+  String? textoOpcional(String campo) {
+    final valor = _campo(campo);
+    if (valor != null && (valor is! String || valor.trim().isEmpty)) {
+      throw _error(_hijo(campo), 'un texto no vacío o no estar');
+    }
+    return valor as String?;
   }
 
   int entero(String campo) {

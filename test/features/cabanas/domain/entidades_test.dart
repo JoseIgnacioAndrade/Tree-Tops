@@ -9,6 +9,7 @@ Cabana cabanaDePrueba({
   String id = 'cabana-uno',
   List<Imagen>? fotos,
   int estadiaMinimaNoches = 5,
+  Uri? airbnb,
 }) => Cabana(
   id: id,
   nombre: 'Cabaña Uno',
@@ -19,6 +20,7 @@ Cabana cabanaDePrueba({
   estadiaMinimaNoches: estadiaMinimaNoches,
   fotos: fotos ?? [Imagen(ruta: '/images/uno.webp', alt: 'Foto ficticia')],
   metaDescripcion: 'Meta ficticia',
+  airbnb: airbnb,
 );
 
 void main() {
@@ -66,6 +68,13 @@ void main() {
 
     test('rechaza una estadía mínima menor que 1', () {
       expect(() => cabanaDePrueba(estadiaMinimaNoches: 0), throwsArgumentError);
+    });
+
+    test('el enlace de Airbnb es opcional y debe ser https (spec 008)', () {
+      expect(cabanaDePrueba().airbnb, isNull);
+      final enlace = Uri.parse('https://airbnb.ejemplo.test/rooms/1');
+      expect(cabanaDePrueba(airbnb: enlace).airbnb, enlace);
+      expect(() => cabanaDePrueba(airbnb: Uri.parse('http://airbnb.ejemplo.test/rooms/1')), throwsArgumentError);
     });
   });
 

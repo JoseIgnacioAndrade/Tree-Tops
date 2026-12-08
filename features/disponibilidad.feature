@@ -1,5 +1,5 @@
 # language: es
-# Spec: specs/003-disponibilidad/spec.md (Aprobada)
+# Spec: specs/003-disponibilidad/spec.md (Aprobada; criterios 4–7 actualizados por la spec 008)
 # Datos de prueba (Firebase Emulator): la Casa del Árbol tiene ocupadas
 # las noches del 2027-01-10 al 2027-01-14; "hoy" es 2027-01-05.
 @emulador
@@ -32,24 +32,24 @@ Característica: Consulta de disponibilidad
   Escenario: Elijo un rango libre válido
     Cuando selecciono del "2027-01-20" al "2027-01-25"
     Entonces veo el texto "5 noches: del 20/01/2027 al 25/01/2027"
-    Y el botón "Continuar con la reserva" está activado
+    Y veo el enlace "o solicitar directamente a la familia"
 
   # Criterio 5
   Escenario: Elijo menos noches que la estadía mínima
     Cuando selecciono del "2027-01-20" al "2027-01-23"
     Entonces veo el texto "La estadía mínima es de 5 noches"
-    Y el botón "Continuar con la reserva" está desactivado
+    Y el botón "Reservar en Airbnb" está desactivado
 
   # Criterio 6
   Escenario: Elijo un rango con noches ocupadas
     Cuando selecciono del "2027-01-08" al "2027-01-13"
     Entonces veo el texto "Esas fechas no están disponibles"
-    Y el botón "Continuar con la reserva" está desactivado
+    Y el botón "Reservar en Airbnb" está desactivado
 
   # Criterio 7
   Escenario: Continúo a la reserva con mis fechas
     Cuando selecciono del "2027-01-20" al "2027-01-25"
-    Y hago clic en el botón "Continuar con la reserva"
+    Y hago clic en el enlace "o solicitar directamente a la familia"
     Entonces estoy en la página "/reservar"
     Y la reserva tiene cargada la cabaña "Casa del Árbol" del "20/01/2027" al "25/01/2027"
 
