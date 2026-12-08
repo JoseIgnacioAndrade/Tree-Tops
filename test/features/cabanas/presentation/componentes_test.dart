@@ -77,6 +77,12 @@ void main() {
       expect(find.text('Chimenea ficticia'), findsOneComponent);
     });
 
+    testComponents('la lista de comodidades tiene su clase para mostrarse en columnas', (tester) async {
+      tester.pumpComponent(CabanaDetalle(cabana: cabana));
+
+      expect(find.byComponentPredicate((c) => c is ul && c.classes == 'cabana-comodidades'), findsOneComponent);
+    });
+
     testComponents('muestra todas las fotos con su texto alternativo', (tester) async {
       tester.pumpComponent(CabanaDetalle(cabana: cabana));
 
