@@ -76,7 +76,6 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._cabanas_page.CabanasPage.styles,
     ..._calendario_view.CalendarioView.styles,
     ..._hero_section.HeroSection.styles,
-    ..._secciones_inicio.DatosRapidos.styles,
     ..._secciones_inicio.LlamadoFinal.styles,
     ..._secciones_inicio.NuestrasCabanas.styles,
     ..._secciones_inicio.PresentacionLodge.styles,
