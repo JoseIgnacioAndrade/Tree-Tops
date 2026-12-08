@@ -26,4 +26,15 @@ void main() {
 
     expect(find.text('© 2030 Tree Tops Lodge'), findsOneComponent);
   });
+
+  testComponents('muestra el logo pequeño, cargado en diferido', (tester) async {
+    tester.pumpComponent(const PiePagina(anio: 2030));
+
+    expect(
+      find.byComponentPredicate(
+        (c) => c is img && c.src == '/images/logo-tree-tops.webp' && c.loading == MediaLoading.lazy && c.alt != null,
+      ),
+      findsOneComponent,
+    );
+  });
 }

@@ -5,6 +5,7 @@
 library;
 
 // Server-specific Jaspr import.
+import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 // Imports the [App] component.
@@ -35,6 +36,11 @@ Future<void> main() async {
     Document(
       title: 'Tree Tops',
       lang: 'es',
+      // Ícono de la pestaña y de la pantalla de inicio del celular: el logo (spec 006, criterio 11).
+      head: [
+        link(rel: 'icon', href: '/favicon.ico', attributes: {'sizes': '16x16 32x32 48x48'}),
+        link(rel: 'apple-touch-icon', href: '/images/logo-tree-tops-180.png'),
+      ],
       // Los estilos globales viven en lib/core/theme.dart (spec 006).
       body: App(catalogo: catalogo),
     ),

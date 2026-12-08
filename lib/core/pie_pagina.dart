@@ -17,7 +17,10 @@ class PiePagina extends StatelessComponent {
   Component build(BuildContext context) {
     return footer(classes: 'pie', [
       div(classes: 'pie-contenido', [
-        p(classes: 'pie-marca', [.text('Tree Tops')]),
+        p(classes: 'pie-marca', [
+          img(src: logoRuta, alt: logoAlt, width: 40, height: 40, loading: MediaLoading.lazy, classes: 'pie-logo'),
+          span([.text('Tree Tops')]),
+        ]),
         ul(classes: 'pie-enlaces', [
           li([
             a(href: '/', [.text('Inicio')]),
@@ -52,12 +55,16 @@ class PiePagina extends StatelessComponent {
         gap: .all(1.5.rem),
       ),
       css('.pie-marca').styles(
+        display: .flex,
         margin: .zero,
+        alignItems: .center,
+        gap: .all(0.75.rem),
         color: dorado,
         fontFamily: fuenteTitulos,
         fontSize: 1.75.rem,
         letterSpacing: 0.08.em,
       ),
+      css('.pie-logo').styles(radius: .all(.circular(50.percent))),
       css('.pie-enlaces').styles(
         display: .flex,
         padding: .zero,

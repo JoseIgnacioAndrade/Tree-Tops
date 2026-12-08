@@ -84,3 +84,15 @@ Característica: Presentación visual y página de inicio
     Dado que el usuario prefiere reducir el movimiento
     Y que abro la página de inicio
     Entonces las fotos de la portada están quietas
+
+  # Criterio 11
+  Esquema del escenario: El logo del lodge aparece en todas las páginas
+    Dado que abro la página "<ruta>"
+    Entonces el encabezado muestra el logo con texto alternativo como enlace al inicio
+    Y la pestaña usa el logo como ícono
+
+    Ejemplos:
+      | ruta                    |
+      | /                       |
+      | /cabanas                |
+      | /cabanas/casa-del-arbol |

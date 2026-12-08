@@ -4,8 +4,8 @@ import 'package:jaspr_router/jaspr_router.dart';
 
 import 'theme.dart';
 
-/// Cabecera fija de todas las páginas: nombre del lodge (enlace al inicio)
-/// y navegación principal (spec 006).
+/// Cabecera fija de todas las páginas: logo y nombre del lodge (enlace al
+/// inicio) y navegación principal (spec 006, criterio 11).
 class Header extends StatelessComponent {
   const Header({super.key});
 
@@ -15,7 +15,11 @@ class Header extends StatelessComponent {
 
     return header(classes: 'cabecera', [
       div(classes: 'cabecera-contenido', [
-        a(href: '/', classes: 'cabecera-marca', [.text('Tree Tops')]),
+        a(href: '/', classes: 'cabecera-marca', [
+          // Ancho y alto fijos: la cabecera no salta mientras carga el logo.
+          img(src: logoRuta, alt: logoAlt, width: 48, height: 48, classes: 'cabecera-logo'),
+          span([.text('Tree Tops')]),
+        ]),
         nav(
           attributes: {'aria-label': 'Principal'},
           [
@@ -54,12 +58,19 @@ class Header extends StatelessComponent {
         gap: .all(1.rem),
       ),
       css('.cabecera-marca').styles(
+        display: .flex,
+        alignItems: .center,
+        gap: .all(0.75.rem),
         color: dorado,
         fontFamily: fuenteTitulos,
         fontSize: 1.75.rem,
         fontWeight: .w600,
         textDecoration: TextDecoration(line: .none),
         letterSpacing: 0.08.em,
+      ),
+      css('.cabecera-logo').styles(
+        radius: .all(.circular(50.percent)),
+        raw: {'box-shadow': '0 0 0 2px rgba(201, 164, 92, 0.55)'},
       ),
       css('nav').styles(display: .flex, gap: .all(0.5.rem)),
       css('nav a', [
