@@ -1,6 +1,6 @@
 # Plan 001 – Página de inicio
 
-- **Estado:** Borrador (se aprueba después de aprobar la [spec](spec.md))
+- **Estado:** Aprobado
 - Basado en la estructura que genera `jaspr create --mode static --routing multi-page` (Jaspr 0.23.x).
 
 ## Punto de partida (lo que genera Jaspr)
@@ -8,8 +8,8 @@
 | Archivo generado | Qué hacemos |
 |---|---|
 | `lib/main.server.dart` | Llama a `configurarDependencias()` antes de `runApp`. Cambia `title` y estilos globales. |
-| `lib/app.dart` | Pasa a `lib/app/app.dart`. Router con `/` y `/contacto`. Se quita `/about`. |
-| `lib/components/header.dart` | Se deja tal cual (lo rediseña la spec 002-layout-navegacion), con los enlaces cambiados a Inicio y Contacto. |
+| `lib/app.dart` | Pasa a `lib/app/app.dart`. Router con `/` y `/cabanas`. Se quita `/about`. |
+| `lib/components/header.dart` | Pasa a `lib/core/header.dart` (lo comparten todas las páginas). Su rediseño queda para más adelante; los enlaces cambian a Inicio y Cabañas. |
 | `lib/pages/home.dart`, `lib/pages/about.dart`, `lib/components/counter.dart` | Se borran (ejemplos de Jaspr). |
 | `lib/constants/theme.dart` | Se mueve a `lib/core/theme.dart`. |
 
@@ -41,7 +41,7 @@ Formato de `content/home.json`:
   "frase": "PENDIENTE",
   "presentacion": "PENDIENTE",
   "ubicacion": "PENDIENTE",
-  "imagenPrincipal": { "ruta": "/images/home-principal.webp", "alt": "PENDIENTE" },
+  "imagenPrincipal": { "ruta": "/images/home-principal-provisional.svg", "alt": "Imagen provisional: la foto principal del lodge está pendiente" },
   "textoBotonReserva": "Reservar",
   "seo": { "titulo": "Tree Tops Lodge – PENDIENTE", "descripcion": "PENDIENTE" }
 }
@@ -51,8 +51,8 @@ Formato de `content/home.json`:
 
 | Ruta | Página | Componentes | ¿`@client`? |
 |---|---|---|---|
-| `/` | `HomePage` (`AsyncStatelessComponent`): llama a `ObtenerContenidoHome` y define `Document.head(title:, meta: {'description': ...})` | `HeroSection(contenido)`: `h1`, frase, `img` con `alt`, enlace a `/contacto` | No: todo es contenido estático |
-| `/contacto` | `ContactoPage` provisional (`lib/features/contacto/presentation/pages/`) con un `h1` "Contacto" | — | No |
+| `/` | `HomePage` (`AsyncStatelessComponent`): llama a `ObtenerContenidoHome` y define `Document.head(title:, meta: {'description': ...})` | `HeroSection(contenido)`: `h1`, frase, `img` con `alt`, enlace a `/cabanas` | No: todo es contenido estático |
+| `/cabanas` | `CabanasPage` provisional (`lib/features/cabanas/presentation/pages/`) con un `h1` "Cabañas" | — | No |
 
 `HeroSection` recibe la entidad ya cargada: es un componente puro y se prueba con `testComponents` sin mocks de archivos.
 
@@ -66,7 +66,11 @@ Formato de `content/home.json`:
 
 - **Leer el contenido en el pre-render con `dart:io`**, en vez de incrustarlo como constante de Dart: la familia edita un JSON sin tocar código. Funciona porque en modo static las páginas sin `@client` solo se ejecutan durante `jaspr build` / `jaspr serve`.
 - **Sin `@client` en la home**: el ejemplo de Jaspr la marca como `@client` por el contador; nosotros no tenemos interactividad y así no se envía JavaScript.
-- `/contacto` provisional para que el criterio 4 sea verificable; la página real es la spec 006.
+- `/cabanas` provisional para que el criterio 4 sea verificable; la página real es la spec 002, que la reemplaza.
+
+## Ajustes durante la implementación
+- La imagen principal provisional es un SVG (`web/images/home-principal-provisional.svg`), no `.webp`: es un marcador temporal hasta tener la foto real, que sí irá en `.webp`. Su `alt` describe que es provisional, porque un `alt` "PENDIENTE" no le sirve a un lector de pantalla.
+- `ObtenerContenidoHome` devuelve `Future<ContenidoHome>` y no `Result<T>`: se ejecuta solo en el build, y si `content/home.json` falta o está mal formado, **el build debe fallar** (no hay ningún usuario a quien mostrarle el error). `Result<T>` se usa en los casos de uso que corren en el navegador (specs 003–005).
 
 ## Riesgos
 

@@ -9,7 +9,8 @@ import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
 // Imports the [App] component.
-import 'app.dart';
+import 'app/app.dart';
+import 'app/di.dart';
 
 // This file is generated automatically by Jaspr, do not remove or edit.
 import 'main.server.options.dart';
@@ -20,13 +21,17 @@ void main() {
     options: defaultServerOptions,
   );
 
+  // Registra las dependencias (composition root) antes de construir la app.
+  configurarDependencias();
+
   // Starts the app.
   //
   // [Document] renders the root document structure (<html>, <head> and <body>)
   // with the provided parameters and components.
   runApp(
     Document(
-      title: 'tree_tops_web',
+      title: 'Tree Tops',
+      lang: 'es',
       styles: [
         // Special import rule to include to another css file.
         css.import('https://fonts.googleapis.com/css?family=Roboto'),

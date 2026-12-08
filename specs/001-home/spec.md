@@ -1,6 +1,6 @@
 # Spec 001 – Página de inicio
 
-- **Estado:** Borrador
+- **Estado:** Aprobada
 - **Rama:** `feature/001-home`
 - **Ruta(s):** `/`
 
@@ -21,7 +21,7 @@ Quien entra a la web debe entender en pocos segundos qué es Tree Tops, dónde e
 1. **Dado** que abro la página de inicio, **entonces** veo el título principal "Tree Tops".
 2. **Dado** que abro la página de inicio, **entonces** veo la frase principal del lodge.
 3. **Dado** que abro la página de inicio, **entonces** veo una foto principal con texto alternativo descriptivo.
-4. **Dado** que abro la página de inicio, **cuando** hago clic en "Reservar", **entonces** llego a la página de contacto.
+4. **Dado** que abro la página de inicio, **cuando** hago clic en "Reservar", **entonces** llego al catálogo de cabañas (`/cabanas`, spec 002).
 5. **Dado** que abro la página de inicio, **entonces** el título de la pestaña y la meta description son los definidos en la sección SEO.
 
 ## Contenido necesario (lo aporta la familia)
@@ -38,10 +38,10 @@ Quien entra a la web debe entender en pocos segundos qué es Tree Tops, dónde e
 ## Fuera de alcance
 - Motor de reservas con pagos
 - Versión en inglés (spec 007)
-- Página de contacto completa (spec 006). Aquí solo se enlaza.
+- Catálogo de cabañas (spec 002) y reserva (spec 004). Aquí solo se enlaza.
 
-## Preguntas abiertas
-- ¿Cuál es la frase principal del lodge?
-- ¿Las reservas serán por WhatsApp, por formulario o por ambos?
-- ¿El botón dirá "Reservar" o "Consultar disponibilidad"?
-- ¿Hay colores o logo ya definidos?
+## Decisiones (antes: preguntas abiertas)
+- **Frase principal, párrafo de presentación, ubicación, foto principal y logo:** quedan como `PENDIENTE` en `content/home.json` (con imagen de relleno) hasta que la familia los entregue. La spec no cambia cuando lleguen: solo cambia el contenido.
+- **Canal de reservas:** el formulario del sitio (spec 004). WhatsApp queda fuera del MVP.
+- **Botón:** dice "Reservar" y lleva a `/cabanas`, porque la reserva empieza al elegir una cabaña.
+- **Colores:** se usa una paleta neutra con contraste AA hasta que exista una identidad visual. Logo: `PENDIENTE`.
