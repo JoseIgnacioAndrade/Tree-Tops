@@ -38,15 +38,15 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 
 ## Criterios de aceptación
 <!-- Cada uno se convierte en un Escenario en features/presentacion.feature -->
-1. **Dado** que abro `/`, **entonces** veo un único `h1` "Tree Tops", debajo la frase del lodge (o la ubicación si la frase sigue `PENDIENTE`) y los enlaces "Reservar" (a `/cabanas`) y "Conocer las cabañas" (a la sección "Nuestras cabañas").
+1. **Dado** que abro `/`, **entonces** veo un único `h1` "Tree Tops" (desde el 2026-12-07 se ve como el logo del lodge; el nombre sigue como texto para lectores de pantalla y buscadores), debajo la frase del lodge (o la ubicación si la frase sigue `PENDIENTE`) y los enlaces "Reservar" (a `/cabanas`) y "Conocer las cabañas" (a la sección "Nuestras cabañas").
 2. **Dado** que abro `/`, **entonces** veo la sección "Nuestras cabañas" con una tarjeta por cada cabaña de `content/cabanas.json`, cada una con su foto (con `alt`), su nombre como enlace a `/cabanas/{id}`, su capacidad y su precio.
-3. **Dado** que abro `/`, **entonces** veo la ubicación del lodge, la cantidad de cabañas ("3 cabañas") y la estadía mínima ("Desde 5 noches").
+3. **Dado** que abro `/`, **entonces** veo la ubicación del lodge, la cantidad de cabañas ("3 cabañas") y la estadía mínima ("Desde 5 noches"), en una línea bajo el título de la portada. La ubicación no se repite si ya es el subtítulo.
 4. **Dado** que abro cualquier página, **entonces** veo el pie de página con enlaces a Inicio y Cabañas.
 5. **Dado** que abro `/` en un celular (375 px de ancho), **entonces** no hay desplazamiento horizontal y el menú se puede usar.
 6. **Dado** que navego con el teclado, **entonces** todos los enlaces y botones muestran el foco y siguen un orden lógico.
 7. **Dado** que abro `/`, `/cabanas` o `/cabanas/casa-del-arbol`, **entonces** la revisión automática de accesibilidad (axe) no encuentra problemas de contraste ni de estructura.
 8. Los escenarios BDD de las specs 001 a 005 siguen pasando sin cambios en su comportamiento.
-9. **Dado** que abro `/`, **entonces** la portada muestra la primera foto de cada cabaña, una tras otra, cada una con su `alt`; **cuando** marco "Pausar fotos", **entonces** dejan de cambiar (WCAG 2.2.2).
+9. **Dado** que abro `/`, **entonces** la portada muestra la primera foto de cada cabaña, una tras otra, cada una con su `alt`; **cuando** marco "Pausar fotos" (un botón con ícono en la esquina de la portada, con ese nombre para lectores de pantalla), **entonces** dejan de cambiar (WCAG 2.2.2).
 10. **Dado** que el usuario pidió "reducir el movimiento" en su sistema, **entonces** la portada muestra una sola foto fija.
 11. **Dado** que abro cualquier página, **entonces** el encabezado muestra el logo del lodge (con `alt`) como enlace al inicio, y la pestaña del navegador usa el logo como ícono.
 
@@ -76,6 +76,8 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 - Foto de portada: ~~la de la Casa del Árbol~~ → por pedido del autor, la portada **rota entre la primera foto de cada cabaña** (criterios 9 y 10). La foto de `content/home.json` queda como respaldo si el catálogo no tuviera fotos. Sin JavaScript: animación CSS y una casilla nativa para pausar.
 
 - Logo (criterio 11): el autor entregó un logo provisional circular. Se recorta al círculo con el borde transparente (`scripts/logo.mjs`) y se usa en el encabezado, el pie y el ícono de la pestaña.
+
+- Portada más limpia (2026-12-07, pedido del autor): el logo reemplaza al texto grande "Tree Tops" (que ya está en la cabecera), "Pausar fotos" pasa a ser un ícono ⏸/▶ en la esquina y los datos rápidos van en una línea bajo el título en lugar de una franja aparte.
 
 ## Preguntas abiertas
 - ¿Cuál es la frase corta (eslogan) del lodge?

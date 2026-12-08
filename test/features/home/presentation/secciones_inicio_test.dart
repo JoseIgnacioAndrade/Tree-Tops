@@ -25,21 +25,26 @@ void main() {
     seo: const Seo(titulo: 'Cabañas', descripcion: 'Descripción'),
   );
 
-  group('DatosRapidos', () {
-    testComponents('muestra ubicación, cantidad de cabañas y estadía mínima', (tester) async {
-      tester.pumpComponent(DatosRapidos(ubicacion: 'Lugar ficticio', catalogo: catalogo));
-
-      expect(find.text('Lugar ficticio'), findsOneComponent);
-      expect(find.text('2 cabañas'), findsOneComponent);
-      expect(find.text('Desde 5 noches'), findsOneComponent);
+  group('datosDelLodge', () {
+    test('cantidad de cabañas y estadía mínima; la ubicación solo si no es ya el subtítulo', () {
+      expect(datosDelLodge(ubicacion: 'Lugar ficticio', fraseEsPendiente: false, catalogo: catalogo), [
+        'Lugar ficticio',
+        '2 cabañas',
+        'Desde 5 noches',
+      ]);
+      expect(datosDelLodge(ubicacion: 'Lugar ficticio', fraseEsPendiente: true, catalogo: catalogo), [
+        '2 cabañas',
+        'Desde 5 noches',
+      ]);
     });
 
-    testComponents('usa el singular con una sola cabaña y omite la ubicación pendiente', (tester) async {
+    test('usa el singular con una sola cabaña y omite la ubicación pendiente', () {
       final unaSola = CatalogoCabanas(cabanas: [cabana('uno', 'Cabaña Uno')], seo: catalogo.seo);
-      tester.pumpComponent(DatosRapidos(ubicacion: 'PENDIENTE', catalogo: unaSola));
 
-      expect(find.text('1 cabaña'), findsOneComponent);
-      expect(find.text('PENDIENTE'), findsNothing);
+      expect(datosDelLodge(ubicacion: 'PENDIENTE', fraseEsPendiente: false, catalogo: unaSola), [
+        '1 cabaña',
+        'Desde 5 noches',
+      ]);
     });
   });
 

@@ -24,6 +24,29 @@ void main() {
     expect(find.text('Frase ficticia de prueba'), findsOneComponent);
   });
 
+  testComponents('el h1 se ve como el logo y su nombre queda como texto para lectores', (tester) async {
+    tester.pumpComponent(HeroSection(contenido: contenidoDePrueba()));
+
+    final logo = find.byComponentPredicate((c) => c is img && c.src == '/images/logo-tree-tops.webp' && c.alt == '');
+    expect(find.descendant(of: find.tag('h1'), matching: logo), findsOneComponent);
+    final oculto = find.byComponentPredicate((c) => c is span && c.classes == 'solo-lectores');
+    expect(find.descendant(of: find.tag('h1'), matching: oculto), findsOneComponent);
+  });
+
+  testComponents('muestra los datos del lodge en una línea bajo el título', (tester) async {
+    tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), datos: const ['2 cabañas', 'Desde 5 noches']));
+
+    final linea = find.byComponentPredicate((c) => c is ul && c.classes == 'portada-datos');
+    expect(find.descendant(of: linea, matching: find.text('2 cabañas')), findsOneComponent);
+    expect(find.descendant(of: linea, matching: find.text('Desde 5 noches')), findsOneComponent);
+  });
+
+  testComponents('sin datos no dibuja la línea', (tester) async {
+    tester.pumpComponent(HeroSection(contenido: contenidoDePrueba()));
+
+    expect(find.byComponentPredicate((c) => c is ul && c.classes == 'portada-datos'), findsNothing);
+  });
+
   testComponents('si la frase sigue PENDIENTE, el subtítulo es la ubicación', (tester) async {
     tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(frase: 'PENDIENTE')));
 
@@ -86,6 +109,23 @@ void main() {
       );
       expect(find.byComponentPredicate((c) => c is label && c.htmlFor == 'portada-pausa'), findsOneComponent);
       expect(find.text('Pausar fotos'), findsOneComponent);
+    });
+
+    testComponents('la pausa es un ícono: el nombre "Pausar fotos" queda para lectores de pantalla', (tester) async {
+      tester.pumpComponent(HeroSection(contenido: contenidoDePrueba(), fotos: fotos));
+
+      final etiqueta = find.byComponentPredicate((c) => c is label && c.htmlFor == 'portada-pausa');
+      final nombre = find.byComponentPredicate((c) => c is span && c.classes == 'solo-lectores');
+      expect(find.descendant(of: etiqueta, matching: nombre), findsOneComponent);
+      final iconos = find.byComponentPredicate((c) => c is span && c.attributes?['aria-hidden'] == 'true');
+      expect(
+        find.descendant(of: etiqueta, matching: iconos),
+        findsNComponents(2),
+        reason: '⏸ y ▶',
+      );
+      // Ya no va dentro del bloque de texto: es un control de la foto.
+      final contenido = find.byComponentPredicate((c) => c is div && c.classes == 'portada-contenido');
+      expect(find.descendant(of: contenido, matching: etiqueta), findsNothing);
     });
 
     testComponents('con una sola foto no hay casilla de pausa', (tester) async {
