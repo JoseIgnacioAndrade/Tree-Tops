@@ -11,6 +11,8 @@ Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://ja
 | Calendario de disponibilidad | [003](specs/003-disponibilidad/spec.md) | Visitante | dentro de `/cabanas/{id}` |
 | Solicitud de reserva | [004](specs/004-reserva/spec.md) | Huésped | `/reservar` |
 | Panel de la familia (aprobar / rechazar, sin overbooking) | [005](specs/005-panel/spec.md) | Familia (con sesión) | `/panel` |
+| Presentación visual (portada con fotos que rotan, tema oscuro) | [006](specs/006-presentacion/spec.md) | Visitante | `/` y todas |
+| Calendarios vinculados con Airbnb (cada hora, enlaces en Secrets) | [007](specs/007-airbnb/spec.md) | Familia y visitante | sin ruta: GitHub Actions |
 
 > El contenido real del lodge (descripciones, fotos, comodidades) sigue marcado como `PENDIENTE` en `content/` y debe completarlo la familia antes de publicar.
 
@@ -82,6 +84,7 @@ docs/                Documentación del proyecto (ver abajo)
 | `npm run bdd:emulador` | Escenarios BDD con Firebase Emulator (Firestore + Auth) |
 | `npm run reglas` | Pruebas de las reglas de Firestore en el emulador |
 | `npm run emulador` | Firebase Emulator para probar a mano (requiere Java) |
+| `npm run sync:airbnb:emulador` | Trae los calendarios de Airbnb (enlaces en `.env`) al emulador ([docs/despliegue.md](docs/despliegue.md) §5) |
 | `jaspr build` | Sitio estático en `build/jaspr/` |
 | `.\scripts\verificar.ps1` | Formato + análisis + tests + build + BDD |
 
