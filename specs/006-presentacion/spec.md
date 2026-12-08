@@ -48,12 +48,14 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 8. Los escenarios BDD de las specs 001 a 005 siguen pasando sin cambios en su comportamiento.
 9. **Dado** que abro `/`, **entonces** la portada muestra la primera foto de cada cabaña, una tras otra, cada una con su `alt`; **cuando** marco "Pausar fotos", **entonces** dejan de cambiar (WCAG 2.2.2).
 10. **Dado** que el usuario pidió "reducir el movimiento" en su sistema, **entonces** la portada muestra una sola foto fija.
+11. **Dado** que abro cualquier página, **entonces** el encabezado muestra el logo del lodge (con `alt`) como enlace al inicio, y la pestaña del navegador usa el logo como ícono.
 
 ## Contenido necesario (lo aporta la familia)
 - [x] Casa del Árbol: descripción y una foto (entregadas el 2026-12-07)
-- [ ] Casa de Piedra y Cabaña Ilaló: descripción y fotos
-- [ ] Comodidades de cada cabaña
+- [x] Casa de Piedra y Cabaña Ilaló: descripción y fotos
+- [x] Comodidades de cada cabaña (entregadas el 2026-12-07)
 - [ ] Inicio: frase corta (eslogan), texto de presentación del lodge, ubicación y **foto principal** horizontal
+- [x] Logo provisional (entregado el 2026-12-07; se reemplaza con `node scripts/logo.mjs <imagen>`)
 - [ ] Opcional: logo definitivo
 
 ## SEO
@@ -72,6 +74,8 @@ Las demás páginas **no cambian su funcionamiento**: solo heredan colores, tipo
 - Estilo: **oscuro y elegante** (elegido por el autor).
 - Presentación del lodge y ubicación del inicio: se toman de la descripción de la Casa del Árbol ("Estamos ubicados a tan solo 35 minutos de Quito…"), con autorización del autor, hasta que llegue un texto propio del inicio.
 - Foto de portada: ~~la de la Casa del Árbol~~ → por pedido del autor, la portada **rota entre la primera foto de cada cabaña** (criterios 9 y 10). La foto de `content/home.json` queda como respaldo si el catálogo no tuviera fotos. Sin JavaScript: animación CSS y una casilla nativa para pausar.
+
+- Logo (criterio 11): el autor entregó un logo provisional circular. Se recorta al círculo con el borde transparente (`scripts/logo.mjs`) y se usa en el encabezado, el pie y el ícono de la pestaña.
 
 ## Preguntas abiertas
 - ¿Cuál es la frase corta (eslogan) del lodge?

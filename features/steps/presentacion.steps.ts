@@ -97,3 +97,20 @@ Then('las fotos de la portada están quietas', async ({ page }) => {
   for (const a of await animaciones(page)) expect(a.nombre).toBe('none');
   await expect(fotosPortada(page).first()).toHaveCSS('opacity', '1');
 });
+
+// Criterio 11: logo en el encabezado y como ícono de la pestaña.
+Then('el encabezado muestra el logo con texto alternativo como enlace al inicio', async ({ page }) => {
+  const logo = page.getByRole('banner').locator('a[href="/"] img');
+  await expect(logo).toBeVisible();
+  await expect(logo).toHaveAttribute('alt', /\S+/);
+  await expect(logo).toHaveAttribute('src', /logo-tree-tops/);
+  expect(await logo.evaluate((img: HTMLImageElement) => img.naturalWidth), 'el logo debe cargar').toBeGreaterThan(0);
+});
+
+Then('la pestaña usa el logo como ícono', async ({ page, request }) => {
+  const icono = page.locator('head link[rel="icon"]');
+  await expect(icono).toHaveAttribute('href', /favicon\.ico/);
+  const respuesta = await request.get(new URL((await icono.getAttribute('href'))!, page.url()).toString());
+  expect(respuesta.ok()).toBe(true);
+  await expect(page.locator('head link[rel="apple-touch-icon"]')).toHaveAttribute('href', /logo-tree-tops-180\.png/);
+});
