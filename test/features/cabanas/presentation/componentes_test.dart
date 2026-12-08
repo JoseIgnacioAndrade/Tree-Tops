@@ -5,6 +5,8 @@ import 'package:tree_tops_web/features/cabanas/domain/entities/cabana.dart';
 import 'package:tree_tops_web/features/cabanas/domain/entities/precio_estadia.dart';
 import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_card.dart';
 import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_detalle.dart';
+import 'package:tree_tops_web/features/cabanas/presentation/components/seccion_disponibilidad.dart';
+import 'package:tree_tops_web/features/disponibilidad/presentation/components/disponibilidad_calendario.dart';
 
 void main() {
   final cabana = Cabana(
@@ -100,6 +102,31 @@ void main() {
       );
       expect(find.text('Consultar disponibilidad'), findsOneComponent);
       expect(find.byComponentPredicate((c) => c is section && c.id == 'disponibilidad'), findsOneComponent);
+    });
+  });
+
+  group('SeccionDisponibilidad (spec 008)', () {
+    testComponents('pasa al calendario el enlace de Airbnb de la cabaña', (tester) async {
+      final conAirbnb = Cabana(
+        id: 'cabana-uno',
+        nombre: 'Cabaña Uno',
+        descripcion: 'D',
+        capacidad: 4,
+        comodidades: const [],
+        precio: PrecioEstadia(dolares: 100, noches: 5),
+        estadiaMinimaNoches: 5,
+        fotos: [Imagen(ruta: '/images/uno.webp', alt: 'Foto ficticia')],
+        metaDescripcion: 'M',
+        airbnb: Uri.parse('https://airbnb.ejemplo.test/rooms/1'),
+      );
+      tester.pumpComponent(SeccionDisponibilidad(cabana: conAirbnb, mesesHaciaAdelante: 12));
+
+      expect(
+        find.byComponentPredicate(
+          (c) => c is DisponibilidadCalendario && c.enlaceAirbnb == 'https://airbnb.ejemplo.test/rooms/1',
+        ),
+        findsOneComponent,
+      );
     });
   });
 }

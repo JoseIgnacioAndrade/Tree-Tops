@@ -37,6 +37,8 @@ void main() {
       expect(uno.fotos.map((f) => f.alt), ['Foto ficticia A de la Cabaña Uno', 'Foto ficticia B de la Cabaña Uno']);
       expect(uno.metaDescripcion, 'Meta ficticia uno');
       expect(catalogo.cabanas.last.capacidad, isNull);
+      expect(uno.airbnb, Uri.parse('https://airbnb.ejemplo.test/rooms/1'));
+      expect(catalogo.cabanas.last.airbnb, isNull);
     });
 
     test('el error dice qué campo falta y en qué cabaña', () {
@@ -77,6 +79,32 @@ void main() {
         ],
       );
       expect(catalogo.mesesHaciaAdelante, 12);
+    });
+
+    test('content/cabanas.json tiene el enlace público de Airbnb de cada cabaña, sin parámetros (spec 008)', () async {
+      final catalogo = await CabanaRepositoryImpl(const CabanasLocalDataSource()).obtenerCatalogo();
+
+      expect(
+        {for (final c in catalogo.cabanas) c.id: c.airbnb.toString()},
+        {
+          'casa-del-arbol': 'https://www.airbnb.com.ec/rooms/49957216',
+          'casa-de-piedra': 'https://www.airbnb.com.ec/rooms/812821514119464442',
+          'cabana-ilalo': 'https://www.airbnb.com.ec/rooms/1790881633541459508',
+        },
+      );
+    });
+
+    test('un enlace de Airbnb que no es texto da un error con la ruta del campo', () {
+      const json = '''
+        {"seo": {"titulo": "T", "descripcion": "D"}, "mesesHaciaAdelante": 12,
+         "cabanas": [{"id": "uno", "nombre": "Uno", "descripcion": "D", "capacidad": 2,
+                      "comodidades": [], "precio": {"dolares": 1, "noches": 5}, "estadiaMinimaNoches": 5,
+                      "fotos": [{"ruta": "/a.webp", "alt": "A"}], "metaDescripcion": "M", "airbnb": 5}]}''';
+
+      expect(
+        () => CatalogoCabanasModel.fromJsonString(json),
+        throwsA(isA<FormatException>().having((e) => e.message, 'message', contains('cabanas[0].airbnb'))),
+      );
     });
   });
 }

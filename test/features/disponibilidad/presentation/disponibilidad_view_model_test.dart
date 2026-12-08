@@ -163,4 +163,50 @@ void main() {
     await carga;
     expect(vm.estado, isA<CalendarioListo>());
   });
+
+  group('Airbnb (spec 008)', () {
+    DisponibilidadViewModel conAirbnb(String? enlace) => DisponibilidadViewModel(
+      consultar: consultar,
+      reloj: _RelojFijo(f('2027-01-05')),
+      cabanaId: 'casa-del-arbol',
+      estadiaMinimaNoches: 5,
+      mesesHaciaAdelante: 12,
+      enlaceAirbnb: enlace,
+    );
+
+    test('con un rango válido arma el enlace de Airbnb con las fechas y conserva la solicitud directa', () async {
+      final vm = conAirbnb('https://airbnb.ejemplo.test/rooms/1');
+      await vm.iniciar();
+      expect((vm.estado as CalendarioListo).conAirbnb, isTrue);
+      expect((vm.estado as CalendarioListo).urlAirbnb, isNull);
+
+      await vm.elegirDia(f('2027-01-20'));
+      await vm.elegirDia(f('2027-01-25'));
+
+      final estado = vm.estado as CalendarioListo;
+      expect(estado.urlAirbnb, 'https://airbnb.ejemplo.test/rooms/1?check_in=2027-01-20&check_out=2027-01-25');
+      expect(estado.urlReserva, '/reservar?cabana=casa-del-arbol&llegada=2027-01-20&salida=2027-01-25');
+    });
+
+    test('con un rango no válido no hay enlace a Airbnb', () async {
+      final vm = conAirbnb('https://airbnb.ejemplo.test/rooms/1');
+      await vm.iniciar();
+      await vm.elegirDia(f('2027-01-20'));
+      await vm.elegirDia(f('2027-01-23'));
+
+      expect((vm.estado as CalendarioListo).urlAirbnb, isNull);
+    });
+
+    test('sin enlace de Airbnb la cabaña sigue como antes', () async {
+      final vm = conAirbnb(null);
+      await vm.iniciar();
+      await vm.elegirDia(f('2027-01-20'));
+      await vm.elegirDia(f('2027-01-25'));
+
+      final estado = vm.estado as CalendarioListo;
+      expect(estado.conAirbnb, isFalse);
+      expect(estado.urlAirbnb, isNull);
+      expect(estado.urlReserva, isNotNull);
+    });
+  });
 }

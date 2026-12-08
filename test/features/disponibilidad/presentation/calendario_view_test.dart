@@ -15,6 +15,8 @@ CalendarioListo listo({
   EstadoSeleccion evaluacion = const SinSeleccion(),
   bool puedeIrAnterior = false,
   String? urlReserva,
+  bool conAirbnb = false,
+  String? urlAirbnb,
 }) => CalendarioListo(
   mes: Mes(2027, 1),
   hoy: f('2027-01-05'),
@@ -23,6 +25,8 @@ CalendarioListo listo({
   puedeIrAnterior: puedeIrAnterior,
   puedeIrSiguiente: true,
   urlReserva: urlReserva,
+  conAirbnb: conAirbnb,
+  urlAirbnb: urlAirbnb,
   ocupadas: {f('2027-01-10')},
 );
 
@@ -123,5 +127,54 @@ void main() {
     expect(find.text('No pudimos cargar la disponibilidad'), findsOneComponent);
     await tester.click(boton('Reintentar'));
     expect(reintentos, 1);
+  });
+
+  group('Airbnb (spec 008)', () {
+    final rango = RangoFechas(llegada: f('2027-01-20'), salida: f('2027-01-25'));
+    const urlAirbnb = 'https://airbnb.ejemplo.test/rooms/1?check_in=2027-01-20&check_out=2027-01-25';
+
+    Finder enlace(String href) => find.byComponentPredicate((c) => c is a && c.href == href);
+
+    testComponents('con un rango válido: enlace a Airbnb en pestaña nueva y solicitud directa', (tester) async {
+      tester.pumpComponent(
+        vista(
+          listo(
+            seleccion: Seleccion(llegada: rango.llegada, salida: rango.salida),
+            evaluacion: Valida(rango),
+            urlReserva: '/reservar?x',
+            conAirbnb: true,
+            urlAirbnb: urlAirbnb,
+          ),
+        ),
+      );
+
+      final airbnb = enlace(urlAirbnb).evaluate().single.component as a;
+      expect(airbnb.target, Target.blank);
+      expect(airbnb.attributes?['rel'], 'noopener noreferrer');
+      expect(find.descendant(of: enlace(urlAirbnb), matching: find.text('Reservar en Airbnb')), findsOneComponent);
+      expect(
+        find.descendant(of: enlace(urlAirbnb), matching: find.text(' (se abre en una pestaña nueva)')),
+        findsOneComponent,
+      );
+      expect(
+        find.descendant(of: enlace('/reservar?x'), matching: find.text('o solicitar directamente a la familia')),
+        findsOneComponent,
+      );
+      expect(find.text('Continuar con la reserva'), findsNothing);
+    });
+
+    testComponents('sin un rango válido: Airbnb desactivado y sin solicitud directa', (tester) async {
+      tester.pumpComponent(vista(listo(conAirbnb: true)));
+
+      expect(desactivado(boton('Reservar en Airbnb')), isTrue);
+      expect(find.text('o solicitar directamente a la familia'), findsNothing);
+    });
+
+    testComponents('una cabaña sin Airbnb conserva "Continuar con la reserva"', (tester) async {
+      tester.pumpComponent(vista(listo(urlReserva: '/reservar?x')));
+
+      expect(desactivado(boton('Continuar con la reserva')), isFalse);
+      expect(find.text('Reservar en Airbnb'), findsNothing);
+    });
   });
 }
