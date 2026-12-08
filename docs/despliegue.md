@@ -63,6 +63,28 @@ En GitHub: **Settings → Branches → Add branch ruleset** (o *Add rule*) para 
 4. Para quitar el acceso a alguien: borra su documento de `admins` (y, si quieres, deshabilita la cuenta en Authentication).
 5. Si alguien olvida su contraseña, se cambia desde **Authentication → Users** (el sitio no tiene recuperación de contraseña).
 
-## 5. Dominio propio (opcional)
+## 5. Calendarios de Airbnb (spec 007)
+
+El workflow `.github/workflows/sincronizar-airbnb.yml` corre **cada hora**. Lee el calendario iCal de Airbnb de cada cabaña y marca esas noches como ocupadas en Firestore. También se puede lanzar a mano: **Actions → Sincronizar calendarios de Airbnb → Run workflow**. GitHub solo ejecuta los `schedule` desde `main`, así que empieza a correr cuando el PR se une a `main`.
+
+1. **Enlaces (ya configurados):** los Secrets `AIRBNB_ICAL_CASA_DEL_ARBOL`, `AIRBNB_ICAL_CABANA_ILALO` y `AIRBNB_ICAL_CASA_DE_PIEDRA`. Cada enlace se obtiene en Airbnb → *Calendario* → *Disponibilidad* → *Exportar calendario*. **Son secretos:** quien los tenga ve las fechas y datos parciales de los huéspedes. Nunca van en el código, en `content/` ni en el sitio.
+2. **Cuenta de servicio:** el secreto `FIREBASE_SERVICE_ACCOUNT` (el mismo del paso 3) necesita permiso para escribir en Firestore. En Google Cloud → *IAM*, dale a esa cuenta el rol **Usuario de Cloud Datastore** (`roles/datastore.user`).
+3. **Variable** `FIREBASE_PROJECT_ID` (paso 3): sin ella, el workflow no corre.
+
+**Si un enlace se filtra:** en Airbnb, *Exportar calendario* → genera un enlace nuevo (el anterior deja de funcionar) y actualiza el Secret:
+
+```powershell
+gh secret set AIRBNB_ICAL_CABANA_ILALO   # pega el enlace nuevo cuando lo pida
+```
+
+**En local (contra Firebase Emulator):** copia `.env.example` como `.env` (git lo ignora) y pega los enlaces. Con `npm run emulador` corriendo:
+
+```powershell
+npm run sync:airbnb:emulador
+```
+
+El registro solo muestra la cabaña y cuántas noches se ocuparon o liberaron. Si Airbnb falla para una cabaña, sus noches quedan como estaban y el workflow termina en rojo (GitHub te avisa por correo).
+
+## 6. Dominio propio (opcional)
 
 En Firebase: **Hosting → Add custom domain** y sigue los pasos para añadir los registros DNS en tu proveedor de dominio.

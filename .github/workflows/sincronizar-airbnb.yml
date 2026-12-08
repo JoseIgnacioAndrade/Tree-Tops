@@ -1,0 +1,43 @@
+name: Sincronizar calendarios de Airbnb
+
+# Spec 007: lleva las noches ocupadas en Airbnb al calendario del sitio.
+# Los enlaces iCal son secretos (dan acceso a fechas y datos de huéspedes):
+# viven solo en GitHub Secrets y nunca se imprimen.
+on:
+  schedule:
+    - cron: '17 * * * *' # cada hora (GitHub solo ejecuta los schedule de main)
+  workflow_dispatch:
+
+concurrency:
+  group: sincronizar-airbnb
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sincronizar:
+    name: sincronizar
+    # Se activa cuando Firebase esté configurado (ver docs/despliegue.md).
+    if: ${{ vars.FIREBASE_PROJECT_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dart-lang/setup-dart@v1
+        with:
+          # Misma versión que pubspec.lock (stable 3.14 no resuelve build_web_compilers).
+          sdk: 3.13.1
+
+      - name: Dependencias de Dart
+        run: dart pub get
+
+      - name: Sincronizar
+        run: dart run bin/sincronizar_airbnb.dart
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          AIRBNB_ICAL_CASA_DEL_ARBOL: ${{ secrets.AIRBNB_ICAL_CASA_DEL_ARBOL }}
+          AIRBNB_ICAL_CABANA_ILALO: ${{ secrets.AIRBNB_ICAL_CABANA_ILALO }}
+          AIRBNB_ICAL_CASA_DE_PIEDRA: ${{ secrets.AIRBNB_ICAL_CASA_DE_PIEDRA }}
