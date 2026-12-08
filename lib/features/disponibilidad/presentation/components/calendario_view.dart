@@ -99,7 +99,7 @@ class CalendarioView extends StatelessComponent {
           [
             .text('Reservar en Airbnb'),
             span(classes: 'solo-lectores', [.text(' (se abre en una pestaña nueva)')]),
-            span(attributes: {'aria-hidden': 'true'}, [.text('00A0↗')]),
+            span(attributes: {'aria-hidden': 'true'}, [.text(' ↗')]),
           ],
         ),
       if (directa != null)
