@@ -38,7 +38,9 @@ class Header extends StatelessComponent {
       css('&').styles(
         position: .sticky(top: .zero),
         zIndex: ZIndex(10),
-        border: .only(bottom: .solid(color: borde, width: 1.px)),
+        border: .only(
+          bottom: .solid(color: borde, width: 1.px),
+        ),
         raw: {'background-color': 'rgba(14, 23, 18, 0.92)', 'backdrop-filter': 'blur(8px)'},
       ),
       css('.cabecera-contenido').styles(

@@ -30,6 +30,10 @@ class CabanasPage extends StatelessComponent {
       margin: .symmetric(horizontal: .auto),
       boxSizing: .borderBox,
     ),
-    css('.cabanas-lista').styles(display: .grid, gap: .all(1.5.rem)),
+    css('.cabanas-lista').styles(
+      display: .grid,
+      gap: .all(1.75.rem),
+      raw: {'grid-template-columns': 'repeat(auto-fit, minmax(min(100%, 18rem), 1fr))'},
+    ),
   ];
 }

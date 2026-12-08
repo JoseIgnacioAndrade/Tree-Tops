@@ -5,6 +5,7 @@ import 'package:universal_web/web.dart' as web;
 import '../../../disponibilidad/presentation/formatos_fecha.dart';
 import '../../domain/entities/reserva_gestionada.dart';
 import '../panel_view_model.dart';
+import '../../../../core/theme.dart';
 
 /// Acciones que la vista del panel avisa al ViewModel.
 class AccionesPanel {
@@ -228,17 +229,18 @@ class PanelFamiliaView extends StatelessComponent {
       ),
       css('.panel-campo input').styles(
         padding: .all(0.5.rem),
-        border: .all(width: 1.px, color: const Color('#6b6b6b')),
-        radius: .all(.circular(4.px)),
+        border: .all(width: 1.px, color: const Color('#7D8C82')),
+        radius: .all(.circular(8.px)),
         fontSize: 1.rem,
       ),
-      css('.panel-error, .panel-aviso p').styles(color: const Color('#b00020'), fontWeight: .bold),
+      css('.panel-error, .panel-aviso p').styles(color: colorError, fontWeight: .bold),
       css('.panel-barra').styles(display: .flex, justifyContent: .end),
       css('.panel-solicitud').styles(
         padding: .all(1.rem),
         margin: .only(bottom: 1.rem),
-        border: .all(width: 1.px, color: const Color('#8a8a8a')),
-        radius: .all(.circular(4.px)),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(12.px)),
+        backgroundColor: superficie,
       ),
       css('.panel-solicitud dt').styles(fontWeight: .bold),
       css('.panel-solicitud dd').styles(
@@ -248,12 +250,12 @@ class PanelFamiliaView extends StatelessComponent {
       css('.panel-dialogo').styles(
         padding: .all(1.rem),
         margin: .only(bottom: 1.rem),
-        border: .all(width: 3.px, color: const Color('#01589B')),
-        radius: .all(.circular(4.px)),
-        backgroundColor: const Color('#eef5fb'),
+        border: .all(width: 2.px, color: dorado),
+        radius: .all(.circular(12.px)),
+        backgroundColor: superficieAlta,
       ),
       css('button:focus-visible, input:focus-visible').styles(
-        outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+        outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
       ),
     ]),
   ];

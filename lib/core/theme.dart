@@ -105,7 +105,10 @@ List<StyleRule> get styles => [
       color: texto,
       raw: {'background-color': 'rgba(14, 23, 18, 0.35)'},
     ),
-    css('&:hover').styles(border: .all(width: 1.px, color: doradoClaro), color: doradoClaro),
+    css('&:hover').styles(
+      border: .all(width: 1.px, color: doradoClaro),
+      color: doradoClaro,
+    ),
   ]),
   // Botones y campos de formularios (calendario, reserva, panel).
   css('button').styles(
@@ -118,7 +121,9 @@ List<StyleRule> get styles => [
     backgroundColor: superficieAlta,
     cursor: .pointer,
   ),
-  css('button:hover:not(:disabled)').styles(border: .all(width: 1.px, color: dorado)),
+  css('button:hover:not(:disabled)').styles(
+    border: .all(width: 1.px, color: dorado),
+  ),
   css('button:disabled').styles(cursor: .notAllowed),
   css('input, textarea, select').styles(
     color: texto,

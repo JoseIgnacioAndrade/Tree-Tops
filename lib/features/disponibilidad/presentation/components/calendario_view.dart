@@ -5,6 +5,7 @@ import '../../../../core/domain/fecha.dart';
 import '../../domain/usecases/evaluar_seleccion.dart';
 import '../disponibilidad_view_model.dart';
 import '../formatos_fecha.dart';
+import '../../../../core/theme.dart';
 
 /// Vista del calendario: dibuja un [EstadoCalendario] y avisa las acciones.
 ///
@@ -134,18 +135,19 @@ class CalendarioView extends StatelessComponent {
           display: .flex,
           minHeight: 3.rem,
           padding: .all(0.25.rem),
-          border: .all(width: 1.px, color: const Color('#8a8a8a')),
+          border: .all(width: 1.px, color: borde),
           radius: .all(.circular(4.px)),
           flexDirection: .column,
           alignItems: .center,
           justifyContent: .center,
-          backgroundColor: Colors.white,
+          color: texto,
+          backgroundColor: superficie,
         ),
-        css('&.ocupada').styles(color: const Color('#5c1a1a'), backgroundColor: const Color('#f3dede')),
-        css('&.seleccionado').styles(color: Colors.white, backgroundColor: const Color('#01589B')),
-        css('&:disabled').styles(color: const Color('#767676'), backgroundColor: const Color('#f2f2f2')),
+        css('&.ocupada').styles(color: const Color('#F5C9C9'), backgroundColor: const Color('#3B1E1E')),
+        css('&.seleccionado').styles(color: fondo, backgroundColor: dorado),
+        css('&:disabled').styles(color: const Color('#7D8780'), backgroundColor: fondo),
         css('&:focus-visible').styles(
-          outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+          outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
         ),
       ]),
       css('.calendario-ocupada').styles(fontSize: 0.7.rem),

@@ -34,7 +34,7 @@ class App extends StatelessComponent {
         routes: [
           Route(
             path: '/',
-            builder: (context, state) => HomePage(obtenerContenido: sl()),
+            builder: (context, state) => HomePage(obtenerContenido: sl(), catalogo: catalogo),
           ),
           Route(
             path: '/cabanas',

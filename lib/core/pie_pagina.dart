@@ -19,8 +19,12 @@ class PiePagina extends StatelessComponent {
       div(classes: 'pie-contenido', [
         p(classes: 'pie-marca', [.text('Tree Tops')]),
         ul(classes: 'pie-enlaces', [
-          li([a(href: '/', [.text('Inicio')])]),
-          li([a(href: '/cabanas', [.text('Cabañas')])]),
+          li([
+            a(href: '/', [.text('Inicio')]),
+          ]),
+          li([
+            a(href: '/cabanas', [.text('Cabañas')]),
+          ]),
         ]),
         p(classes: 'pie-copyright', [.text('© $anio Tree Tops Lodge')]),
       ]),
@@ -33,7 +37,9 @@ class PiePagina extends StatelessComponent {
       css('&').styles(
         margin: .only(top: .auto),
         padding: .symmetric(vertical: 3.rem, horizontal: 1.5.rem),
-        border: .only(top: .solid(color: borde, width: 1.px)),
+        border: .only(
+          top: .solid(color: borde, width: 1.px),
+        ),
         backgroundColor: superficie,
       ),
       css('.pie-contenido').styles(
