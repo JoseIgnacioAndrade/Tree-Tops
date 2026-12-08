@@ -52,7 +52,8 @@ void main() {
     tester.pumpComponent(vista(listo()));
 
     expect(find.descendant(of: find.tag('h3'), matching: find.text('enero 2027')), findsOneComponent);
-    final ocupado = botonConEtiqueta('10 de enero de 2027, ocupada');
+    // La etiqueta empieza con lo que se ve, "10 Ocupada" (spec 009, criterio 4).
+    final ocupado = botonConEtiqueta('10 ocupada, enero de 2027');
     expect(ocupado, findsOneComponent);
     expect(find.descendant(of: ocupado, matching: find.text('Ocupada')), findsOneComponent);
     expect(botonConEtiqueta('20 de enero de 2027, libre'), findsOneComponent);

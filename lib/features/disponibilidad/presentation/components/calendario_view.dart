@@ -112,7 +112,10 @@ class CalendarioView extends StatelessComponent {
     final ocupada = estado.estaOcupada(dia);
     final pasado = estado.esPasado(dia);
     final seleccionado = estado.estaSeleccionado(dia);
-    final situacion = pasado ? 'no disponible' : (ocupada ? 'ocupada' : 'libre');
+    // Ocupada (y no pasada): la etiqueta empieza con lo que se ve, "10 Ocupada".
+    final etiqueta = pasado
+        ? '${textoFechaLarga(dia)}, no disponible'
+        : (ocupada ? textoDiaOcupado(dia) : '${textoFechaLarga(dia)}, libre');
     return button(
       type: .button,
       classes: [
@@ -123,12 +126,17 @@ class CalendarioView extends StatelessComponent {
       disabled: pasado,
       onClick: () => alElegirDia(dia),
       attributes: {
-        'aria-label': '${textoFechaLarga(dia)}, $situacion${seleccionado ? ', seleccionada' : ''}',
+        'aria-label': '$etiqueta${seleccionado ? ', seleccionada' : ''}',
         'aria-pressed': '$seleccionado',
       },
       [
         span([.text('${dia.dia}')]),
-        if (ocupada) span(classes: 'calendario-ocupada', [.text('Ocupada')]),
+        // Espacio entre el número y "Ocupada" para que el texto visible sea
+        // "10 Ocupada" y no "10Ocupada" (no se ve: el botón es una columna flex).
+        if (ocupada) ...[
+          .text(' '),
+          span(classes: 'calendario-ocupada', [.text('Ocupada')]),
+        ],
       ],
     );
   }

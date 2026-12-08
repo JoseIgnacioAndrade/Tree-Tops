@@ -24,6 +24,10 @@ El sitio funciona, pero algunas pantallas se ven sueltas: secciones sin contened
 1. **Dado** cualquier escenario BDD de las specs 001–008, **entonces** sigue pasando sin cambios. Nada funcional cambia.
 2. **Dado** que abro `/`, `/cabanas`, `/cabanas/casa-de-piedra`, `/reservar` (con una cabaña y fechas) o `/panel`, **entonces** la revisión automática de accesibilidad (axe) no encuentra problemas.
 3. **Dado** que abro `/cabanas/casa-de-piedra`, `/reservar` o `/panel` en un celular (375 px), **entonces** no hay desplazamiento horizontal.
+4. **Dado** que el calendario muestra noches ocupadas, **entonces** la revisión de accesibilidad no encuentra problemas: el nombre accesible de un día ocupado empieza con lo que se ve ("10 Ocupada") y sigue con el mes y el año: "10 ocupada, enero de 2027" (WCAG 2.5.3, etiqueta en el nombre). Los días libres y pasados no cambian ("20 de enero de 2027, libre").
+
+## Decisiones
+- El criterio 4 es el único cambio que no es CSS: corrige un problema de accesibilidad previo de la spec 003 (axe `label-content-name-mismatch`). Aprobado por el usuario el 2026-12-07.
 
 ## Fuera de alcance
-- Cambios de textos, de comportamiento o de estructura de las páginas.
+- Cambios de textos, de comportamiento o de estructura de las páginas (salvo el criterio 4).

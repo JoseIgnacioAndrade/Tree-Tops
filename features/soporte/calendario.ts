@@ -25,8 +25,15 @@ function nombreMes(iso: string): string {
   return `${MESES[mes - 1]} ${anio}`;
 }
 
+/** "2027-01-10" → "10 ocupada, enero de 2027" (aria-label de un día ocupado, spec 009). */
+function etiquetaDiaOcupado(iso: string): string {
+  const [anio, mes, dia] = iso.split('-').map(Number);
+  return `${dia} ocupada, ${MESES[mes - 1]} de ${anio}`;
+}
+
+/** El botón del día, libre ("20 de enero de 2027, …") u ocupado ("10 ocupada, enero de 2027"). */
 export function botonDia(page: Page, iso: string) {
-  return page.getByRole('button', { name: new RegExp(`^${etiquetaDia(iso)},`) });
+  return page.getByRole('button', { name: new RegExp(`^(${etiquetaDia(iso)},|${etiquetaDiaOcupado(iso)}(,|$))`) });
 }
 
 export function calendario(page: Page) {

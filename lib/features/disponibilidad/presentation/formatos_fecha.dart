@@ -27,5 +27,9 @@ String textoFechaCorta(Fecha fecha) => '${_dos(fecha.dia)}/${_dos(fecha.mes)}/${
 /// "20 de enero de 2027" (para lectores de pantalla)
 String textoFechaLarga(Fecha fecha) => '${fecha.dia} de ${_meses[fecha.mes - 1]} de ${fecha.anio}';
 
+/// "10 ocupada, enero de 2027": empieza con lo que se ve en el botón,
+/// "10 Ocupada" (WCAG 2.5.3, spec 009 criterio 4).
+String textoDiaOcupado(Fecha fecha) => '${fecha.dia} ocupada, ${_meses[fecha.mes - 1]} de ${fecha.anio}';
+
 /// "1 noche", "5 noches"
 String textoNoches(int noches) => noches == 1 ? '1 noche' : '$noches noches';

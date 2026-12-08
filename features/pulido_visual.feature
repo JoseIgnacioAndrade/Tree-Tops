@@ -30,3 +30,10 @@ Característica: Pulido visual
       | /cabanas/casa-de-piedra                                              |
       | /reservar?cabana=casa-de-piedra&llegada=2027-01-20&salida=2027-01-25 |
       | /panel                                                               |
+
+  # Criterio 4
+  Escenario: El calendario con noches ocupadas no tiene problemas de accesibilidad
+    Dado que hoy es "2027-01-05"
+    Y que abro la página "/cabanas/casa-del-arbol"
+    Entonces el día "2027-01-10" aparece como "Ocupada"
+    Y la revisión de accesibilidad no encuentra problemas

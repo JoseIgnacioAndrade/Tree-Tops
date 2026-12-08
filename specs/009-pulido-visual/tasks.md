@@ -8,3 +8,4 @@
 - [x] Capturas antes y después
 - [x] `.\scripts\verificar.ps1` en verde y capturas de `evidencias/` actualizadas
 - [x] PR abierto con enlace a la spec
+- [x] Calendario: etiqueta de los días ocupados que empieza con lo que se ve (criterio 4)
