@@ -25,6 +25,8 @@ class CabanaCard extends StatelessComponent {
     return article(classes: 'cabana-card', [
       img(src: foto.ruta, alt: foto.alt, classes: 'cabana-card-foto', loading: MediaLoading.lazy),
       if (nivelTitulo == 3) h3(enlace) else h2(enlace),
+      if (cabana.ubicacion case final ubicacion?)
+        p(classes: 'cabana-card-ubicacion', [.text(textoUbicacionCorta(ubicacion))]),
       p([.text(textoCapacidad(cabana.capacidad))]),
       p(classes: 'cabana-precio', [.text(textoPrecio(cabana.precio))]),
     ]);

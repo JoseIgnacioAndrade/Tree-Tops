@@ -1,7 +1,7 @@
 {
   "seo": {
     "titulo": "Cabañas – Tree Tops Lodge",
-    "descripcion": "PENDIENTE"
+    "descripcion": "Tres cabañas en Alangasí, a 35 minutos de Quito: Casa del Árbol, Casa de Piedra y Cabaña Ilaló. Consulta disponibilidad y reserva."
   },
   "mesesHaciaAdelante": 12,
   "cabanas": [
@@ -71,7 +71,8 @@
         }
       ],
       "metaDescripcion": "Casa del Árbol en Tree Tops, a 35 minutos de Quito: atravesada por tres árboles de guaba, con privacidad, naturaleza y espacios para la familia.",
-      "airbnb": "https://www.airbnb.com.ec/rooms/49957216"
+      "airbnb": "https://www.airbnb.com.ec/rooms/49957216",
+      "ubicacion": "Alangasí, Quito, Ecuador"
     },
     {
       "id": "casa-de-piedra",
@@ -153,7 +154,8 @@
         }
       ],
       "metaDescripcion": "Casa de Piedra en Tree Tops: tranquilidad bajo un manto verde, con microclima andino, canto de aves y el correr del agua. Ideal para la familia.",
-      "airbnb": "https://www.airbnb.com.ec/rooms/812821514119464442"
+      "airbnb": "https://www.airbnb.com.ec/rooms/812821514119464442",
+      "ubicacion": "Alangasí, Quito, Ecuador"
     },
     {
       "id": "cabana-ilalo",
@@ -223,7 +225,8 @@
         }
       ],
       "metaDescripcion": "Cabaña Ilaló en Tree Tops: un espacio tranquilo y con estilo para relajarte y despertar rodeado de animales andinos y naturaleza.",
-      "airbnb": "https://www.airbnb.com.ec/rooms/1790881633541459508"
+      "airbnb": "https://www.airbnb.com.ec/rooms/1790881633541459508",
+      "ubicacion": "Alangasí, Quito, Ecuador"
     }
   ]
 }

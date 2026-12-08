@@ -36,6 +36,7 @@ class CabanaDetalle extends StatelessComponent {
           for (final comodidad in cabana.comodidades) li([.text(comodidad)]),
         ]),
       ]),
+      if (cabana.ubicacion case final ubicacion?) _ubicacion(ubicacion),
       section([
         h2([.text('Fotos')]),
         div(classes: 'cabana-galeria', [
@@ -45,6 +46,25 @@ class CabanaDetalle extends StatelessComponent {
       SeccionDisponibilidad(cabana: cabana, mesesHaciaAdelante: mesesHaciaAdelante),
     ]);
   }
+
+  /// Sector aproximado y enlace al mapa en pestaña nueva (spec 010).
+  static Component _ubicacion(String ubicacion) => section(classes: 'cabana-ubicacion', [
+    h2([.text('Ubicación')]),
+    p(classes: 'cabana-ubicacion-lugar', [.text(ubicacion)]),
+    p([.text('Ubicación aproximada: se muestra el sector, no la dirección exacta.')]),
+    a(
+      href: urlMapa(ubicacion),
+      target: Target.blank,
+      classes: 'cabana-boton',
+      attributes: {'rel': 'noopener noreferrer'},
+      [
+        .text('Ver en el mapa'),
+        span(classes: 'solo-lectores', [.text(' (se abre en una pestaña nueva)')]),
+        // Espacio no separable: un espacio común se pierde junto al texto oculto.
+        span(attributes: {'aria-hidden': 'true'}, [.text('\u00A0↗')]),
+      ],
+    ),
+  ]);
 
   @css
   static List<StyleRule> get styles => [
@@ -120,6 +140,12 @@ class CabanaDetalle extends StatelessComponent {
       ),
       css('li::before').styles(color: dorado, fontWeight: .w700, raw: {'content': '"✓"'}),
     ]),
+    css('.cabana-ubicacion .cabana-ubicacion-lugar').styles(
+      margin: .only(bottom: 0.5.rem),
+      color: texto,
+      fontFamily: fuenteTitulos,
+      fontSize: 1.5.rem,
+    ),
     css('.cabana-galeria', [
       css('&').styles(display: .grid, gap: .all(1.rem)),
       css('&').styles(raw: {'grid-template-columns': 'repeat(auto-fill, minmax(min(100%, 22rem), 1fr))'}),

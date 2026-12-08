@@ -16,6 +16,7 @@ class Cabana extends Equatable {
     required List<Imagen> fotos,
     required this.metaDescripcion,
     this.airbnb,
+    this.ubicacion,
   }) : comodidades = List.unmodifiable(comodidades),
        fotos = List.unmodifiable(fotos) {
     if (!_slug.hasMatch(id)) {
@@ -49,6 +50,10 @@ class Cabana extends Equatable {
   /// No es el enlace secreto del calendario (spec 007).
   final Uri? airbnb;
 
+  /// Ubicación aproximada, por ejemplo "Alangasí, Quito, Ecuador" (spec 010);
+  /// `null` si no se publica.
+  final String? ubicacion;
+
   @override
   List<Object?> get props => [
     id,
@@ -61,5 +66,6 @@ class Cabana extends Equatable {
     fotos,
     metaDescripcion,
     airbnb,
+    ubicacion,
   ];
 }
