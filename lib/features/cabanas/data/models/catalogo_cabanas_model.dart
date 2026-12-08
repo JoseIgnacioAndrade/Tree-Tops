@@ -20,6 +20,7 @@ class CatalogoCabanasModel {
     return CatalogoCabanasModel._(
       CatalogoCabanas(
         seo: Seo(titulo: seo.texto('titulo'), descripcion: seo.texto('descripcion')),
+        mesesHaciaAdelante: raiz.entero('mesesHaciaAdelante'),
         cabanas: [for (var i = 0; i < cabanas.length; i++) _cabana(cabanas.elemento(i))],
       ),
     );

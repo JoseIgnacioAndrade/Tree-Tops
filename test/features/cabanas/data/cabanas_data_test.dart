@@ -26,6 +26,7 @@ void main() {
       ).aEntidad();
 
       expect(catalogo.seo.titulo, 'Cabañas – Prueba');
+      expect(catalogo.mesesHaciaAdelante, 6);
       expect(catalogo.cabanas.map((c) => c.id), ['cabana-uno', 'cabana-dos']);
       final uno = catalogo.cabanas.first;
       expect(uno.nombre, 'Cabaña Uno');
@@ -40,7 +41,7 @@ void main() {
 
     test('el error dice qué campo falta y en qué cabaña', () {
       const json = '''
-        {"seo": {"titulo": "T", "descripcion": "D"},
+        {"seo": {"titulo": "T", "descripcion": "D"}, "mesesHaciaAdelante": 12,
          "cabanas": [{"id": "uno", "nombre": "Uno", "descripcion": "D", "capacidad": 2,
                       "comodidades": [], "precio": {"noches": 5}, "estadiaMinimaNoches": 5,
                       "fotos": [{"ruta": "/a.webp", "alt": "A"}], "metaDescripcion": "M"}]}''';
@@ -75,6 +76,7 @@ void main() {
           ('cabana-ilalo', 'Cabaña Ilaló', 350, 5, 5),
         ],
       );
+      expect(catalogo.mesesHaciaAdelante, 12);
     });
   });
 }

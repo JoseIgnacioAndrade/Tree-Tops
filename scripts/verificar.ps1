@@ -27,7 +27,7 @@ Chequeo 'Build del sitio'              { jaspr build }
 # Con CI=1, Playwright sirve build/jaspr (lo mismo que se despliega)
 $env:CI = '1'
 try {
-  Chequeo 'Escenarios BDD' { npm run bdd }
+  Chequeo 'Escenarios BDD (con Firebase Emulator)' { npm run bdd:emulador }
 } finally {
   Remove-Item Env:CI -ErrorAction SilentlyContinue
 }

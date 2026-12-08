@@ -6,6 +6,9 @@
 
 import 'package:jaspr/client.dart';
 
+import 'package:tree_tops_web/features/disponibilidad/presentation/components/disponibilidad_calendario.dart'
+    deferred as _disponibilidad_calendario;
+
 /// Default [ClientOptions] for use with your Jaspr project.
 ///
 /// Use this to initialize Jaspr **before** calling [runApp].
@@ -22,4 +25,15 @@ import 'package:jaspr/client.dart';
 ///   runApp(...);
 /// }
 /// ```
-ClientOptions get defaultClientOptions => ClientOptions();
+ClientOptions get defaultClientOptions => ClientOptions(
+  clients: {
+    'disponibilidad_calendario': ClientLoader(
+      (p) => _disponibilidad_calendario.DisponibilidadCalendario(
+        cabanaId: p['cabanaId'] as String,
+        estadiaMinimaNoches: p['estadiaMinimaNoches'] as int,
+        mesesHaciaAdelante: p['mesesHaciaAdelante'] as int,
+      ),
+      loader: _disponibilidad_calendario.loadLibrary,
+    ),
+  },
+);

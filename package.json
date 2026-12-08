@@ -5,10 +5,13 @@
   "scripts": {
     "bdd": "bddgen && playwright test",
     "bdd:ui": "bddgen && playwright test --ui",
-    "bdd:reporte": "playwright show-report"
+    "bdd:reporte": "playwright show-report",
+    "bdd:emulador": "firebase emulators:exec --only firestore --project demo-treetops \"npm run bdd\"",
+    "emulador": "firebase emulators:start --only firestore --project demo-treetops"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "firebase-tools": "15.38.1",
     "playwright-bdd": "^9.2.1",
     "serve": "^14.2.8"
   }

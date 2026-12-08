@@ -3,6 +3,7 @@
     "titulo": "Cabañas – Prueba",
     "descripcion": "Descripción ficticia del catálogo"
   },
+  "mesesHaciaAdelante": 6,
   "cabanas": [
     {
       "id": "cabana-uno",

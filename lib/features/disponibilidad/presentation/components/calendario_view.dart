@@ -1,0 +1,155 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+
+import '../../../../core/domain/fecha.dart';
+import '../../domain/usecases/evaluar_seleccion.dart';
+import '../disponibilidad_view_model.dart';
+import '../formatos_fecha.dart';
+
+/// Vista del calendario: dibuja un [EstadoCalendario] y avisa las acciones.
+///
+/// Componente puro (sin estado ni red); el `@client` que lo usa es
+/// `DisponibilidadCalendario`. Accesibilidad: cada día es un `<button>` nativo
+/// (Tab + Enter/Espacio), con `aria-label` completo; "Ocupada" va en texto,
+/// no solo en color; los mensajes se anuncian con `aria-live`.
+class CalendarioView extends StatelessComponent {
+  const CalendarioView({
+    required this.estado,
+    required this.alMesAnterior,
+    required this.alMesSiguiente,
+    required this.alElegirDia,
+    required this.alReintentar,
+    required this.alContinuar,
+    super.key,
+  });
+
+  final EstadoCalendario estado;
+  final void Function() alMesAnterior;
+  final void Function() alMesSiguiente;
+  final void Function(Fecha dia) alElegirDia;
+  final void Function() alReintentar;
+  final void Function(String url) alContinuar;
+
+  static const _diasSemana = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+
+  @override
+  Component build(BuildContext context) {
+    final estado = this.estado;
+    return div(classes: 'calendario', [
+      switch (estado) {
+        CalendarioCargando() => _aviso([.text('Cargando…')]),
+        CalendarioError(:final mensaje) => _aviso([
+          p([.text(mensaje)]),
+          button(type: .button, onClick: alReintentar, [.text('Reintentar')]),
+        ]),
+        CalendarioListo() => _calendario(estado),
+      },
+    ]);
+  }
+
+  Component _aviso(List<Component> hijos) => div(attributes: {'aria-live': 'polite'}, hijos);
+
+  Component _calendario(CalendarioListo estado) {
+    final url = estado.urlReserva;
+    return div([
+      div(classes: 'calendario-cabecera', [
+        button(type: .button, disabled: !estado.puedeIrAnterior, onClick: alMesAnterior, [.text('Mes anterior')]),
+        h3([.text(textoMes(estado.mes))]),
+        button(type: .button, disabled: !estado.puedeIrSiguiente, onClick: alMesSiguiente, [.text('Mes siguiente')]),
+      ]),
+      div(classes: 'calendario-dias', [
+        for (final inicial in _diasSemana)
+          span(classes: 'calendario-semana', attributes: {'aria-hidden': 'true'}, [.text(inicial)]),
+        for (var i = 1; i < estado.mes.diaSemanaDelPrimero; i++) span([]),
+        for (final dia in estado.mes.dias) _dia(estado, dia),
+      ]),
+      _aviso([
+        p([.text(_mensaje(estado.evaluacion))]),
+      ]),
+      button(
+        type: .button,
+        classes: 'calendario-continuar',
+        disabled: url == null,
+        onClick: url == null ? null : () => alContinuar(url),
+        [.text('Continuar con la reserva')],
+      ),
+    ]);
+  }
+
+  Component _dia(CalendarioListo estado, Fecha dia) {
+    final ocupada = estado.estaOcupada(dia);
+    final pasado = estado.esPasado(dia);
+    final seleccionado = estado.estaSeleccionado(dia);
+    final situacion = pasado ? 'no disponible' : (ocupada ? 'ocupada' : 'libre');
+    return button(
+      type: .button,
+      classes: [
+        'calendario-dia',
+        if (ocupada) 'ocupada',
+        if (seleccionado) 'seleccionado',
+      ].join(' '),
+      disabled: pasado,
+      onClick: () => alElegirDia(dia),
+      attributes: {
+        'aria-label': '${textoFechaLarga(dia)}, $situacion${seleccionado ? ', seleccionada' : ''}',
+        'aria-pressed': '$seleccionado',
+      },
+      [
+        span([.text('${dia.dia}')]),
+        if (ocupada) span(classes: 'calendario-ocupada', [.text('Ocupada')]),
+      ],
+    );
+  }
+
+  static String _mensaje(EstadoSeleccion evaluacion) => switch (evaluacion) {
+    SinSeleccion() => 'Elige tu fecha de llegada.',
+    SoloLlegada(:final llegada) => 'Llegada: ${textoFechaCorta(llegada)}. Ahora elige la fecha de salida.',
+    Valida(:final rango) =>
+      '${textoNoches(rango.noches)}: del ${textoFechaCorta(rango.llegada)} al ${textoFechaCorta(rango.salida)}',
+    MenorQueMinimo(:final minimo) => 'La estadía mínima es de ${textoNoches(minimo)}',
+    ConNochesOcupadas() => 'Esas fechas no están disponibles',
+  };
+
+  @css
+  static List<StyleRule> get styles => [
+    css('.calendario', [
+      css('.calendario-cabecera').styles(
+        display: .flex,
+        justifyContent: .spaceBetween,
+        alignItems: .center,
+        gap: .all(1.rem),
+      ),
+      css('.calendario-dias').styles(
+        display: .grid,
+        gap: .all(0.25.rem),
+        gridTemplate: GridTemplate(
+          columns: GridTracks([
+            GridTrack.repeat(TrackRepeat(7), [GridTrack(TrackSize.fr(1))]),
+          ]),
+        ),
+        textAlign: .center,
+      ),
+      css('.calendario-dia', [
+        css('&').styles(
+          display: .flex,
+          minHeight: 3.rem,
+          padding: .all(0.25.rem),
+          border: .all(width: 1.px, color: const Color('#8a8a8a')),
+          radius: .all(.circular(4.px)),
+          flexDirection: .column,
+          alignItems: .center,
+          justifyContent: .center,
+          backgroundColor: Colors.white,
+        ),
+        css('&.ocupada').styles(color: const Color('#5c1a1a'), backgroundColor: const Color('#f3dede')),
+        css('&.seleccionado').styles(color: Colors.white, backgroundColor: const Color('#01589B')),
+        css('&:disabled').styles(color: const Color('#767676'), backgroundColor: const Color('#f2f2f2')),
+        css('&:focus-visible').styles(
+          outline: Outline(width: OutlineWidth(3.px), style: .solid, color: Colors.black),
+        ),
+      ]),
+      css('.calendario-ocupada').styles(fontSize: 0.7.rem),
+      css('.calendario-continuar').styles(margin: .only(top: 1.rem)),
+    ]),
+  ];
+}

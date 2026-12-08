@@ -34,7 +34,8 @@ Then('veo el texto {string}', async ({ page }, texto: string) => {
 });
 
 Then('estoy en la página {string}', async ({ page }, ruta: string) => {
-  await expect(page).toHaveURL(new RegExp(`${ruta.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}/?$`));
+  // Compara solo la ruta: sin parámetros (?…) ni ancla (#…).
+  await expect.poll(() => new URL(page.url()).pathname.replace(/\/$/, '') || '/').toBe(ruta);
 });
 
 Then('veo el enlace {string}', async ({ page }, texto: string) => {

@@ -14,6 +14,10 @@ import 'package:tree_tops_web/features/cabanas/presentation/components/cabana_de
     as _cabana_detalle;
 import 'package:tree_tops_web/features/cabanas/presentation/pages/cabanas_page.dart'
     as _cabanas_page;
+import 'package:tree_tops_web/features/disponibilidad/presentation/components/calendario_view.dart'
+    as _calendario_view;
+import 'package:tree_tops_web/features/disponibilidad/presentation/components/disponibilidad_calendario.dart'
+    as _disponibilidad_calendario;
 import 'package:tree_tops_web/features/home/presentation/components/hero_section.dart'
     as _hero_section;
 
@@ -35,6 +39,13 @@ import 'package:tree_tops_web/features/home/presentation/components/hero_section
 /// ```
 ServerOptions get defaultServerOptions => ServerOptions(
   clientId: 'main.client.dart.js',
+  clients: {
+    _disponibilidad_calendario.DisponibilidadCalendario:
+        ClientTarget<_disponibilidad_calendario.DisponibilidadCalendario>(
+          'disponibilidad_calendario',
+          params: __disponibilidad_calendarioDisponibilidadCalendario,
+        ),
+  },
   styles: () => [
     ..._theme.styles,
     ..._app.App.styles,
@@ -42,6 +53,15 @@ ServerOptions get defaultServerOptions => ServerOptions(
     ..._cabana_card.CabanaCard.styles,
     ..._cabana_detalle.CabanaDetalle.styles,
     ..._cabanas_page.CabanasPage.styles,
+    ..._calendario_view.CalendarioView.styles,
     ..._hero_section.HeroSection.styles,
   ],
 );
+
+Map<String, Object?> __disponibilidad_calendarioDisponibilidadCalendario(
+  _disponibilidad_calendario.DisponibilidadCalendario c,
+) => {
+  'cabanaId': c.cabanaId,
+  'estadiaMinimaNoches': c.estadiaMinimaNoches,
+  'mesesHaciaAdelante': c.mesesHaciaAdelante,
+};

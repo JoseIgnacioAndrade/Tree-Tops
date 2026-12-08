@@ -7,9 +7,12 @@ import 'seccion_disponibilidad.dart';
 
 /// Información completa de una cabaña (va debajo del h1 de la página).
 class CabanaDetalle extends StatelessComponent {
-  const CabanaDetalle({required this.cabana, super.key});
+  const CabanaDetalle({required this.cabana, this.mesesHaciaAdelante = 12, super.key});
 
   final Cabana cabana;
+
+  /// Hasta cuántos meses hacia adelante se puede consultar (de `content/cabanas.json`).
+  final int mesesHaciaAdelante;
 
   @override
   Component build(BuildContext context) {
@@ -37,7 +40,7 @@ class CabanaDetalle extends StatelessComponent {
           for (final foto in cabana.fotos) img(src: foto.ruta, alt: foto.alt),
         ]),
       ]),
-      const SeccionDisponibilidad(),
+      SeccionDisponibilidad(cabana: cabana, mesesHaciaAdelante: mesesHaciaAdelante),
     ]);
   }
 

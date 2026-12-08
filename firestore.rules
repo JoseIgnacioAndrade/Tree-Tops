@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Reglas de seguridad de Tree Tops. Todo lo que no se permite aquí se niega.
+// Ver docs/arquitectura.md §3 y docs/seguridad.md.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Noches ocupadas (spec 003): sin datos personales. Se pueden leer de a una
+    // (batchGet), pero no listar la colección completa.
+    match /ocupacion/{id} {
+      allow get: if true;
+    }
+  }
+}
