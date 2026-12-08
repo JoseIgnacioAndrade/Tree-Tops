@@ -7,6 +7,10 @@ import '../core/domain/reloj.dart';
 import '../features/disponibilidad/data/disponibilidad_repository_firestore.dart';
 import '../features/disponibilidad/domain/repositories/disponibilidad_repository.dart';
 import '../features/disponibilidad/domain/usecases/consultar_disponibilidad.dart';
+import '../features/reservas/data/reserva_repository_firestore.dart';
+import '../features/reservas/domain/repositories/reserva_repository.dart';
+import '../features/reservas/domain/usecases/solicitar_reserva.dart';
+import '../features/reservas/domain/usecases/validar_solicitud.dart';
 
 /// Composition root del **navegador** (componentes `@client`).
 ///
@@ -30,5 +34,14 @@ void configurarDependenciasCliente() {
     )
     // Feature 003 – Disponibilidad
     ..registerLazySingleton<DisponibilidadRepository>(() => DisponibilidadRepositoryFirestore(slCliente()))
-    ..registerFactory(() => ConsultarDisponibilidad(slCliente()));
+    ..registerFactory(() => ConsultarDisponibilidad(slCliente()))
+    // Feature 004 – Reservas
+    ..registerLazySingleton<ReservaRepository>(() => ReservaRepositoryFirestore(slCliente()))
+    ..registerFactory(
+      () => SolicitarReserva(
+        validar: const ValidarSolicitud(),
+        disponibilidad: slCliente(),
+        reservas: slCliente(),
+      ),
+    );
 }

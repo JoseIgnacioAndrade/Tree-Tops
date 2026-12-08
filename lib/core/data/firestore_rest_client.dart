@@ -70,6 +70,69 @@ class FirestoreRestClient {
     }
   }
 
+  /// Crea el documento [ruta] con [campos] (`String`, `int` o `bool`) **solo si no
+  /// existe** (precondición `exists: false`). Los campos de
+  /// [marcasDeTiempoDelServidor] reciben la hora del servidor (`REQUEST_TIME`).
+  ///
+  /// Si el documento ya existía (`ALREADY_EXISTS` o `FAILED_PRECONDITION`, por
+  /// ejemplo en un doble envío) también es [Exito]: la operación es idempotente.
+  Future<Result<void>> crearDocumento(
+    String ruta,
+    Map<String, Object> campos, {
+    List<String> marcasDeTiempoDelServidor = const [],
+  }) async {
+    final http.Response respuesta;
+    try {
+      respuesta = await _http
+          .post(
+            Uri.parse('$_urlBase/$_documentos:commit'),
+            headers: {'content-type': 'application/json'},
+            body: jsonEncode({
+              'writes': [
+                {
+                  'update': {
+                    'name': '$_documentos/$ruta',
+                    'fields': {for (final MapEntry(:key, :value) in campos.entries) key: _aValor(value)},
+                  },
+                  if (marcasDeTiempoDelServidor.isNotEmpty)
+                    'updateTransforms': [
+                      for (final campo in marcasDeTiempoDelServidor)
+                        {'fieldPath': campo, 'setToServerValue': 'REQUEST_TIME'},
+                    ],
+                  'currentDocument': {'exists': false},
+                },
+              ],
+            }),
+          )
+          .timeout(timeout);
+    } on TimeoutException {
+      return const Fallo(SinConexion());
+    } on http.ClientException {
+      return const Fallo(SinConexion());
+    }
+
+    if (respuesta.statusCode == 200) return const Exito(null);
+    final estado = _estadoDeError(respuesta);
+    if (estado == 'ALREADY_EXISTS' || estado == 'FAILED_PRECONDITION') return const Exito(null);
+    return Fallo(ErrorInesperado('commit respondió ${respuesta.statusCode} $estado'));
+  }
+
+  static String? _estadoDeError(http.Response respuesta) {
+    try {
+      final cuerpo = jsonDecode(utf8.decode(respuesta.bodyBytes));
+      return ((cuerpo as Map<String, dynamic>)['error'] as Map<String, dynamic>)['status'] as String?;
+    } on Object {
+      return null;
+    }
+  }
+
+  static Map<String, Object> _aValor(Object valor) => switch (valor) {
+    final String texto => {'stringValue': texto},
+    final int entero => {'integerValue': '$entero'},
+    final bool logico => {'booleanValue': logico},
+    _ => throw ArgumentError.value(valor, 'valor', 'Tipo no soportado'),
+  };
+
   static Map<String, Object?> _campos(Map<String, dynamic> campos) => {
     for (final MapEntry(:key, :value) in campos.entries) key: _valor(value as Map<String, dynamic>),
   };

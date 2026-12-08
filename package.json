@@ -7,12 +7,20 @@
     "bdd:ui": "bddgen && playwright test --ui",
     "bdd:reporte": "playwright show-report",
     "bdd:emulador": "firebase emulators:exec --only firestore --project demo-treetops \"npm run bdd\"",
-    "emulador": "firebase emulators:start --only firestore --project demo-treetops"
+    "emulador": "firebase emulators:start --only firestore --project demo-treetops",
+    "reglas": "firebase emulators:exec --only firestore --project demo-treetops \"node --test firestore-tests/*.test.mjs\""
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
     "@playwright/test": "^1.65.1",
+    "firebase": "13.4.0",
     "firebase-tools": "15.38.1",
     "playwright-bdd": "^9.2.1",
     "serve": "^14.2.8"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.14.7"
+    }
   }
 }

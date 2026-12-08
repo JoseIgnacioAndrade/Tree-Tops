@@ -1,14 +1,50 @@
 rules_version = '2';
 
-// Reglas de seguridad de Tree Tops. Todo lo que no se permite aquí se niega.
-// Ver docs/arquitectura.md §3 y docs/seguridad.md.
+// Reglas de Cloud Firestore de Tree Tops.
+// Probadas en firestore-tests/reglas.test.mjs (npm run reglas).
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Noches ocupadas (spec 003): sin datos personales. Se pueden leer de a una
-    // (batchGet), pero no listar la colección completa.
+    // Noches ocupadas (spec 003). Se leen de a una; nunca se listan ni se
+    // escriben desde el navegador.
     match /ocupacion/{id} {
       allow get: if true;
+    }
+
+    // Solicitudes de reserva (spec 004). Un visitante solo puede CREAR una
+    // solicitud pendiente con datos válidos; nunca leer, listar, cambiar ni borrar.
+    // La capacidad exacta de cada cabaña la valida el dominio (las cabañas viven
+    // en content/); aquí solo hay un tope general contra abusos.
+    match /reservas/{id} {
+      allow create: if solicitudValida(request.resource.data);
+    }
+
+    function solicitudValida(d) {
+      return d.keys().hasOnly(['cabanaId', 'llegada', 'salida', 'huespedes', 'nombre',
+                               'correo', 'telefono', 'mensaje', 'estado', 'creadaEn'])
+        && d.keys().hasAll(['cabanaId', 'llegada', 'salida', 'huespedes', 'nombre',
+                            'correo', 'telefono', 'mensaje', 'estado', 'creadaEn'])
+        && d.estado == 'pendiente'
+        && d.creadaEn == request.time
+        && d.cabanaId is string && d.cabanaId.matches('^[a-z0-9]+(-[a-z0-9]+)*$')
+        && esFecha(d.llegada) && esFecha(d.salida)
+        && aTimestamp(d.salida) >= aTimestamp(d.llegada) + duration.value(5, 'd')
+        && d.huespedes is int && d.huespedes >= 1 && d.huespedes <= 20
+        && d.nombre is string && d.nombre.size() >= 1 && d.nombre.size() <= 80
+        && d.correo is string && d.correo.size() <= 120
+        && d.telefono is string && d.telefono.size() <= 20
+        && (d.correo.size() > 0 || d.telefono.size() > 0)
+        && d.mensaje is string && d.mensaje.size() <= 500;
+    }
+
+    // Fecha como texto AAAA-MM-DD (igual que la clase Fecha de Dart).
+    function esFecha(texto) {
+      return texto is string && texto.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function aTimestamp(texto) {
+      let partes = texto.split('-');
+      return timestamp.date(int(partes[0]), int(partes[1]), int(partes[2]));
     }
   }
 }

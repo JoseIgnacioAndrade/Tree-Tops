@@ -9,7 +9,7 @@
       "id": "casa-del-arbol",
       "nombre": "Casa del Árbol",
       "descripcion": "PENDIENTE",
-      "capacidad": null,
+      "capacidad": 4,
       "comodidades": [
         "PENDIENTE"
       ],
@@ -30,7 +30,7 @@
       "id": "casa-de-piedra",
       "nombre": "Casa de Piedra",
       "descripcion": "PENDIENTE",
-      "capacidad": null,
+      "capacidad": 8,
       "comodidades": [
         "PENDIENTE"
       ],
@@ -51,7 +51,7 @@
       "id": "cabana-ilalo",
       "nombre": "Cabaña Ilaló",
       "descripcion": "PENDIENTE",
-      "capacidad": null,
+      "capacidad": 3,
       "comodidades": [
         "PENDIENTE"
       ],
