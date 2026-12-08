@@ -1,6 +1,18 @@
 # Tree Tops – Sitio web del lodge
 
-Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://jaspr.site)** (modo estático, varias páginas) con **Arquitectura Limpia + SOLID**. Se trabaja en **Google Antigravity** con la metodología **SDD → BDD → TDD** y **CI/CD** en GitHub Actions.
+Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://jaspr.site)** (modo estático, varias páginas) con **Arquitectura Limpia + SOLID**. Datos en **Firebase** (Firestore + Auth, por REST y sin backend propio). Se trabaja con agentes de IA (Google Antigravity y Claude Code) siguiendo la metodología **SDD → BDD → TDD**, con **CI/CD** en GitHub Actions.
+
+## Qué hace
+
+| Feature | Spec | Para quién | Ruta |
+|---|---|---|---|
+| Inicio | [001](specs/001-home/spec.md) | Visitante | `/` |
+| Catálogo y detalle de cabañas | [002](specs/002-cabanas/spec.md) | Visitante | `/cabanas`, `/cabanas/{id}` |
+| Calendario de disponibilidad | [003](specs/003-disponibilidad/spec.md) | Visitante | dentro de `/cabanas/{id}` |
+| Solicitud de reserva | [004](specs/004-reserva/spec.md) | Huésped | `/reservar` |
+| Panel de la familia (aprobar / rechazar, sin overbooking) | [005](specs/005-panel/spec.md) | Familia (con sesión) | `/panel` |
+
+> El contenido real del lodge (descripciones, fotos, comodidades) sigue marcado como `PENDIENTE` en `content/` y debe completarlo la familia antes de publicar.
 
 ## Primeros pasos (una sola vez)
 
@@ -54,7 +66,9 @@ lib/features/<f>/    domain/ data/ presentation/
 content/             Textos, precios y fotos del lodge (separados del código)
 test/                Tests unitarios y de componentes (misma estructura que lib/)
 scripts/             setup.ps1 y verificar.ps1
-docs/                Guías (despliegue)
+firestore.rules      Reglas de seguridad de Firestore
+firestore-tests/     Pruebas de las reglas (Firebase Emulator)
+docs/                Documentación del proyecto (ver abajo)
 ```
 
 ## Comandos útiles
@@ -63,8 +77,33 @@ docs/                Guías (despliegue)
 |---|---|
 | `jaspr serve` | Servidor de desarrollo con recarga automática |
 | `dart test` | Tests unitarios y de componentes |
+| `dart test --coverage-path=coverage/lcov.info` | Tests con reporte de cobertura ([docs/cobertura.md](docs/cobertura.md)) |
 | `npm run bdd` | Escenarios BDD (levanta el sitio automáticamente) |
+| `npm run bdd:emulador` | Escenarios BDD con Firebase Emulator (Firestore + Auth) |
+| `npm run reglas` | Pruebas de las reglas de Firestore en el emulador |
+| `npm run emulador` | Firebase Emulator para probar a mano (requiere Java) |
 | `jaspr build` | Sitio estático en `build/jaspr/` |
 | `.\scripts\verificar.ps1` | Formato + análisis + tests + build + BDD |
 
-Despliegue: ver [docs/despliegue.md](docs/despliegue.md).
+La configuración por entorno (Firestore, Auth) se pasa con `--dart-define-client`; los nombres están en [.env.example](.env.example). Sin ella, el sitio usa el emulador.
+
+## Documentación
+
+| Documento | Contenido |
+|---|---|
+| [docs/propuesta.md](docs/propuesta.md) | Problema, usuarios, alcance del MVP |
+| [docs/arquitectura.md](docs/arquitectura.md) | Clean Architecture, decisiones y diagramas |
+| [specs/](specs/) | Specs, planes y tareas de cada feature (SDD) |
+| [docs/api.md](docs/api.md) | Llamadas REST a Firebase, modelo de datos y rutas |
+| [docs/seguridad.md](docs/seguridad.md) | Permisos, amenazas, riesgos aceptados y checklist |
+| [docs/investigacion.md](docs/investigacion.md) | Investigación: reglas + commits atómicos y pruebas con el emulador |
+| [docs/cobertura.md](docs/cobertura.md) | Cobertura de pruebas por capa |
+| [docs/mcp.md](docs/mcp.md) | Servidor MCP de Dart y otras integraciones del agente |
+| [docs/bitacora_ia.md](docs/bitacora_ia.md) | Bitácora de uso de IA |
+| [docs/retrospectiva.md](docs/retrospectiva.md) | Qué funcionó, qué no y próximos pasos |
+| [docs/despliegue.md](docs/despliegue.md) | Firebase Hosting, cuentas de la familia y dominio |
+| [evidencias/](evidencias/README.md) | Capturas del sitio (generadas con `npm run capturas`) |
+
+## Licencia
+
+[MIT](LICENSE) © 2026 José Ignacio Andrade.

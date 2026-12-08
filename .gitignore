@@ -1,6 +1,7 @@
 # Dart / Jaspr
 .dart_tool/
 build/
+coverage/
 
 # Node / Playwright (BDD)
 node_modules/
