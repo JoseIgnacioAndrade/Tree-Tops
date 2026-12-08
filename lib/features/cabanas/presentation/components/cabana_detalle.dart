@@ -48,23 +48,77 @@ class CabanaDetalle extends StatelessComponent {
 
   @css
   static List<StyleRule> get styles => [
+    // Capacidad, precio y estadía mínima como etiquetas (spec 009).
     css('.cabana-resumen', [
-      css('&').styles(display: .flex, flexWrap: .wrap, gap: .all(1.5.rem), color: textoSuave),
-      css('.cabana-precio').styles(color: dorado, fontWeight: .w600),
+      css('&').styles(display: .flex, margin: .zero, flexWrap: .wrap, gap: .all(0.6.rem)),
+      css('span').styles(
+        padding: .symmetric(vertical: 0.45.rem, horizontal: 1.rem),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(999.px)),
+        color: texto,
+        fontSize: 0.95.rem,
+        backgroundColor: superficie,
+      ),
+      css('.cabana-precio').styles(
+        border: .all(width: 1.px, color: dorado),
+        color: dorado,
+        fontWeight: .w600,
+      ),
     ]),
-    css('.cabana-detalle section').styles(margin: .only(top: 2.5.rem)),
+    // "Consultar disponibilidad" con forma de botón.
+    css('.cabana-boton', [
+      css('&').styles(
+        display: .inlineFlex,
+        padding: .symmetric(vertical: 0.75.rem, horizontal: 1.6.rem),
+        margin: .only(top: 1.5.rem),
+        border: .all(width: 1.px, color: dorado),
+        radius: .all(.circular(999.px)),
+        color: dorado,
+        fontWeight: .w600,
+        textDecoration: TextDecoration(line: .none),
+        raw: {'transition': 'background-color 0.2s, color 0.2s'},
+      ),
+      css('&:hover').styles(color: fondo, backgroundColor: dorado),
+    ]),
+    // Cada sección en una tarjeta.
+    css('.cabana-detalle > section', [
+      css('&').styles(
+        margin: .only(top: 1.5.rem),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(18.px)),
+        backgroundColor: superficie,
+        // Menos relleno en el celular para que el calendario tenga espacio.
+        raw: {'padding': 'clamp(1rem, 4vw, 1.75rem)', 'box-shadow': '0 18px 40px rgba(0, 0, 0, 0.25)'},
+      ),
+      css('h2').styles(
+        margin: .only(bottom: 1.rem),
+        raw: {'font-size': 'clamp(1.6rem, 3vw, 2.1rem)'},
+      ),
+    ]),
     css('.cabana-detalle p').styles(maxWidth: 48.rem),
+    css('.cabana-detalle > section > p').styles(margin: .zero, color: textoSuave, lineHeight: 1.75.em),
+    // Comodidades: cuadrícula de etiquetas con ✓ (decorativo, sin viñetas).
     css('.cabana-comodidades', [
       css('&').styles(
-        padding: .only(left: 1.25.rem),
-        raw: {'columns': '15rem auto', 'column-gap': '2.5rem'},
+        display: .grid,
+        padding: .zero,
+        margin: .zero,
+        gap: .all(0.6.rem),
+        listStyle: .none,
+        raw: {'grid-template-columns': 'repeat(auto-fill, minmax(min(100%, 15rem), 1fr))'},
       ),
       css('li').styles(
-        padding: .symmetric(vertical: 0.2.rem),
-        color: textoSuave,
-        raw: {'break-inside': 'avoid'},
+        display: .flex,
+        padding: .symmetric(vertical: 0.6.rem, horizontal: 0.9.rem),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(12.px)),
+        alignItems: .center,
+        gap: .all(0.6.rem),
+        color: texto,
+        fontSize: 0.95.rem,
+        backgroundColor: fondo,
       ),
-      css('li::marker').styles(color: dorado),
+      css('li::before').styles(color: dorado, fontWeight: .w700, raw: {'content': '"✓"'}),
     ]),
     css('.cabana-galeria', [
       css('&').styles(display: .grid, gap: .all(1.rem)),

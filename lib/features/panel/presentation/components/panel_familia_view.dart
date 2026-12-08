@@ -228,30 +228,43 @@ class PanelFamiliaView extends StatelessComponent {
         gap: .all(0.25.rem),
       ),
       css('.panel-campo input').styles(
-        padding: .all(0.5.rem),
+        padding: .symmetric(vertical: 0.75.rem, horizontal: 1.rem),
         border: .all(width: 1.px, color: const Color('#7D8C82')),
-        radius: .all(.circular(8.px)),
+        radius: .all(.circular(12.px)),
         fontSize: 1.rem,
+      ),
+      css('.panel-campo label').styles(fontWeight: .w500),
+      // Inicio de sesión en una tarjeta angosta (spec 009).
+      css('form').styles(
+        maxWidth: 28.rem,
+        padding: .all(1.75.rem),
+        border: .all(width: 1.px, color: borde),
+        radius: .all(.circular(18.px)),
+        backgroundColor: superficie,
       ),
       css('.panel-error, .panel-aviso p').styles(color: colorError, fontWeight: .bold),
       css('.panel-barra').styles(display: .flex, justifyContent: .end),
       css('.panel-solicitud').styles(
-        padding: .all(1.rem),
+        padding: .all(1.5.rem),
         margin: .only(bottom: 1.rem),
         border: .all(width: 1.px, color: borde),
-        radius: .all(.circular(12.px)),
+        radius: .all(.circular(18.px)),
         backgroundColor: superficie,
       ),
-      css('.panel-solicitud dt').styles(fontWeight: .bold),
-      css('.panel-solicitud dd').styles(
-        margin: .only(left: .zero, bottom: 0.5.rem),
+      // Datos de la solicitud en dos columnas: etiqueta y valor.
+      css('.panel-solicitud dl').styles(
+        display: .grid,
+        gap: Gap(row: 0.4.rem, column: 1.5.rem),
+        raw: {'grid-template-columns': 'max-content 1fr'},
       ),
+      css('.panel-solicitud dt').styles(color: textoSuave, fontWeight: .w600),
+      css('.panel-solicitud dd').styles(margin: .zero),
       css('.panel-acciones').styles(display: .flex, gap: .all(0.5.rem)),
       css('.panel-dialogo').styles(
         padding: .all(1.rem),
         margin: .only(bottom: 1.rem),
         border: .all(width: 2.px, color: dorado),
-        radius: .all(.circular(12.px)),
+        radius: .all(.circular(18.px)),
         backgroundColor: superficieAlta,
       ),
       css('button:focus-visible, input:focus-visible').styles(
