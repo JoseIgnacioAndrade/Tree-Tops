@@ -50,7 +50,9 @@ void main() {
   });
 
   test('una respuesta distinta de 200 es ErrorInesperado, sin el enlace en el detalle', () async {
-    final resultado = await repositorio(MockClient((_) async => http.Response('', 503))).nochesBloqueadas('cabana-ilalo');
+    final resultado = await repositorio(
+      MockClient((_) async => http.Response('', 503)),
+    ).nochesBloqueadas('cabana-ilalo');
     expect((resultado as Fallo).error, isA<ErrorInesperado>());
     sinEnlace(resultado);
   });

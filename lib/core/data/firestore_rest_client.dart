@@ -35,6 +35,13 @@ final class ActualizarCampos extends Escritura {
   const ActualizarCampos(super.ruta, super.campos, {super.marcasDeTiempoDelServidor});
 }
 
+/// Borra el documento (si no existe, no pasa nada). Lo usa la sincronización
+/// con Airbnb (spec 007) con permisos de administrador: las reglas no dejan
+/// borrar a nadie desde el sitio.
+final class EliminarDocumento extends Escritura {
+  const EliminarDocumento(String ruta) : super(ruta, const {});
+}
+
 /// Cliente mínimo de la API REST de Cloud Firestore (v1).
 ///
 /// Funciona igual contra Firebase Emulator y contra producción: solo cambia
@@ -128,19 +135,21 @@ class FirestoreRestClient {
     final resultado => resultado,
   };
 
-  Map<String, Object> _escritura(Escritura escritura) => {
-    'update': {
-      'name': '$_documentos/${escritura.ruta}',
-      'fields': {for (final MapEntry(:key, :value) in escritura.campos.entries) key: _aValor(value)},
-    },
-    if (escritura is ActualizarCampos) 'updateMask': {'fieldPaths': escritura.campos.keys.toList()},
-    if (escritura.marcasDeTiempoDelServidor.isNotEmpty)
-      'updateTransforms': [
-        for (final campo in escritura.marcasDeTiempoDelServidor)
-          {'fieldPath': campo, 'setToServerValue': 'REQUEST_TIME'},
-      ],
-    'currentDocument': {'exists': escritura is ActualizarCampos},
-  };
+  Map<String, Object> _escritura(Escritura escritura) => escritura is EliminarDocumento
+      ? {'delete': '$_documentos/${escritura.ruta}'}
+      : {
+          'update': {
+            'name': '$_documentos/${escritura.ruta}',
+            'fields': {for (final MapEntry(:key, :value) in escritura.campos.entries) key: _aValor(value)},
+          },
+          if (escritura is ActualizarCampos) 'updateMask': {'fieldPaths': escritura.campos.keys.toList()},
+          if (escritura.marcasDeTiempoDelServidor.isNotEmpty)
+            'updateTransforms': [
+              for (final campo in escritura.marcasDeTiempoDelServidor)
+                {'fieldPath': campo, 'setToServerValue': 'REQUEST_TIME'},
+            ],
+          'currentDocument': {'exists': escritura is ActualizarCampos},
+        };
 
   /// POST a `documents:<operacion>`. Solo falla por red; el código HTTP lo revisa quien llama.
   Future<Result<http.Response>> _post(String operacion, Object cuerpo, String? token) async {

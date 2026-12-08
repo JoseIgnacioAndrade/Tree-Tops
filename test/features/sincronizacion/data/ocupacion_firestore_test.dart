@@ -14,7 +14,9 @@ const _documentos = 'projects/demo-treetops/databases/(default)/documents';
 Map<String, Object> documento(String id, Map<String, String> campos) => {
   'document': {
     'name': '$_documentos/ocupacion/$id',
-    'fields': {for (final MapEntry(:key, :value) in campos.entries) key: {'stringValue': value}},
+    'fields': {
+      for (final MapEntry(:key, :value) in campos.entries) key: {'stringValue': value},
+    },
   },
 };
 
