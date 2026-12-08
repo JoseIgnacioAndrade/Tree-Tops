@@ -44,6 +44,19 @@ export async function ocuparNoche(cabanaId: string, fecha: string, reservaId: st
 
 type ValorFirestore = { stringValue?: string; integerValue?: string };
 
+/** Lee todas las noches de `ocupacion` (id → campos de texto). */
+export async function noches(): Promise<Record<string, Record<string, string | undefined>>> {
+  const respuesta = await fetch(`${BASE}/ocupacion?pageSize=1000`, { headers: CABECERAS });
+  await verificar(respuesta, 'leer ocupacion');
+  const cuerpo = (await respuesta.json()) as { documents?: { name: string; fields: Record<string, ValorFirestore> }[] };
+  return Object.fromEntries(
+    (cuerpo.documents ?? []).map((documento) => [
+      documento.name.split('/').pop()!,
+      Object.fromEntries(Object.entries(documento.fields).map(([campo, valor]) => [campo, valor.stringValue])),
+    ]),
+  );
+}
+
 /** Lee todas las solicitudes de reserva como objetos simples (solo texto y enteros). */
 export async function solicitudes(): Promise<Record<string, string | number | undefined>[]> {
   const respuesta = await fetch(`${BASE}/reservas?pageSize=300`, { headers: CABECERAS });

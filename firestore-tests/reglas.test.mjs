@@ -325,3 +325,33 @@ describe('panel: una cuenta sin acceso (o un visitante) NO puede', () => {
     if (propio.exists()) throw new Error('la cuenta sin acceso no debería estar en admins');
   });
 });
+
+// ---------------------------------------------------------------------------
+// Spec 007: noches que vienen de Airbnb. Solo las escribe el sincronizador con
+// una cuenta de servicio (que no pasa por estas reglas); nadie desde el sitio.
+// ---------------------------------------------------------------------------
+
+describe('ocupacion de Airbnb: nadie desde el sitio puede', () => {
+  const ID = 'cabana-ilalo_2027-01-20';
+  const DE_AIRBNB = { cabanaId: 'cabana-ilalo', fecha: '2027-01-20', origen: 'airbnb' };
+
+  test('crear una noche de Airbnb (ni visitante, ni cuenta sin acceso, ni la familia)', async () => {
+    await preparar();
+    for (const db of [visitante(), sinAcceso(), familia()]) {
+      await assertFails(setDoc(doc(db, 'ocupacion', ID), DE_AIRBNB));
+    }
+  });
+
+  test('borrar o cambiar una noche de Airbnb', async () => {
+    await preparar({ ocupacion: { [ID]: DE_AIRBNB } });
+    for (const db of [visitante(), sinAcceso(), familia()]) {
+      await assertFails(deleteDoc(doc(db, 'ocupacion', ID)));
+      await assertFails(updateDoc(doc(db, 'ocupacion', ID), { fecha: '2027-01-21' }));
+    }
+  });
+
+  test('pero un visitante sí puede leerla (el calendario público la muestra)', async () => {
+    await preparar({ ocupacion: { [ID]: DE_AIRBNB } });
+    await assertSucceeds(getDoc(doc(visitante(), 'ocupacion', ID)));
+  });
+});
