@@ -137,3 +137,8 @@ List<StyleRule> get styles => [
     ),
   ]),
 ];
+
+/// Logo del lodge (circular, borde transparente). Se genera con
+/// `node scripts/logo.mjs <imagen>` (spec 006, criterio 11).
+const logoRuta = '/images/logo-tree-tops.webp';
+const logoAlt = 'Logo de Tree Tops Lodge';
