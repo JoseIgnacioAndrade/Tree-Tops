@@ -20,6 +20,7 @@ class SeccionDisponibilidad extends StatelessComponent {
         cabanaId: cabana.id,
         estadiaMinimaNoches: cabana.estadiaMinimaNoches,
         mesesHaciaAdelante: mesesHaciaAdelante,
+        enlaceAirbnb: cabana.airbnb?.toString(),
       ),
     ]);
   }

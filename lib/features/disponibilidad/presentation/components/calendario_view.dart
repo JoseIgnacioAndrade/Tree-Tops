@@ -51,7 +51,6 @@ class CalendarioView extends StatelessComponent {
   Component _aviso(List<Component> hijos) => div(attributes: {'aria-live': 'polite'}, hijos);
 
   Component _calendario(CalendarioListo estado) {
-    final url = estado.urlReserva;
     return div([
       div(classes: 'calendario-cabecera', [
         button(type: .button, disabled: !estado.puedeIrAnterior, onClick: alMesAnterior, [.text('Mes anterior')]),
@@ -67,14 +66,45 @@ class CalendarioView extends StatelessComponent {
       _aviso([
         p([.text(_mensaje(estado.evaluacion))]),
       ]),
-      button(
-        type: .button,
-        classes: 'calendario-continuar',
-        disabled: url == null,
-        onClick: url == null ? null : () => alContinuar(url),
-        [.text('Continuar con la reserva')],
-      ),
+      div(classes: 'calendario-acciones', _acciones(estado)),
     ]);
+  }
+
+  /// Con Airbnb (spec 008): enlace a Airbnb en pestaña nueva y, debajo, la
+  /// solicitud directa a la familia. Sin Airbnb: "Continuar con la reserva".
+  /// Con una selección no válida, el botón principal queda desactivado.
+  List<Component> _acciones(CalendarioListo estado) {
+    final directa = estado.urlReserva;
+    if (!estado.conAirbnb) {
+      return [
+        button(
+          type: .button,
+          classes: 'calendario-continuar',
+          disabled: directa == null,
+          onClick: directa == null ? null : () => alContinuar(directa),
+          [.text('Continuar con la reserva')],
+        ),
+      ];
+    }
+    final airbnb = estado.urlAirbnb;
+    return [
+      if (airbnb == null)
+        button(type: .button, classes: 'calendario-continuar', disabled: true, [.text('Reservar en Airbnb')])
+      else
+        a(
+          href: airbnb,
+          target: Target.blank,
+          classes: 'boton calendario-continuar',
+          attributes: {'rel': 'noopener noreferrer'},
+          [
+            .text('Reservar en Airbnb'),
+            span(classes: 'solo-lectores', [.text(' (se abre en una pestaña nueva)')]),
+            span(attributes: {'aria-hidden': 'true'}, [.text('00A0↗')]),
+          ],
+        ),
+      if (directa != null)
+        a(href: directa, classes: 'calendario-directa', [.text('o solicitar directamente a la familia')]),
+    ];
   }
 
   Component _dia(CalendarioListo estado, Fecha dia) {
@@ -151,7 +181,14 @@ class CalendarioView extends StatelessComponent {
         ),
       ]),
       css('.calendario-ocupada').styles(fontSize: 0.7.rem),
-      css('.calendario-continuar').styles(margin: .only(top: 1.rem)),
+      css('.calendario-acciones').styles(
+        display: .flex,
+        margin: .only(top: 1.rem),
+        flexDirection: .column,
+        alignItems: .start,
+        gap: .all(0.75.rem),
+      ),
+      css('.calendario-directa').styles(color: texto),
     ]),
   ];
 }

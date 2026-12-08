@@ -91,6 +91,7 @@ Map<String, Object?> __disponibilidad_calendarioDisponibilidadCalendario(
   'cabanaId': c.cabanaId,
   'estadiaMinimaNoches': c.estadiaMinimaNoches,
   'mesesHaciaAdelante': c.mesesHaciaAdelante,
+  'enlaceAirbnb': c.enlaceAirbnb,
 };
 Map<String, Object?> __panel_familiaPanelFamilia(
   _panel_familia.PanelFamilia c,

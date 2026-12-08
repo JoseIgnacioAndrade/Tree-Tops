@@ -18,12 +18,16 @@ class DisponibilidadCalendario extends StatefulComponent {
     required this.cabanaId,
     required this.estadiaMinimaNoches,
     required this.mesesHaciaAdelante,
+    this.enlaceAirbnb,
     super.key,
   });
 
   final String cabanaId;
   final int estadiaMinimaNoches;
   final int mesesHaciaAdelante;
+
+  /// Página pública de la cabaña en Airbnb (spec 008); `null` si no tiene.
+  final String? enlaceAirbnb;
 
   @override
   State<DisponibilidadCalendario> createState() => _DisponibilidadCalendarioState();
@@ -44,6 +48,7 @@ class _DisponibilidadCalendarioState extends State<DisponibilidadCalendario> {
       cabanaId: component.cabanaId,
       estadiaMinimaNoches: component.estadiaMinimaNoches,
       mesesHaciaAdelante: component.mesesHaciaAdelante,
+      enlaceAirbnb: component.enlaceAirbnb,
     )..alCambiar = () => setState(() {});
     _viewModel = viewModel;
     viewModel.iniciar();

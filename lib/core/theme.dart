@@ -71,6 +71,14 @@ List<StyleRule> get styles => [
     outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
     raw: {'outline-offset': '3px'},
   ),
+  // Texto solo para lectores de pantalla (por ejemplo, "se abre en una pestaña nueva").
+  css('.solo-lectores').styles(
+    position: .absolute(),
+    width: 1.px,
+    height: 1.px,
+    overflow: .hidden,
+    raw: {'clip': 'rect(0 0 0 0)', 'white-space': 'nowrap'},
+  ),
   // Contenido de las páginas internas (el inicio ocupa todo el ancho).
   css('main:not(.inicio)').styles(
     width: 100.percent,

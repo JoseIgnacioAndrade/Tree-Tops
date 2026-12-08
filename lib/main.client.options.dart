@@ -36,6 +36,7 @@ ClientOptions get defaultClientOptions => ClientOptions(
         cabanaId: p['cabanaId'] as String,
         estadiaMinimaNoches: p['estadiaMinimaNoches'] as int,
         mesesHaciaAdelante: p['mesesHaciaAdelante'] as int,
+        enlaceAirbnb: p['enlaceAirbnb'] as String?,
       ),
       loader: _disponibilidad_calendario.loadLibrary,
     ),

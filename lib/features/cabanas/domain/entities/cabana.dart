@@ -15,6 +15,7 @@ class Cabana extends Equatable {
     required this.estadiaMinimaNoches,
     required List<Imagen> fotos,
     required this.metaDescripcion,
+    this.airbnb,
   }) : comodidades = List.unmodifiable(comodidades),
        fotos = List.unmodifiable(fotos) {
     if (!_slug.hasMatch(id)) {
@@ -23,6 +24,9 @@ class Cabana extends Equatable {
     if (fotos.isEmpty) throw ArgumentError.value(fotos, 'fotos', 'Debe haber al menos una foto');
     if (estadiaMinimaNoches < 1) {
       throw ArgumentError.value(estadiaMinimaNoches, 'estadiaMinimaNoches', 'Debe ser al menos 1');
+    }
+    if (airbnb != null && airbnb!.scheme != 'https') {
+      throw ArgumentError.value(airbnb, 'airbnb', 'Debe ser un enlace https');
     }
   }
 
@@ -41,6 +45,10 @@ class Cabana extends Equatable {
   final List<Imagen> fotos;
   final String metaDescripcion;
 
+  /// Página pública de la cabaña en Airbnb (spec 008); `null` si no tiene.
+  /// No es el enlace secreto del calendario (spec 007).
+  final Uri? airbnb;
+
   @override
   List<Object?> get props => [
     id,
@@ -52,5 +60,6 @@ class Cabana extends Equatable {
     estadiaMinimaNoches,
     fotos,
     metaDescripcion,
+    airbnb,
   ];
 }
