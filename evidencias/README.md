@@ -20,7 +20,7 @@ npm run capturas
 | [07-panel-solicitudes](capturas/07-panel-solicitudes.png) | Solicitudes pendientes, aprobadas y rechazadas (incluye la enviada en la captura 05) | 005 |
 | [08-panel-conflicto-overbooking](capturas/08-panel-conflicto-overbooking.png) | Intento de aprobar una solicitud que se solapa: se bloquea y se indican las noches | 005 |
 
-El contenido marcado `PENDIENTE` y la foto provisional son intencionales: el contenido real lo da la familia.
+Diseño de la spec 006 (oscuro y elegante). Casa del Árbol y Cabaña Ilaló ya tienen descripción y foto reales; lo marcado `PENDIENTE` (Casa de Piedra, comodidades, frase del lodge) lo completa la familia.
 
 ## Calidad
 
