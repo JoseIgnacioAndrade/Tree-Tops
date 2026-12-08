@@ -9,7 +9,7 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 | Herramienta | Uso |
 |---|---|
 | **Claude Code** (extensión de VS Code), modelo Claude Opus 5.5 | Specs, planes, tests, código, pruebas de reglas, BDD, documentación y revisión. Ejecuta comandos (`dart test`, `jaspr build`, emulador) y hace commits. |
-| **Google Antigravity** (configuración en `.agents/`) | Desde el commit inicial (`25550f8`, anterior a las sesiones con Claude Code) el repositorio trae la configuración para Antigravity: el workflow `.agents/workflows/nueva-feature.md`, los skills de `.agents/skills/` (que también usa Claude Code) y el servidor MCP de Dart (`.agents/mcp_config.json`). |
+| _Ninguna otra_ | El autor usó **solo Claude Code**. La carpeta `.agents/` (skills, el workflow `nueva-feature.md` y `mcp_config.json`) viene del andamiaje inicial (`25550f8`): Claude Code lee los skills porque `AGENTS.md` lo indica, pero el workflow y el servidor MCP de Dart no se llegaron a usar. |
 
 **Reglas que sigue la IA** (están versionadas en el repositorio):
 
