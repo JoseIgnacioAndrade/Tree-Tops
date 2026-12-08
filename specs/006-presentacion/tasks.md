@@ -14,5 +14,7 @@
 - [x] Capturas en `evidencias/` actualizadas
 - [x] `.\scripts\verificar.ps1` en verde
 - [x] PR abierto con enlace a la spec (#9)
-- [x] Casa del Árbol y Cabaña Ilaló: descripción y foto real
-- [ ] Antes de publicar: frase del lodge, foto principal, Casa de Piedra y comodidades de las tres cabañas
+- [x] Casa del Árbol, Cabaña Ilaló y Casa de Piedra: descripción y foto real
+- [x] Portada que rota entre las fotos de las cabañas, con pausa (criterios 9 y 10)
+- [x] Imágenes provisionales `.svg` borradas
+- [ ] Antes de publicar: frase del lodge y comodidades de las tres cabañas
