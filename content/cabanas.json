@@ -50,7 +50,7 @@
     {
       "id": "cabana-ilalo",
       "nombre": "Cabaña Ilaló",
-      "descripcion": "PENDIENTE",
+      "descripcion": "Relájate y descansa en este espacio tranquilo y con estilo. Despierta rodeado de animales andinos y del verde de la naturaleza.",
       "capacidad": 3,
       "comodidades": [
         "PENDIENTE"
@@ -62,11 +62,11 @@
       "estadiaMinimaNoches": 5,
       "fotos": [
         {
-          "ruta": "/images/cabanas/cabana-ilalo-provisional.svg",
-          "alt": "Foto provisional de la Cabaña Ilaló (pendiente)"
+          "ruta": "/images/cabanas/cabana-ilalo-exterior.webp",
+          "alt": "La Cabaña Ilaló, de madera y metal negro sobre pilotes, con una amplia terraza y hamacas debajo; en primer plano, una llama sobre el césped"
         }
       ],
-      "metaDescripcion": "PENDIENTE"
+      "metaDescripcion": "Cabaña Ilaló en Tree Tops: un espacio tranquilo y con estilo para relajarte y despertar rodeado de animales andinos y naturaleza."
     }
   ]
 }
