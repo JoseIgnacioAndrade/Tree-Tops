@@ -13,8 +13,19 @@ Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://ja
 | Panel de la familia (aprobar / rechazar, sin overbooking) | [005](specs/005-panel/spec.md) | Familia (con sesión) | `/panel` |
 | Presentación visual (portada con fotos que rotan, tema oscuro) | [006](specs/006-presentacion/spec.md) | Visitante | `/` y todas |
 | Calendarios vinculados con Airbnb (cada hora, enlaces en Secrets) | [007](specs/007-airbnb/spec.md) | Familia y visitante | sin ruta: GitHub Actions |
+| Reservar en Airbnb desde el calendario (o pedirlo a la familia) | [008](specs/008-reservar-airbnb/spec.md) | Huésped | dentro de `/cabanas/{id}` |
+| Pulido visual y accesibilidad en todas las páginas | [009](specs/009-pulido-visual/spec.md) | Visitante | todas |
+| Ubicación aproximada (Alangasí) con enlace al mapa | [010](specs/010-ubicacion/spec.md) | Visitante | `/cabanas`, `/cabanas/{id}` |
 
-> El contenido real del lodge (descripciones, fotos, comodidades) sigue marcado como `PENDIENTE` en `content/` y debe completarlo la familia antes de publicar.
+**Contenido:** las descripciones, fotos, comodidades, precios, capacidades, enlaces de Airbnb y la ubicación de las tres cabañas son reales (los dio la familia). Falta solo la **frase del lodge** (`content/home.json`, marcada `PENDIENTE`; mientras tanto la portada muestra la ubicación). El logo es provisional.
+
+## Capturas
+
+| Inicio | Detalle y calendario | Panel de la familia |
+|---|---|---|
+| ![Página de inicio con la portada y las fotos de las cabañas](evidencias/capturas/01-inicio.png) | ![Detalle de la Casa del Árbol con comodidades, ubicación y calendario](evidencias/capturas/03-detalle-calendario.png) | ![Panel con las solicitudes pendientes y aprobadas](evidencias/capturas/07-panel-solicitudes.png) |
+
+Todas las capturas están en [evidencias/](evidencias/README.md) y se regeneran con `npm run capturas`.
 
 ## Primeros pasos (una sola vez)
 
@@ -53,6 +64,10 @@ Sitio web del lodge familiar **Tree Tops**, hecho en **Dart + [Jaspr](https://ja
 | 3. **TDD**: rojo → verde → refactor | `test/` y `lib/` | skill `tdd-cycle` + `jaspr_test` + `mocktail` |
 | 4. **CI/CD**: PR → checks → merge → deploy | `.github/workflows/ci.yml` | GitHub Actions + Firebase Hosting |
 
+**Hooks del agente** (bloque avanzado, [docs/hooks.md](docs/hooks.md)): en Claude Code, `.claude/settings.json` corre `dart format` y `dart analyze` después de cada edición de un `.dart`, y bloquea el push directo a `main`, el force push, los borrados recursivos y la lectura de `.env`.
+
+> **Nota sobre `spec/`:** las indicaciones del curso piden la carpeta `spec/`. Aquí se llama `specs/` (plural) porque hay una carpeta por feature (`specs/001-home/` … `specs/010-ubicacion/`) más la constitución y las plantillas. Los escenarios BDD de cada spec están en `features/`.
+
 En Antigravity, escribe **`/nueva-feature`** en el panel del agente para recorrer el ciclo completo.
 
 ## Estructura
@@ -67,7 +82,9 @@ lib/core/            Código compartido
 lib/features/<f>/    domain/ data/ presentation/
 content/             Textos, precios y fotos del lodge (separados del código)
 test/                Tests unitarios y de componentes (misma estructura que lib/)
-scripts/             setup.ps1 y verificar.ps1
+scripts/             setup.ps1, verificar.ps1 y hooks/ (hooks del agente)
+.claude/settings.json  Hooks de Claude Code (calidad y seguridad)
+bin/                 sincronizar_airbnb.dart (lo corre GitHub Actions cada hora)
 firestore.rules      Reglas de seguridad de Firestore
 firestore-tests/     Pruebas de las reglas (Firebase Emulator)
 docs/                Documentación del proyecto (ver abajo)
@@ -86,7 +103,8 @@ docs/                Documentación del proyecto (ver abajo)
 | `npm run emulador` | Firebase Emulator para probar a mano (requiere Java) |
 | `npm run sync:airbnb:emulador` | Trae los calendarios de Airbnb (enlaces en `.env`) al emulador ([docs/despliegue.md](docs/despliegue.md) §5) |
 | `jaspr build` | Sitio estático en `build/jaspr/` |
-| `.\scripts\verificar.ps1` | Formato + análisis + tests + build + BDD |
+| `npm run hooks:test` | Pruebas de las reglas de los hooks del agente |
+| `.\scripts\verificar.ps1` | Formato + análisis + tests + build + hooks + reglas + BDD |
 
 La configuración por entorno (Firestore, Auth) se pasa con `--dart-define-client`; los nombres están en [.env.example](.env.example). Sin ella, el sitio usa el emulador.
 
@@ -102,11 +120,20 @@ La configuración por entorno (Firestore, Auth) se pasa con `--dart-define-clien
 | [docs/investigacion.md](docs/investigacion.md) | Investigación: reglas + commits atómicos y pruebas con el emulador |
 | [docs/cobertura.md](docs/cobertura.md) | Cobertura de pruebas por capa |
 | [docs/mcp.md](docs/mcp.md) | Servidor MCP de Dart y otras integraciones del agente |
+| [docs/hooks.md](docs/hooks.md) | Bloque avanzado: hooks de calidad y seguridad, con evidencia |
 | [docs/bitacora_ia.md](docs/bitacora_ia.md) | Bitácora de uso de IA |
 | [docs/retrospectiva.md](docs/retrospectiva.md) | Qué funcionó, qué no y próximos pasos |
 | [docs/despliegue.md](docs/despliegue.md) | Firebase Hosting, cuentas de la familia y dominio |
 | [evidencias/](evidencias/README.md) | Capturas del sitio (generadas con `npm run capturas`) |
 
-## Licencia
+## Autor
 
-[MIT](LICENSE) © 2026 José Ignacio Andrade.
+Proyecto **individual** (opción de la sección 2 de las indicaciones; ver [docs/propuesta.md](docs/propuesta.md)) de José Ignacio Andrade para *Programación Asistida de Aplicaciones*, USFQ, semestre 2026-10. Como no hay un segundo integrante, los PRs no tienen revisión cruzada: cada uno se revisa con el CI en verde, la verificación local y la revisión del autor.
+
+## Licencia y créditos
+
+- Código: [MIT](LICENSE) © 2026 José Ignacio Andrade.
+- Fotos de las cabañas y contenido del lodge: de la familia propietaria de Tree Tops.
+- Logo: provisional, entregado por el autor.
+- Tipografías: [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) e [Inter](https://fonts.google.com/specimen/Inter), servidas por Google Fonts bajo la SIL Open Font License 1.1.
+- Dependencias: ver `pubspec.yaml` y `package.json` (cada una con su licencia).

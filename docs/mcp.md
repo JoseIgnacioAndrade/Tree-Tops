@@ -40,6 +40,7 @@ Archivo [`.agents/mcp_config.json`](../.agents/mcp_config.json):
 
 - Herramienta del agente en la que se configuró el servidor MCP: [COMPLETAR: Antigravity, Claude Code u otra]
 - Herramientas MCP que se usaron de verdad, y en qué tarea: [COMPLETAR]
+- **Lo que se puede verificar de las sesiones con Claude Code (2026-12-07):** el servidor MCP de Dart (`.agents/mcp_config.json`) está configurado para Antigravity; en Claude Code **no** estuvo conectado. Sí se usó el servidor MCP de la integración con VS Code (`claude-vscode`): le entrega al agente los **diagnósticos del editor** (`getDiagnostics`). Ejemplo real: al crear un archivo de prueba con un error de tipos, el agente recibió del IDE `invalid_assignment … severity: Error` junto con la salida del hook de calidad ([hooks.md](hooks.md)).
 - Cuando el servidor MCP no estaba conectado, el agente usó los mismos comandos por la terminal (`dart analyze`, `dart test`, `dart format`, `jaspr build`), con el mismo resultado. Los registra la [bitácora](bitacora_ia.md).
 
 ## 4. Seguridad
