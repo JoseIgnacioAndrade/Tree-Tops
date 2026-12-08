@@ -68,6 +68,30 @@
         {
           "ruta": "/images/cabanas/casa-del-arbol-terraza.webp",
           "alt": "La Casa del Árbol vista desde abajo: terraza de madera oscura con baranda y una hamaca naranja, entre las ramas de grandes árboles de guaba"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-sala.webp",
+          "alt": "La sala vista desde arriba: piso de madera, un tronco de árbol que la atraviesa, una lámpara de velas, un sofá, la mesa de comedor y, al fondo, el balcón con una hamaca entre la vegetación"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, veladores de madera con lámparas a cada lado, un cuadro de un campo de flores y techo de madera con vigas"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-altillo.webp",
+          "alt": "Dormitorio en el altillo: dos camas con cobijas de rayas de colores, techo inclinado de esterilla con tragaluces y dos ventanas hacia los árboles"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-cocina.webp",
+          "alt": "Cocina con estufa a gas y horno, fregadero, microondas, repisas con vajilla y una ventana"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-balcon.webp",
+          "alt": "Vista desde el balcón: una hamaca roja y naranja frente a la baranda de madera y un árbol frondoso con frutos anaranjados"
+        },
+        {
+          "ruta": "/images/cabanas/casa-del-arbol-exterior.webp",
+          "alt": "La casa por fuera: dos pisos con paredes de color café y techo inclinado, junto a un área cubierta con bancas de madera y troncos como asientos"
         }
       ],
       "metaDescripcion": "Casa del Árbol en Tree Tops, a 35 minutos de Quito: atravesada por tres árboles de guaba, con privacidad, naturaleza y espacios para la familia.",
