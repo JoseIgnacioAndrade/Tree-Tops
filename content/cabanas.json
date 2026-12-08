@@ -270,6 +270,18 @@
         {
           "ruta": "/images/cabanas/cabana-ilalo-exterior.webp",
           "alt": "La Cabaña Ilaló, de madera y metal negro sobre pilotes, con una amplia terraza y hamacas debajo; en primer plano, una llama sobre el césped"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-sala.webp",
+          "alt": "Sala y cocina abiertas, con paredes de madera clara y estructura de metal negro: un sofá cubierto con una manta de colores, una mesa baja de madera, la refrigeradora, el microondas y un horno pequeño"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-dormitorio.webp",
+          "alt": "Dormitorio con cama de dos plazas, cabecera de tronco de madera natural, veladores con lámparas, un cuadro de un campo verde y un clóset junto a la puerta del baño"
+        },
+        {
+          "ruta": "/images/cabanas/cabana-ilalo-cocina.webp",
+          "alt": "Cocina con encimera de madera, cocineta a gas, fregadero, refrigeradora y microondas, y una barra de madera con taburetes"
         }
       ],
       "metaDescripcion": "Cabaña Ilaló en Tree Tops: un espacio tranquilo y con estilo para relajarte y despertar rodeado de animales andinos y naturaleza.",
