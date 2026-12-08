@@ -9,7 +9,7 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 | Herramienta | Uso |
 |---|---|
 | **Claude Code** (extensión de VS Code), modelo Claude Opus 5.5 | Specs, planes, tests, código, pruebas de reglas, BDD, documentación y revisión. Ejecuta comandos (`dart test`, `jaspr build`, emulador) y hace commits. |
-| [COMPLETAR: Google Antigravity u otras, si se usaron] | [COMPLETAR] |
+| **Google Antigravity** (configuración en `.agents/`) | Desde el commit inicial (`25550f8`, anterior a las sesiones con Claude Code) el repositorio trae la configuración para Antigravity: el workflow `.agents/workflows/nueva-feature.md`, los skills de `.agents/skills/` (que también usa Claude Code) y el servidor MCP de Dart (`.agents/mcp_config.json`). |
 
 **Reglas que sigue la IA** (están versionadas en el repositorio):
 
@@ -40,7 +40,7 @@ Registro de cómo se usó la inteligencia artificial en el proyecto: qué se le 
 | 2026-12-07 | Feature 003 – Disponibilidad | "Sí, aprueba y empieza el ciclo TDD" | Calendario `@client`, Firestore por REST y Firebase Emulator en el BDD y el CI (`daeb022` … `045cddf`) | Aprobó el plan |
 | 2026-12-07 | Feature 004 – Reserva | Dio la capacidad: Casa del Árbol 4, Casa de Piedra 8, Cabaña Ilaló 3 | Antes de planificar, la IA **detectó** que sin capacidad no se podía cumplir el criterio 4 y propuso dos opciones sin inventar el dato. Después: formulario, reglas de Firestore y sus pruebas (`019e97a` … `fb51190`) | El autor dio el dato real (opción A) |
 | 2026-12-07 | Feature 005 – Panel | "Sí, aprueba y empieza el ciclo TDD" | Inicio de sesión, aprobación atómica y pruebas de reglas con visitante, cuenta sin acceso y familia (`321d19a` … `17fabf0`) | Aprobó el plan, incluido el diálogo de confirmación como punto de control humano |
-| 2026-12-07 | Documentación de entrega | "¿Qué va en la bitácora de IA?", "redáctala así y continúa" | Este documento y el resto de `docs/` | [COMPLETAR: revisión del autor] |
+| 2026-12-07 | Documentación de entrega | "¿Qué va en la bitácora de IA?", "redáctala así y continúa" | Este documento y el resto de `docs/` | El autor aprobó la estructura propuesta ("redáctala así") y se reservó las preguntas de opinión de la sección final |
 | 2026-12-07 | Spec 006 – Presentación | Dio las descripciones, fotos y comodidades reales de las tres cabañas y el logo provisional; "borra las fotos provisionales y no hagas merge todavía" | Portada con las fotos que rotan y botón de pausa, tema oscuro, logo en el encabezado, el pie y la pestaña (PR #9) | El autor **eligió la portada "A"** entre capturas de dos opciones, y decidió **no fusionar** todavía |
 | 2026-12-07 | Spec 007 – Calendarios de Airbnb | Dio las URLs secretas del calendario: "No la pongas en el frontend, porque cualquiera con ese link puede ver tus fechas ocupadas" | Propuso dónde guardarlas; sincronización por GitHub Actions + Secrets, solo de Airbnb hacia la web (PR #10) | **Decisiones del autor:** "GitHub Actions + Secrets" y "Solo Airbnb → web" |
 | 2026-12-07 | Spec 008 – Reservar en Airbnb | "Al darle al botón de continuar con la reserva te lleve al Airbnb" (con los enlaces de cada cabaña) | Enlace a Airbnb con las fechas puestas y la solicitud directa como alternativa (PR #11) | **Decisiones del autor:** Airbnb como opción principal y en pestaña nueva |
