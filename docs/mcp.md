@@ -2,8 +2,6 @@
 
 El **Model Context Protocol** es un estándar abierto para conectar un agente de IA con herramientas externas: el agente "ve" las herramientas que ofrece un servidor MCP y las llama, en vez de adivinar.
 
-> Las partes marcadas con **[COMPLETAR]** dependen de cómo trabajó el autor y las escribe él.
-
 ## 1. Servidor configurado: Dart MCP server
 
 Archivo [`.agents/mcp_config.json`](../.agents/mcp_config.json):
@@ -38,9 +36,10 @@ Archivo [`.agents/mcp_config.json`](../.agents/mcp_config.json):
 
 ## 3. Uso real en el proyecto
 
-- Herramienta del agente en la que se configuró el servidor MCP: [COMPLETAR: Antigravity, Claude Code u otra]
-- Herramientas MCP que se usaron de verdad, y en qué tarea: [COMPLETAR]
-- Cuando el servidor MCP no estaba conectado, el agente usó los mismos comandos por la terminal (`dart analyze`, `dart test`, `dart format`, `jaspr build`), con el mismo resultado. Los registra la [bitácora](bitacora_ia.md).
+- **Agente usado:** solo **Claude Code** (extensión de VS Code). No se usó Antigravity ni otro agente.
+- **Servidor MCP de Dart:** está configurado en `.agents/mcp_config.json` (formato que trae el andamiaje inicial), pero **no se conectó** a Claude Code, así que sus herramientas no se usaron.
+- **Servidor MCP que sí se usó:** el de la integración con VS Code (`claude-vscode`), que viene con Claude Code: le entrega al agente los **diagnósticos del editor** (`getDiagnostics`). Ejemplo real: al crear un archivo de prueba con un error de tipos, el agente recibió del IDE `invalid_assignment … severity: Error` junto con la salida del hook de calidad ([hooks.md](hooks.md)).
+- Como el servidor MCP de Dart no estaba conectado, el agente usó los mismos comandos por la terminal (`dart analyze`, `dart test`, `dart format`, `jaspr build`), con el mismo resultado. Los registra la [bitácora](bitacora_ia.md).
 
 ## 4. Seguridad
 

@@ -56,6 +56,9 @@ jobs:
       - name: Navegador para BDD
         run: npx playwright install --with-deps chromium
 
+      - name: Reglas de los hooks del agente
+        run: npm run hooks:test
+
       - name: Reglas de Firestore (Firebase Emulator)
         run: npm run reglas
 

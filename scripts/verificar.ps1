@@ -23,6 +23,7 @@ Chequeo 'Formato'                      { dart format --output=none --set-exit-if
 Chequeo 'Análisis estático'            { dart analyze }
 Chequeo 'Tests unitarios/componentes'  { dart test }
 Chequeo 'Build del sitio'              { jaspr build }
+Chequeo 'Reglas de los hooks del agente' { npm run hooks:test }
 Chequeo 'Reglas de Firestore'          { npm run reglas }
 
 # Con CI=1, Playwright sirve build/jaspr (lo mismo que se despliega)
