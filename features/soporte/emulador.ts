@@ -67,3 +67,49 @@ export function diaSiguiente(iso: string): string {
   fecha.setUTCDate(fecha.getUTCDate() + 1);
   return fecha.toISOString().slice(0, 10);
 }
+
+// --- Firebase Auth Emulator (spec 005) ---
+
+const HOST_AUTH = process.env.FIREBASE_AUTH_EMULATOR_HOST ?? '127.0.0.1:9099';
+
+/** Borra todas las cuentas del emulador de Auth. */
+export async function borrarCuentas() {
+  await verificar(
+    await fetch(`http://${HOST_AUTH}/emulator/v1/projects/${PROYECTO}/accounts`, { method: 'DELETE' }),
+    'borrar las cuentas',
+  );
+}
+
+/** Crea una cuenta con correo y contraseña; devuelve su uid. */
+export async function crearCuenta(correo: string, contrasena: string): Promise<string> {
+  const respuesta = await fetch(
+    `http://${HOST_AUTH}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-api-key`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: correo, password: contrasena, returnSecureToken: true }),
+    },
+  );
+  await verificar(respuesta, `crear la cuenta ${correo}`);
+  return ((await respuesta.json()) as { localId: string }).localId;
+}
+
+/** Guarda admins/{uid}: la cuenta pasa a ser de la familia. */
+export async function hacerFamilia(uid: string) {
+  await verificar(
+    await fetch(`${BASE}/admins/${uid}`, { method: 'PATCH', headers: CABECERAS, body: JSON.stringify({ fields: {} }) }),
+    `guardar admins/${uid}`,
+  );
+}
+
+/** Guarda una reserva con los campos tal como los escribe el sitio. */
+export async function guardarReserva(id: string, datos: Record<string, string | number>) {
+  const fields: Record<string, unknown> = { creadaEn: { timestampValue: '2026-12-01T12:00:00Z' } };
+  for (const [campo, valor] of Object.entries(datos)) {
+    fields[campo] = typeof valor === 'number' ? { integerValue: String(valor) } : { stringValue: valor };
+  }
+  await verificar(
+    await fetch(`${BASE}/reservas/${id}`, { method: 'PATCH', headers: CABECERAS, body: JSON.stringify({ fields }) }),
+    `guardar reservas/${id}`,
+  );
+}

@@ -1,0 +1,45 @@
+{
+  "comentario": "Datos FICTICIOS para el panel (spec 005). Las contraseñas solo existen en Firebase Emulator.",
+  "cuentas": [
+    { "correo": "familia@ejemplo.test", "contrasena": "contrasena-ficticia-familia", "familia": true },
+    { "correo": "visitante@ejemplo.test", "contrasena": "contrasena-ficticia-visitante", "familia": false }
+  ],
+  "reservas": [
+    {
+      "id": "reserva-ficticia-1",
+      "cabanaId": "casa-del-arbol",
+      "llegada": "2027-01-10",
+      "salida": "2027-01-15",
+      "huespedes": 2,
+      "nombre": "Huésped Aprobado",
+      "correo": "aprobado@ejemplo.test",
+      "telefono": "",
+      "mensaje": "",
+      "estado": "aprobada"
+    },
+    {
+      "id": "solicitud-uno",
+      "cabanaId": "casa-de-piedra",
+      "llegada": "2027-02-01",
+      "salida": "2027-02-06",
+      "huespedes": 6,
+      "nombre": "Huésped Uno",
+      "correo": "uno@ejemplo.test",
+      "telefono": "",
+      "mensaje": "Llegamos en la tarde.",
+      "estado": "pendiente"
+    },
+    {
+      "id": "solicitud-dos",
+      "cabanaId": "casa-del-arbol",
+      "llegada": "2027-01-12",
+      "salida": "2027-01-17",
+      "huespedes": 3,
+      "nombre": "Huésped Dos",
+      "correo": "",
+      "telefono": "+593 99 000 0000",
+      "mensaje": "",
+      "estado": "pendiente"
+    }
+  ]
+}

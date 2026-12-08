@@ -1,47 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, type Page } from '@playwright/test';
 import { createBdd } from 'playwright-bdd';
+import { botonDia, calendario, etiquetaDia, irAlMes, isoDesde } from '../soporte/calendario';
 
 const { Given, When, Then } = createBdd();
-
-const MESES = [
-  'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
-  'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
-];
-
-/** "2027-01-20" → "20 de enero de 2027" (inicio del aria-label del botón del día). */
-function etiquetaDia(iso: string): string {
-  const [anio, mes, dia] = iso.split('-').map(Number);
-  return `${dia} de ${MESES[mes - 1]} de ${anio}`;
-}
-
-/** "20/01/2027" → "2027-01-20" */
-function isoDesde(ddmmaaaa: string): string {
-  const [dia, mes, anio] = ddmmaaaa.split('/');
-  return `${anio}-${mes}-${dia}`;
-}
-
-function nombreMes(iso: string): string {
-  const [anio, mes] = iso.split('-').map(Number);
-  return `${MESES[mes - 1]} ${anio}`;
-}
-
-function botonDia(page: Page, iso: string) {
-  return page.getByRole('button', { name: new RegExp(`^${etiquetaDia(iso)},`) });
-}
-
-function calendario(page: Page) {
-  return page.locator('#disponibilidad');
-}
-
-/** Avanza con "Mes siguiente" hasta que se vea el mes de [iso]. */
-async function irAlMes(page: Page, iso: string) {
-  const titulo = calendario(page).getByRole('heading', { name: nombreMes(iso), exact: true });
-  for (let i = 0; i < 13 && !(await titulo.isVisible()); i++) {
-    await page.getByRole('button', { name: 'Mes siguiente' }).click();
-  }
-  await expect(titulo).toBeVisible();
-}
 
 const RUTA_BATCH_GET = '**/documents:batchGet';
 

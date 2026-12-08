@@ -6,9 +6,9 @@
     "bdd": "bddgen && playwright test",
     "bdd:ui": "bddgen && playwright test --ui",
     "bdd:reporte": "playwright show-report",
-    "bdd:emulador": "firebase emulators:exec --only firestore --project demo-treetops \"npm run bdd\"",
-    "emulador": "firebase emulators:start --only firestore --project demo-treetops",
-    "reglas": "firebase emulators:exec --only firestore --project demo-treetops \"node --test firestore-tests/*.test.mjs\""
+    "bdd:emulador": "firebase emulators:exec --only firestore,auth --project demo-treetops \"npm run bdd\"",
+    "emulador": "firebase emulators:start --only firestore,auth --project demo-treetops",
+    "reglas": "firebase emulators:exec --only firestore,auth --project demo-treetops \"node --test firestore-tests/*.test.mjs\""
   },
   "devDependencies": {
     "@firebase/rules-unit-testing": "6.0.0",
