@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/server.dart';
 
+import '../../../../core/domain/contenido.dart';
 import '../../../cabanas/domain/entities/catalogo_cabanas.dart';
 import '../../domain/usecases/obtener_contenido_home.dart';
 import '../components/hero_section.dart';
@@ -27,8 +28,12 @@ class HomePage extends AsyncStatelessComponent {
           for (final cabana in catalogo.cabanas)
             if (cabana.fotos.isNotEmpty) cabana.fotos.first,
         ],
+        datos: datosDelLodge(
+          ubicacion: contenido.ubicacion,
+          fraseEsPendiente: esPendiente(contenido.frase),
+          catalogo: catalogo,
+        ),
       ),
-      DatosRapidos(ubicacion: contenido.ubicacion, catalogo: catalogo),
       PresentacionLodge(titulo: contenido.titulo, texto: contenido.presentacion),
       NuestrasCabanas(catalogo: catalogo),
       const LlamadoFinal(),

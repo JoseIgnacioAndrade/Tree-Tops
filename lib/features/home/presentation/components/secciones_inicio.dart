@@ -6,58 +6,21 @@ import '../../../../core/theme.dart';
 import '../../../cabanas/domain/entities/catalogo_cabanas.dart';
 import '../../../cabanas/presentation/components/cabana_card.dart';
 
-/// Franja con los datos clave del lodge (spec 006, criterio 3). La cantidad de
-/// cabañas y la estadía mínima salen del catálogo, no se escriben a mano.
-class DatosRapidos extends StatelessComponent {
-  const DatosRapidos({required this.ubicacion, required this.catalogo, super.key});
-
-  final String ubicacion;
-  final CatalogoCabanas catalogo;
-
-  @override
-  Component build(BuildContext context) {
-    final cantidad = catalogo.cabanas.length;
-    final estadia = catalogo.estadiaMinimaNoches;
-    return section(
-      classes: 'datos-rapidos',
-      attributes: {'aria-label': 'Datos del lodge'},
-      [
-        ul([
-          if (!esPendiente(ubicacion)) li([.text(ubicacion)]),
-          li([.text(cantidad == 1 ? '1 cabaña' : '$cantidad cabañas')]),
-          if (estadia != null) li([.text('Desde $estadia noches')]),
-        ]),
-      ],
-    );
-  }
-
-  @css
-  static List<StyleRule> get styles => [
-    css('.datos-rapidos', [
-      css('&').styles(
-        border: .symmetric(
-          vertical: .solid(color: borde, width: 1.px),
-        ),
-        backgroundColor: superficie,
-      ),
-      css('ul').styles(
-        display: .flex,
-        maxWidth: anchoContenido,
-        padding: .symmetric(vertical: 1.25.rem, horizontal: 1.5.rem),
-        margin: .symmetric(horizontal: .auto),
-        flexWrap: .wrap,
-        justifyContent: .center,
-        gap: Gap(row: 0.5.rem, column: 2.5.rem),
-        listStyle: .none,
-      ),
-      css('li').styles(
-        color: dorado,
-        fontSize: 0.85.rem,
-        fontWeight: .w500,
-        textTransform: .upperCase,
-        letterSpacing: 0.14.em,
-      ),
-    ]),
+/// Datos clave del lodge para la línea bajo el título de la portada (spec 006,
+/// criterio 3). La cantidad de cabañas y la estadía mínima salen del catálogo.
+/// La ubicación se omite si está pendiente o si ya es el subtítulo (cuando la
+/// frase del lodge sigue pendiente), para no repetirla.
+List<String> datosDelLodge({
+  required String ubicacion,
+  required bool fraseEsPendiente,
+  required CatalogoCabanas catalogo,
+}) {
+  final cantidad = catalogo.cabanas.length;
+  final estadia = catalogo.estadiaMinimaNoches;
+  return [
+    if (!fraseEsPendiente && !esPendiente(ubicacion)) ubicacion,
+    cantidad == 1 ? '1 cabaña' : '$cantidad cabañas',
+    if (estadia != null) 'Desde $estadia noches',
   ];
 }
 

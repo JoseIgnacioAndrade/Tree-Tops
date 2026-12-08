@@ -14,13 +14,16 @@ import '../../domain/entities/contenido_home.dart';
 /// el tema global quita la animación y queda fija la primera (criterio 10).
 /// Sin JavaScript ni `@client`.
 class HeroSection extends StatelessComponent {
-  const HeroSection({required this.contenido, this.fotos = const [], super.key});
+  const HeroSection({required this.contenido, this.fotos = const [], this.datos = const [], super.key});
 
   final ContenidoHome contenido;
 
   /// Fotos que se turnan (la primera de cada cabaña). Vacía: se usa la
   /// imagen principal de `content/home.json`.
   final List<Imagen> fotos;
+
+  /// Datos del lodge en una línea bajo el título ("3 cabañas · Desde 5 noches").
+  final List<String> datos;
 
   /// Segundos que se ve cada foto y duración del fundido.
   static const segundosPorFoto = 6;
@@ -53,15 +56,35 @@ class HeroSection extends StatelessComponent {
           ),
       ]),
       div(classes: 'portada-contenido', [
-        h1([.text(contenido.titulo)]),
+        // El logo ya dice "Tree Tops": el nombre queda como texto solo para
+        // lectores de pantalla y buscadores (alt vacío para no repetirlo).
+        h1([
+          img(src: logoRuta, alt: '', width: 192, height: 192, classes: 'portada-logo'),
+          span(classes: 'solo-lectores', [.text(contenido.titulo)]),
+        ]),
         p(classes: 'portada-subtitulo', [.text(_subtitulo)]),
+        if (datos.isNotEmpty)
+          ul(classes: 'portada-datos', [
+            for (final dato in datos) li([.text(dato)]),
+          ]),
         div(classes: 'portada-acciones', [
           a(href: '/cabanas', classes: 'boton', [.text(contenido.textoBotonReserva)]),
           // Ruta completa: Jaspr agrega <base href="/">.
           a(href: '/#nuestras-cabanas', classes: 'boton-secundario', [.text('Conocer las cabañas')]),
         ]),
-        if (rota) label(htmlFor: 'portada-pausa', classes: 'portada-pausa', [.text('Pausar fotos')]),
       ]),
+      // Botón redondo en la esquina: ⏸ mientras rotan, ▶ en pausa (dibujados con CSS).
+      if (rota)
+        label(
+          htmlFor: 'portada-pausa',
+          classes: 'portada-pausa',
+          attributes: {'title': 'Pausar fotos'},
+          [
+            span(classes: 'icono-pausa', attributes: {'aria-hidden': 'true'}, []),
+            span(classes: 'icono-reanudar', attributes: {'aria-hidden': 'true'}, []),
+            span(classes: 'solo-lectores', [.text('Pausar fotos')]),
+          ],
+        ),
     ]);
   }
 
@@ -127,21 +150,47 @@ class HeroSection extends StatelessComponent {
         raw: {'clip': 'rect(0 0 0 0)', 'white-space': 'nowrap'},
       ),
       css('.portada-pausa').styles(
-        display: .inlineBlock,
-        padding: .symmetric(vertical: 0.35.rem, horizontal: 0.9.rem),
-        margin: .only(top: 1.5.rem),
+        display: .flex,
+        position: .absolute(right: 1.5.rem, bottom: 1.5.rem),
+        zIndex: ZIndex(2),
+        width: 2.75.rem,
+        height: 2.75.rem,
         border: .all(width: 1.px, color: textoSuave),
-        radius: .all(.circular(999.px)),
-        color: texto,
-        fontSize: 0.85.rem,
+        radius: .all(.circular(50.percent)),
         cursor: .pointer,
-        raw: {'background-color': 'rgba(14, 23, 18, 0.55)'},
+        justifyContent: .center,
+        alignItems: .center,
+        color: texto,
+        raw: {'background-color': 'rgba(14, 23, 18, 0.6)'},
       ),
-      css('.portada-pausa-control:checked ~ .portada-contenido .portada-pausa').styles(
+      css('.portada-pausa:hover').styles(
         border: .all(width: 1.px, color: dorado),
         color: dorado,
       ),
-      css('.portada-pausa-control:focus-visible ~ .portada-contenido .portada-pausa').styles(
+      // Dos barras (pausa) y un triángulo (reanudar), con el color del texto.
+      css('.icono-pausa').styles(
+        width: 0.8.rem,
+        height: 0.9.rem,
+        raw: {'border-left': '0.27rem solid currentColor', 'border-right': '0.27rem solid currentColor'},
+      ),
+      css('.icono-reanudar').styles(
+        display: .none,
+        width: .zero,
+        height: .zero,
+        margin: .only(left: 0.2.rem),
+        raw: {
+          'border-top': '0.5rem solid transparent',
+          'border-bottom': '0.5rem solid transparent',
+          'border-left': '0.8rem solid currentColor',
+        },
+      ),
+      css('.portada-pausa-control:checked ~ .portada-pausa').styles(
+        border: .all(width: 1.px, color: dorado),
+        color: dorado,
+      ),
+      css('.portada-pausa-control:checked ~ .portada-pausa .icono-pausa').styles(display: .none),
+      css('.portada-pausa-control:checked ~ .portada-pausa .icono-reanudar').styles(display: .block),
+      css('.portada-pausa-control:focus-visible ~ .portada-pausa').styles(
         outline: Outline(width: OutlineWidth(3.px), style: .solid, color: doradoClaro),
         raw: {'outline-offset': '3px'},
       ),
@@ -162,19 +211,42 @@ class HeroSection extends StatelessComponent {
         padding: .only(top: 6.rem, right: 1.5.rem, bottom: 4.rem, left: 1.5.rem),
         margin: .symmetric(horizontal: .auto),
       ),
-      css('h1').styles(
-        margin: .zero,
-        color: texto,
-        letterSpacing: 0.04.em,
-        raw: {'font-size': 'clamp(3.25rem, 10vw, 7rem)'},
+      css('h1').styles(margin: .zero, lineHeight: .zero),
+      css('.portada-logo').styles(
+        width: 12.rem,
+        height: .auto,
+        radius: .all(.circular(50.percent)),
+        raw: {
+          'width': 'clamp(8rem, 16vw, 12rem)',
+          'box-shadow': '0 0 0 3px rgba(201, 164, 92, 0.6), 0 18px 40px rgba(0, 0, 0, 0.45)',
+        },
       ),
       css('.portada-subtitulo').styles(
         maxWidth: 36.rem,
-        margin: .only(top: 0.5.rem, bottom: 2.rem),
+        margin: .only(top: 1.25.rem, bottom: 0.75.rem),
         color: dorado,
         fontFamily: fuenteTitulos,
         fontStyle: .italic,
         raw: {'font-size': 'clamp(1.35rem, 3vw, 1.9rem)'},
+      ),
+      css('.portada-datos').styles(
+        display: .flex,
+        padding: .zero,
+        margin: .only(top: .zero, bottom: 2.rem),
+        flexWrap: .wrap,
+        gap: Gap(row: 0.25.rem, column: 0.75.rem),
+        listStyle: .none,
+        color: texto,
+        fontSize: 0.85.rem,
+        fontWeight: .w500,
+        textTransform: .upperCase,
+        letterSpacing: 0.14.em,
+      ),
+      // Separador "·" entre datos (decorativo: no lo leen los lectores de pantalla).
+      css('.portada-datos li + li::before').styles(
+        margin: .only(right: 0.75.rem),
+        color: dorado,
+        raw: {'content': '"·"'},
       ),
       css('.portada-acciones').styles(display: .flex, flexWrap: .wrap, gap: .all(1.rem)),
     ]),
